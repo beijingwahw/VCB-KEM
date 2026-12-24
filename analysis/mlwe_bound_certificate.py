@@ -27,8 +27,10 @@ ESTIMATOR = ROOT / ".cache" / "lattice-estimator"
 EXPECTED_COMMIT = "f31b86fe490ab11abb4a69efa13007583791e10a"
 
 
-def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def _source_sha256(path: Path) -> str:
+    # A clean checkout may use CRLF on Windows and LF on a Linux runner.
+    # Hash the source text with LF, preserving every other byte.
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def _estimator_record() -> dict[str, object]:
@@ -49,7 +51,8 @@ def _estimator_record() -> dict[str, object]:
         "commit": commit,
         "expected_commit": EXPECTED_COMMIT,
         "clean": not status,
-        "source_sha256": _sha256(ESTIMATOR / "estimator" / "lwe.py"),
+        "source_sha256": _source_sha256(ESTIMATOR / "estimator" / "lwe.py"),
+        "source_normalization": "CRLF to LF only",
         "execution": "not run here because the estimator requires SageMath",
     }
 

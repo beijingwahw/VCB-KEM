@@ -1,7 +1,7 @@
 {
   "schema": "vcb-local-assessment-source-manifest-v1",
   "scope": "Local technical assessment only; not an independent production audit.",
-  "timestamp_utc": "2026-12-24T09:47:27.088144+00:00",
+  "timestamp_utc": "2026-12-24T09:54:26.514543+00:00",
   "python": "3.14.8",
   "platform": "Windows-11-10.0.26300-SP0",
   "file_count": 278,
@@ -19,12 +19,12 @@
       "sha256": "fba6d6cfe88afce324389e4edb2f011d0822581bb4790699e352cabc5e9c30ac"
     },
     ".github/workflows/native-macos.yml": {
-      "bytes": 10261,
-      "sha256": "27954cd980e6e02c6ac91eba51dd1de304f2010f71b46954ce691e2e2cad5224"
+      "bytes": 10834,
+      "sha256": "94718d1d2a77a37f52fc73218ff73a525e66dd8529579cad7f27f2b7fc55fe6c"
     },
     "README.md": {
       "bytes": 32248,
-      "sha256": "b8f1ccca684d7d676ba91039f07f249d7361a2fccf30dda9f41ba149a35c54a0"
+      "sha256": "3f7e9a60502883885effa9379a927dfcfc63be96d9b0695425c41e18188209a6"
     },
     "analysis/__init__.py": {
       "bytes": 66,
@@ -75,8 +75,8 @@
       "sha256": "6897be7fce9061e5b8d5409f95a7cf3a3333e01065ebe90caf81fc7de785a4fb"
     },
     "analysis/mlwe_bound_certificate.py": {
-      "bytes": 3689,
-      "sha256": "2bef4c948a7bbc68bfcba65d47dc4bee0bfd7b65378bad89640e5ce621fec35e"
+      "bytes": 3916,
+      "sha256": "2a32ebab3fd5bf8149ed4b57136e314d4abe439ab74d3b0ded419bb170b31289"
     },
     "analysis/mlwe_reduction.py": {
       "bytes": 3165,
@@ -219,8 +219,8 @@
       "sha256": "b64bf21269c74191dabb7fe585a2c5796e46f93c5ac18a675dc651a4624824c1"
     },
     "analysis/results/mlwe-bound-certificate.json": {
-      "bytes": 1872,
-      "sha256": "90fb729c384e966bb9ff53cd89c948cbff31f91256e0bd9a457dadb08e811f2d"
+      "bytes": 1919,
+      "sha256": "14f235ef566968959ecc133f1397311e19356796f71dcf55ba587ace729cee21"
     },
     "analysis/results/mlwe-pure-public-v5.json": {
       "bytes": 3897,
@@ -228,7 +228,7 @@
     },
     "analysis/results/pke-core-semantics.json": {
       "bytes": 53023,
-      "sha256": "79d7d4bd96759327ca3b2ebba24d9cdd61af93e411646dfb038eaccb4b6c1344"
+      "sha256": "1a008d7d2400988d2c4d696c79ac52548b171ed1a37a13ec585970bfb3ceba90"
     },
     "analysis/results/pke-native-timing.csv": {
       "bytes": 205712,
@@ -243,12 +243,12 @@
       "sha256": "943763e00289ed2659dd818296f30e1bdb6ca9bf1165230e51bbc13d77c51c0e"
     },
     "analysis/results/platform-coverage.json": {
-      "bytes": 76816,
-      "sha256": "bab3968a3bb35280d788625e4bebb03b5a28b3b613a89e585443cee038c97e9f"
+      "bytes": 76933,
+      "sha256": "2b7e5fdd3ae70a53d54b425e8067a7e28f990262fb25b7c16143cefd06c5feff"
     },
     "analysis/results/pure-public-v5-contract.json": {
-      "bytes": 78251,
-      "sha256": "c2d766357b06a059297b7a55db7c35732b9d2971bee65d7b376c04b53b05f579"
+      "bytes": 78302,
+      "sha256": "f5258e0017d49b5a1c1d366b904a50b0f315bdfb0670cd87f5214cbe0ef25f7e"
     },
     "analysis/results/pure-public-v5-functional.json": {
       "bytes": 74285,
@@ -363,8 +363,8 @@
       "sha256": "8ca32586664d7cea9ec61229712d0dd7706dd085c953e5f61d6d41386b8e5b9c"
     },
     "docs/audit.md": {
-      "bytes": 47919,
-      "sha256": "d95f8411623dd4b197a22a03aa8a7647b5f77dc6320891c5bbf54cad5c8490e2"
+      "bytes": 47998,
+      "sha256": "6713145b2902ca0a5d20101643a00d165e34f7d0f22cc457961862b946a15c04"
     },
     "docs/correctness.md": {
       "bytes": 8808,
@@ -383,8 +383,8 @@
       "sha256": "1fc6f4d844ca0db003ff010bd9f2645f4d396d3f51e9183ff77c59fe06113da0"
     },
     "docs/platform-checks.md": {
-      "bytes": 9570,
-      "sha256": "ed68d50412f0c88358da1c4f0935c449c637f83913168076816cdcdef874a124"
+      "bytes": 9770,
+      "sha256": "1ff0678500dded5ab337fc50c3693c3e5a6f99392fade8487d47bfaec57ae6e0"
     },
     "docs/production-key-lifecycle.md": {
       "bytes": 9285,
@@ -875,8 +875,8 @@
       "sha256": "906aad1e0fae7cc0d97c4b636e40a5eb3bdc57ff4c87d77527085f4d8ceed6a2"
     },
     "tests/test_ci_workflows.py": {
-      "bytes": 12341,
-      "sha256": "4e6b121a847150b100395a7fb0c74501a4786c7fcb2c88d31944f96158a6ac9e"
+      "bytes": 12687,
+      "sha256": "d9db37fde00b73e20628be74a958523066b6a3f0b4d2bd965b0501a061b6bf18"
     },
     "tests/test_codec.py": {
       "bytes": 2297,
@@ -943,8 +943,8 @@
       "sha256": "a5e5cd3ab866578dae1d473d51cdc0655875dd29e34d9616ffa72e9d614c373e"
     },
     "tests/test_mlwe_bound_certificate.py": {
-      "bytes": 1679,
-      "sha256": "480a9b162559cf627a79243c8b977132501e7b9695278609e31ad932330c8582"
+      "bytes": 2123,
+      "sha256": "c60498b62bbca55768af994bad8d0ba6cb2eb552eac2705b8f21e9e2dfc1d5b4"
     },
     "tests/test_mlwe_reduction.py": {
       "bytes": 2228,
@@ -1119,7 +1119,7 @@
       "sha256": "720b14948abf494deac4dcb3571bf009ede47551b9d028a84e39fb8a6d0d1076"
     }
   },
-  "aggregate_sha256": "f3b72ad17dbc9cc59f4108ba8561cf765ad45a351be2b3a1e577294e83d31df8",
+  "aggregate_sha256": "c778204a054a00366e6648e4a24731f2628a868a189d2bf47b9dfcf6af9e72fe",
   "estimator": {
     "repository": "https://github.com/malb/lattice-estimator",
     "external_tool_policy": {

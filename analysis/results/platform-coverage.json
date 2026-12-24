@@ -1,7 +1,7 @@
 {
   "schema": "vcb-platform-coverage-v1",
-  "discovered": 628,
-  "passed_on_at_least_one_target": 628,
+  "discovered": 629,
+  "passed_on_at_least_one_target": 629,
   "uncovered": [],
   "linux_required_passes": [
     "test_freethreaded.FreeThreadedIntegrationTests.test_cold_load_and_shared_inputs_without_gil_reenable",
@@ -19,7 +19,7 @@
       "machine": "AMD64",
       "gil_enabled": true,
       "built_without_gil": false,
-      "source_sha256": "868d7026a2f5a9b21ca4ecaf47f8fc327b633450bb56cb9f2bf056917ead94fc",
+      "source_sha256": "0fcf7591cd2b963021b390f15618cb1f4ba9fd28864cd8e2059c30ba6064a360",
       "interpreter_sha256": "434b361fe0c5960d404974feed493db47f2603a1ace2574312104fbed0182c6f",
       "binaries": {
         "bch": "273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064",
@@ -49,7 +49,7 @@
       },
       "byte_api_sha256": "33bf391c83dbf24e8b9f1ec4784daae2c32246b7844519e0698012b6edf570b1",
       "gil_enabled_after_tests": true,
-      "passed": 622,
+      "passed": 623,
       "skipped": {
         "test_freethreaded.FreeThreadedIntegrationTests.test_cold_load_and_shared_inputs_without_gil_reenable": "requires a real free-threaded CPython runtime",
         "test_native_audit.RealCompilerIntegrationTests.test_compiled_secret_and_public_divisions_are_distinguished": "set VCB_NATIVE_AUDIT_RUN_INTEGRATION=1 to run the real compiler/objdump integration",
@@ -59,7 +59,7 @@
         "test_trusted_directory.LinuxTrustedDirectoryTests.test_trusted_file_rejects_symlink": "Linux integration tests"
       },
       "skipped_count": 6,
-      "report_sha256": "c7d05f36e8e0d03a8561541ef45b84ad0c8c851214f3d6152eb2095a9fa2d970"
+      "report_sha256": "831b8c7b99d887745c81cd82fe0c0ebcd00cee11022cdd9a35b2a68dabdff689"
     },
     "linux-gcc": {
       "target": "linux-gcc",
@@ -68,7 +68,7 @@
       "machine": "x86_64",
       "gil_enabled": false,
       "built_without_gil": true,
-      "source_sha256": "868d7026a2f5a9b21ca4ecaf47f8fc327b633450bb56cb9f2bf056917ead94fc",
+      "source_sha256": "0fcf7591cd2b963021b390f15618cb1f4ba9fd28864cd8e2059c30ba6064a360",
       "interpreter_sha256": "9bcfc06e5c3b277ce2124d33d29fb2268381568b9792e01e72a1f6a40a6a7a3a",
       "compiler": "cc (Debian 14.2.0-19) 14.2.0",
       "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
@@ -101,7 +101,7 @@
       },
       "byte_api_sha256": "33bf391c83dbf24e8b9f1ec4784daae2c32246b7844519e0698012b6edf570b1",
       "gil_enabled_after_tests": false,
-      "passed": 600,
+      "passed": 601,
       "skipped": {
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_and_inline_cannot_backfill_incomplete_source_lengths": "requires the Windows machine audit path",
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_zero_rejects_wrong_or_missing_machine_arguments": "requires the Windows machine audit path",
@@ -133,7 +133,7 @@
         "test_trusted_directory.WindowsTrustedDirectoryTests.test_verify_trusted_file": "Windows security API tests"
       },
       "skipped_count": 28,
-      "report_sha256": "78e7404c893f1c9028341ade54c51bea6736b3d8f6ef04236c6f10515f6f34a0"
+      "report_sha256": "7f096b9ad0d46df58a3df849287ddfc03d8104a189afd27820807b13bd378728"
     },
     "linux-clang": {
       "target": "linux-clang",
@@ -142,7 +142,7 @@
       "machine": "x86_64",
       "gil_enabled": false,
       "built_without_gil": true,
-      "source_sha256": "868d7026a2f5a9b21ca4ecaf47f8fc327b633450bb56cb9f2bf056917ead94fc",
+      "source_sha256": "0fcf7591cd2b963021b390f15618cb1f4ba9fd28864cd8e2059c30ba6064a360",
       "interpreter_sha256": "9bcfc06e5c3b277ce2124d33d29fb2268381568b9792e01e72a1f6a40a6a7a3a",
       "compiler": "Debian clang version 19.1.7 (3+b1)",
       "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
@@ -175,7 +175,7 @@
       },
       "byte_api_sha256": "33bf391c83dbf24e8b9f1ec4784daae2c32246b7844519e0698012b6edf570b1",
       "gil_enabled_after_tests": false,
-      "passed": 600,
+      "passed": 601,
       "skipped": {
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_and_inline_cannot_backfill_incomplete_source_lengths": "requires the Windows machine audit path",
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_zero_rejects_wrong_or_missing_machine_arguments": "requires the Windows machine audit path",
@@ -207,7 +207,7 @@
         "test_trusted_directory.WindowsTrustedDirectoryTests.test_verify_trusted_file": "Windows security API tests"
       },
       "skipped_count": 28,
-      "report_sha256": "4ce0ffe5a7d3b1e099c6e951ba406f7872f5fe7d40169a2f75952c4f987b2573"
+      "report_sha256": "0edc6aae15f81af0fe2d8f5696f902fde809123750fe93581878e27a5a9b4766"
     }
   },
   "test_ids": [
@@ -430,6 +430,7 @@
     "test_mlwe_bound_certificate.MLWEBoundCertificateTests.test_checked_in_numeric_witness",
     "test_mlwe_bound_certificate.MLWEBoundCertificateTests.test_git_subprocess_preserves_empty_config_values",
     "test_mlwe_bound_certificate.MLWEBoundCertificateTests.test_margin_rejects_large_external_witness",
+    "test_mlwe_bound_certificate.MLWEBoundCertificateTests.test_provenance_is_portable_but_preserves_non_eol_bytes",
     "test_mlwe_reduction.MLWEReductionTests.test_checked_in_profile",
     "test_mlwe_reduction.MLWEReductionTests.test_custom_inputs_propagate_to_the_nested_resource_bound",
     "test_mlwe_reduction.MLWEReductionTests.test_exact_hybrid_count_and_composition",

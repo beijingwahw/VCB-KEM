@@ -27,7 +27,8 @@
     "commit": "f31b86fe490ab11abb4a69efa13007583791e10a",
     "expected_commit": "f31b86fe490ab11abb4a69efa13007583791e10a",
     "clean": true,
-    "source_sha256": "36ed2e372e41e4a04c6e191f3058e4c54ae99beefdf9bb49c198bafb9e2434b5",
+    "source_sha256": "9ff2ac14f6480863d741eac1c2a9c935adf87a8954d2344024a22b581133e230",
+    "source_normalization": "CRLF to LF only",
     "execution": "not run here because the estimator requires SageMath"
   },
   "interpretation": "The rational arithmetic and QROM composition are proved. The two alpha values remain an externally supplied MLWE distinguishing-advantage witness."

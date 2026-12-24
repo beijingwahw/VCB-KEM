@@ -7,10 +7,19 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from analysis.mlwe_bound_certificate import certificate
+from analysis.mlwe_bound_certificate import _source_sha256, certificate
 
 
 class MLWEBoundCertificateTests(unittest.TestCase):
+    def test_provenance_is_portable_but_preserves_non_eol_bytes(self):
+        def digest(raw):
+            with patch.object(Path, "read_bytes", return_value=raw):
+                return _source_sha256(Path("fixture.py"))
+
+        self.assertEqual(digest(b"a\nb\n"), digest(b"a\r\nb\r\n"))
+        for changed in (b"a\nb", b"a\rb\n", b"a \nb\n", b"a\nc\n"):
+            self.assertNotEqual(digest(b"a\nb\n"), digest(changed))
+
     def test_git_subprocess_preserves_empty_config_values(self):
         # An explicit Python environment retains empty entries on Windows.
         environment = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "test.empty",
