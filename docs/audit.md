@@ -6,8 +6,8 @@
 
 | 本次检查 | 结果 |
 |---|---|
-| `python scripts/verify_research.py` | 226 项通过，包括计时记录复验、QROM 模型、PSK512/v1、纯公钥 v0.5、MLWE 混合计数、源码提取变更测试、契约、KAT、差分和标准对照。日志为 `.cache/research-platform.log` |
-| `python scripts/verify_qrom.py` | Lean 4.24.0 从源码重编 70 个模块，检查 693 项声明。其中 63 项覆盖 C 校验与寻址、Python 位累加器、私钥切片、游戏等价和源码片段匹配。另有 5 项核对[实际字节游戏的条件数值界](pure-public-v5.md#实际字节游戏的条件数值界)，没有将数值前提列为已证事实。18 项对应[一段完整的密钥校验机器码](pke-formal.md#linux-gcc-密钥校验函数的机器码)。传递公理限于 `propext`、`Classical.choice`、`Quot.sound`。见[分项计数](qrom.md)和[报告](../analysis/results/qrom-lean.json) |
+| `python scripts/verify_research.py` | 228 项通过，包括计时记录复验、QROM 模型、PSK512/v1、纯公钥 v0.5、MLWE 混合计数、源码提取变更测试、契约、KAT、差分和标准对照。日志为 `.cache/research-platform.log` |
+| `python scripts/verify_qrom.py` | Lean 4.24.0 从源码重编 71 个模块，检查 720 项声明。其中 63 项覆盖 C 校验与寻址、Python 位累加器、私钥切片、游戏等价和源码片段匹配。另有 5 项核对[实际字节游戏的条件数值界](pure-public-v5.md#实际字节游戏的条件数值界)，没有将数值前提列为已证事实。18 项对应[一段完整的密钥校验机器码](pke-formal.md#linux-gcc-密钥校验函数的机器码)。新增 27 项覆盖[三种编译器的算术指令](pke-formal.md#三种编译器的算术指令)。传递公理限于 `propext`、`Classical.choice`、`Quot.sound`。见[分项计数](qrom.md)和[报告](../analysis/results/qrom-lean.json) |
 | BCH 纠错保证 | [`recover_bytes`](../formal/BCHRecovery.lean) 覆盖任意 16 字节消息的任意至多 16 位翻转。[`from_received`](../formal/BCHMemory.lean) 覆盖根标志写入、接收区复制和校正缓冲区。两项定理都针对 Lean 模型 |
 | 源码提取 | [`scan_sound`](../formal/BCHSource.lean) 证明限定 GF 语法的扫描和解释结果。用原文件及其内存副本测试，原文件通过，变更约简常数、反向下标、根标志写入、Python 移位和重复定义均被拒绝 |
 | C 子集内存契约 | [`CMemory.lean`](../formal/CMemory.lean) 证明带来源标识和固定边界的字节读取、写入帧、合法逐字节复制及写入循环性质。该模块明确限制在对象地址子集，未声称覆盖完整 C 语言或编译器语义 |
@@ -26,7 +26,7 @@
 | 此前归档 | 隔离构建 `.cache/research-checks-v1/vcb-kem.pyz`，自测通过，包内 Python 源码与添加 PSK 模块前的源码逐文件一致 |
 | 此前原生代码 | `.cache/research-checks-v1/native-audit.json` 中两个模块的源码及机器代码检查均通过，仅限此次构建和工具覆盖范围 |
 | 此前小栈 | `.cache/research-checks-v1/small-stack.json` 中 52、64 KiB 均通过 |
-| 跨平台全套测试 | 633 项均有通过记录。Windows 627 项通过、6 项跳过。两套 Linux 分别 605 项通过、28 项跳过。见[运行说明](platform-checks.md)和[覆盖报告](../analysis/results/platform-coverage.json)。分别记录成功与跳过，按完整测试名取并集 |
+| 跨平台全套测试 | 637 项均有通过记录。Windows 631 项通过、6 项跳过。两套 Linux 分别 609 项通过、28 项跳过。见[运行说明](platform-checks.md)和[覆盖报告](../analysis/results/platform-coverage.json)。分别记录成功与跳过，按完整测试名取并集 |
 | v0.5 完整调用 | 三套环境每套 128 轮，每轮四次公开测试调用。共 1,536 条计时，详见[v0.5 契约](../analysis/results/pure-public-v5-path-contract.json)。解封装拒绝只核对功能 |
 | v0.4 公开向量重放 | Windows MSVC、Linux GCC、Linux Clang 各 128 轮，共 5,760 条。CSV、输出摘要、统计重放与 Lean 有限算术通过[契约](../analysis/results/side-channel-contract.json)关联 |
 | 未覆盖 | 远程 CI、全套发布验收、独立安全评审、固定 SHAKE 的具体安全性以及生产环境 |
@@ -153,7 +153,7 @@ BCH16 微基准平均约 1.889 ms，BCH0 约 0.910 ms，差约 0.979 ms；标签
 
 当前原生修复将公开 BCH 编码、syndrome 和解码下沉到 `src/vcb_kem/_bch_native.c`：秘密核心使用固定宽度整数、公开循环界、固定大小数组和掩码，合法输入不在 Python 中按比特值短路。`scripts/build_native.py` 按解释器选择 ABI/架构并生成 Python/C 源与实际扩展的绑定清单；发布采用按目标暂存的不可变目录和原子指针，扩展放在真实 `.pyz` 旁并验证实际加载。缺失、过期或混版扩展明确失败而不回退，Python 固定工作量实现仅保留为私有测试参照。
 
-BCH 独立复测保存为 `analysis/results/bch-native-timing.csv` 和 `bch-native-timing.json`，不覆盖历史 before/after。128 轮、每块每类 128 次，共 1024 条记录且语义全部正确；BCH0/1/16/17 均值为 0.280704/0.280094/0.280054/0.280049 ms，BCH1/16/17 相对 BCH0 的置换检验 p 分别约 0.8060/0.8293/0.8220，本轮未复现旧的显著差异。该结果与当时源码及实际二进制哈希绑定，但统计不显著不是恒定时间认证。
+历史 BCH 独立复测当时保存为 `analysis/results/bch-native-timing.csv` 和 `bch-native-timing.json`，这两个文件现已由本轮采样更新。以下数值仅对应旧快照。128 轮、每块每类 128 次，共 1024 条记录且语义全部正确；BCH0/1/16/17 均值为 0.280704/0.280094/0.280054/0.280049 ms，BCH1/16/17 相对 BCH0 的置换检验 p 分别约 0.8060/0.8293/0.8220，本轮未复现旧的显著差异。该结果与当时源码及实际二进制哈希绑定，但统计不显著不是恒定时间认证。
 
 当前非 BCH 修复进一步将 PKE KeyGen、Encrypt/重加密、Decrypt、SHAKE 派生、采样、环运算、PAM/Gray、解密失败选择和 FO 最终选择下沉到必需的 `_pke_native` 扩展；封装的 `G(a||m)` 与 `H(m,c)` 也使用原生派生。`select/finish` 仅接受整数 0/1，不再使用 `PyObject_IsTrue`。Python 私有实现只作差分参照，缺失扩展明确失败。受控 Sponge 和秘密临时缓冲用后清理，但不据此宣称寄存器或 Python 对象副本被完整擦除。完整真实 `decaps` 复测使用 `analysis/pke_native_timing.py`，发布生命周期与核心周期证据由 `analysis/release_timing.py` 单独绑定。Python/原生边界、编译器与微架构、缓存、GC、内存安全和独立审计仍需生产审查。完整修复、统计和限制见 `docs/side-channel.md`。
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import ctypes
 from ctypes import wintypes
+import errno
 import os
 from pathlib import Path
 import stat
@@ -25,7 +26,7 @@ def create_trusted_directory(path: str | os.PathLike[str]) -> Path:
     """Create one isolated directory below an existing, verified parent chain."""
     if os.name == "nt":
         return _windows_create(_absolute(path))
-    if os.name == "posix" and sys.platform.startswith("linux"):
+    if os.name == "posix" and (sys.platform.startswith("linux") or sys.platform == "darwin"):
         return _posix_create(_absolute(path))
     raise UnsupportedPlatformError(
         f"trusted directories are unsupported on {os.name}/{sys.platform}"
@@ -36,7 +37,7 @@ def verify_trusted_directory(path: str | os.PathLike[str]) -> Path:
     """Verify an isolated directory and every component of its absolute path."""
     if os.name == "nt":
         return _windows_verify(_absolute(path))
-    if os.name == "posix" and sys.platform.startswith("linux"):
+    if os.name == "posix" and (sys.platform.startswith("linux") or sys.platform == "darwin"):
         return _posix_verify(_absolute(path), isolated_leaf=True)
     raise UnsupportedPlatformError(
         f"trusted directories are unsupported on {os.name}/{sys.platform}"
@@ -47,11 +48,51 @@ def verify_trusted_file(path: str | os.PathLike[str]) -> Path:
     """Verify a single-link regular file below an isolated trusted directory."""
     if os.name == "nt":
         return _windows_verify_file(_absolute(path))
-    if os.name == "posix" and sys.platform.startswith("linux"):
+    if os.name == "posix" and (sys.platform.startswith("linux") or sys.platform == "darwin"):
         return _posix_verify_file(_absolute(path))
     raise UnsupportedPlatformError(
         f"trusted files are unsupported on {os.name}/{sys.platform}"
     )
+
+
+def _darwin_acl(descriptor: int, path: Path) -> None:
+    """Check the same open object as fstat. Reject all extended allow entries."""
+    if sys.platform != "darwin":
+        return
+    try:
+        lib = ctypes.CDLL("/usr/lib/libSystem.B.dylib", use_errno=True)
+        lib.acl_get_fd.argtypes = [ctypes.c_int]
+        lib.acl_get_fd.restype = ctypes.c_void_p
+        lib.acl_free.argtypes = [ctypes.c_void_p]
+        lib.acl_get_entry.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.POINTER(ctypes.c_void_p)]
+        lib.acl_get_tag_type.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int)]
+        lib.acl_valid.argtypes = [ctypes.c_void_p]
+    except (AttributeError, OSError) as error:
+        raise UnsupportedPlatformError("Darwin ACL verification unavailable") from error
+    ctypes.set_errno(0)
+    acl = lib.acl_get_fd(descriptor)
+    if not acl:
+        if ctypes.get_errno() == errno.ENOENT:  # FILESEC_ACL not present on the open object
+            return
+        raise TrustedDirectoryError(f"cannot inspect Darwin ACL: {path}")
+    try:
+        if lib.acl_valid(acl) != 0:
+            raise TrustedDirectoryError(f"invalid Darwin ACL: {path}")
+        entry = ctypes.c_void_p()
+        tag = ctypes.c_int()
+        cursor = 0  # ACL_FIRST_ENTRY
+        while True:
+            ctypes.set_errno(0)
+            status = lib.acl_get_entry(acl, cursor, ctypes.byref(entry))
+            if status == -1 and ctypes.get_errno() == errno.EINVAL:
+                return  # end of the previously validated ACL on Darwin
+            if status != 0 or not entry or lib.acl_get_tag_type(entry, ctypes.byref(tag)) != 0:
+                raise TrustedDirectoryError(f"cannot read Darwin ACL entry: {path}")
+            if tag.value != 2:  # ACL_EXTENDED_DENY
+                raise TrustedDirectoryError(f"unexpected Darwin ACL grant: {path}")
+            cursor = -1  # ACL_NEXT_ENTRY
+    finally:
+        lib.acl_free(acl)
 
 
 def _posix_verify(path: Path, *, isolated_leaf: bool) -> Path:
@@ -67,6 +108,7 @@ def _posix_verify(path: Path, *, isolated_leaf: bool) -> Path:
             descriptor = os.open(os.sep, flags)
         except OSError as error:
             raise TrustedDirectoryError("cannot open filesystem root without following links") from error
+        _darwin_acl(descriptor, Path(path.anchor))
         _check_posix_directory(
             os.fstat(descriptor),
             Path(path.anchor),
@@ -83,6 +125,7 @@ def _posix_verify(path: Path, *, isolated_leaf: bool) -> Path:
                 ) from error
             os.close(descriptor)
             descriptor = next_descriptor
+            _darwin_acl(descriptor, target)
             _check_posix_directory(
                 os.fstat(descriptor),
                 target,
@@ -154,6 +197,7 @@ def _posix_verify_file(path: Path) -> Path:
     except OSError as error:
         raise TrustedDirectoryError(f"cannot open trusted file without following links: {path}") from error
     try:
+        _darwin_acl(descriptor, path)
         _check_posix_file(os.fstat(descriptor), path, current_uid=os.geteuid())
     finally:
         os.close(descriptor)

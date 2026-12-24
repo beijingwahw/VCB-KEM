@@ -158,6 +158,12 @@ MODULES = {
         "decode_image low_write zx_or seta_eq shifted masked flag_equiv one_step finish "
         "loop_all full_scan access_exact addresses window region binary_flag returned reader_equivalence"
     ).split()),
+    "V5Kernels.lean": tuple("Kernels." + t for t in (
+        "exact_image gcc_fix clang_fix msvc_fix negative_multiplier diff_order clang_difference "
+        "msvc_reduce gcc_ntt clang_ntt msvc_ntt half_zx product_zx butterfly_spec "
+        "gcc_select clang_select msvc_select mask_low mask_high mask_sar double_byte "
+        "counter round gf_prefix bch_product ntt_result ntt_bytes"
+    ).split()),
 }
 THEOREMS = tuple(t for group in MODULES.values() for t in group)
 INCLUDED_SOURCES = ("_pke_native.c", "_bch_native.c", "bch.py", "params.py",

@@ -120,15 +120,18 @@ def run(target, bin_dir):
     sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
     from vcb_kem import bch, pke
     from vcb_kem._native import native_metadata
+    from analysis import native_kernels
     env["binaries"] = {}
+    env["native_kernels"] = {}
     for name, mod in (("bch", bch), ("pke", pke)):
         build = native_metadata(mod._native_module())
         require(build["compiler"]["family"] == compiler, "build native extensions with " + compiler)
         env["binaries"][name] = build["loaded_binary"]["sha256"]
+        loaded = Path(build["loaded_binary"]["path"]).read_bytes()
+        env["native_kernels"][name] = native_kernels.attest(loaded, compiler, name, env["binaries"][name])
         if target == "linux-gcc" and name == "pke":
             from analysis import amd64_validation
-            loaded = Path(build["loaded_binary"]["path"])
-            env["amd64_validator"] = amd64_validation.attest(loaded.read_bytes(), env["binaries"][name])
+            env["amd64_validator"] = amd64_validation.attest(loaded, env["binaries"][name])
     env["native_table"] = check_native_table(pke._native_module())
     from analysis import v5_game_contract, v5_dynamic_contract, v5_sponge_contract, v5_c_ops, real_sampler_crosscheck
     proof = json.loads((RESULTS / "qrom-lean.json").read_bytes())
@@ -202,6 +205,23 @@ def bind_game(reports, proof, outer, core):
     return digest_value
 
 
+def bind_kernels(reports, proof, outer, core):
+    from analysis import native_kernels
+    base = native_kernels.contract()
+    require(outer["security_obligations"].get("native_kernels") == core.get("native_kernels") == base,
+            "inconsistent native kernel contracts")
+    require(proof["formal_sha256"].get("V5Kernels.lean") == base["lean_sha256"]
+            and proof["v5_game_replay"]["sources"].get("analysis/native_kernels.py") == base["checker_sha256"]
+            and all(name in proof["checked_axioms"] for name in base["theorems"]),
+            "unbound native kernel proof")
+    for target in TARGETS:
+        report = reports[target]
+        compiler = target.split("-")[1]
+        expected = {module: native_kernels.expected(compiler, module, report["binaries"][module])
+                    for module in ("pke", "bch")}
+        require(report.get("native_kernels") == expected, "loaded native kernels differ: " + target)
+
+
 def bind_validator(reports, proof, outer, core):
     from analysis import amd64_validation
     base = amd64_validation.contract()
@@ -263,6 +283,7 @@ def main():
         core = json.loads((RESULTS / "pke-core-semantics.json").read_bytes())
         result["v5_game_replay_sha256"] = bind_game(reports, proof, outer, core)
         bind_validator(reports, proof, outer, core)
+        bind_kernels(reports, proof, outer, core)
         contract = json.loads((RESULTS / "side-channel-contract.json").read_bytes())
         v5_path = RESULTS / "pure-public-v5-path-contract.json"
         v5 = json.loads(v5_path.read_bytes())

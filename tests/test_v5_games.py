@@ -17,6 +17,68 @@ class GameReplayTests(unittest.TestCase):
         cls.inputs, cls.fields = game.fixture()
         cls.report = json.loads((game.ROOT / "analysis/results/qrom-lean.json").read_bytes())
 
+    def test_kernel_images_every_byte_and_permissions(self):
+        from analysis import native_kernels as k
+        images = k.images(k.LEAN.read_text(encoding="utf8"))
+        self.assertEqual((len(images), sum(map(len, images.values()))), (10, 687))
+        for compiler in ("gcc", "clang", "msvc"):
+            for module in ("pke", "bch"):
+                # Synthetic read-only fixtures, never loaded or run.
+                raw = bytearray(0x8000)
+                if compiler == "msvc":
+                    raw[:2] = b"MZ"
+                    struct.pack_into("<I", raw, 60, 128)
+                    struct.pack_into("<4sHH12xH2xH", raw, 128, b"PE\0\0", 0x8664, 1, 240, 0x20b)
+                    struct.pack_into("<8sIIII12xI", raw, 392, b".text", 0x7000, 0x1000,
+                                     0x7000, 0x400, 0x60000020)
+                    permission, mask = 431, 0x80
+                else:
+                    k.HEADER.pack_into(raw, 0, b"\x7fELF\x02\x01\x01", 3, 62, 1, 0,
+                                       64, 0, 0, 64, 56, 1, 64, 0, 0)
+                    k.SEGMENT.pack_into(raw, 64, 1, 5, 0, 0, 0, len(raw), len(raw), 1)
+                    permission, mask = 68, 2
+                ranges = []
+                for name, (cc, mod, addr, _, size) in k.BLOCKS.items():
+                    if (cc, mod) == (compiler, module):
+                        pos = addr - (0xc00 if compiler == "msvc" else 0)
+                        raw[pos:pos+size] = images[name]
+                        ranges.extend(range(pos, pos+size))
+                good = k.sha(raw)
+                self.assertEqual(k.attest(raw, compiler, module, good), k.expected(compiler, module, good))
+                with self.assertRaisesRegex(ValueError, "digest"):
+                    k.attest(raw, compiler, module, "0" * 64)
+                for i in ranges:
+                    raw[i] ^= 1
+                    with self.assertRaises(ValueError):
+                        k.attest(raw, compiler, module, k.sha(raw))
+                    raw[i] ^= 1
+                raw[permission] ^= mask
+                with self.assertRaisesRegex(ValueError, "permissions"):
+                    k.attest(raw, compiler, module, k.sha(raw))
+
+    def test_native_kernels_bind_compiler_and_proof(self):
+        from analysis import native_kernels as k
+        base = k.contract()
+        self.assertFalse(base["full_native_equivalence"])
+        outer = {"security_obligations": {"native_kernels": base}}
+        core = {"native_kernels": base}
+        reports = {}
+        for target in verify_platform.TARGETS:
+            binaries = {m: k.sha((target + m).encode()) for m in ("pke", "bch")}
+            blocks = {m: k.expected(target.split("-")[1], m, d) for m, d in binaries.items()}
+            reports[target] = {"binaries": binaries, "native_kernels": blocks}
+        verify_platform.bind_kernels(reports, self.report, outer, core)
+        proof = copy.deepcopy(self.report)
+        del proof["checked_axioms"]["VCB.Kernels.bch_product"]
+        with self.assertRaises(RuntimeError):
+            verify_platform.bind_kernels(reports, proof, outer, core)
+        for target in verify_platform.TARGETS:
+            for module in ("pke", "bch"):
+                altered = copy.deepcopy(reports)
+                altered[target]["native_kernels"][module]["blocks"].popitem()
+                with self.assertRaises(RuntimeError):
+                    verify_platform.bind_kernels(altered, self.report, outer, core)
+
     def test_validator_elf_symbol_and_every_byte(self):
         from analysis import amd64_validation as elf
         # A file-layout fixture only. It is never loaded or executed.

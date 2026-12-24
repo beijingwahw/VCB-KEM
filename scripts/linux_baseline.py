@@ -741,6 +741,9 @@ def container_build_arguments(
         # GCC can merge the final zero stores of distinct cleanup paths. Keep
         # each call site attributable in DWARF for the per-line native audit.
         environment["CFLAGS"] = "-fno-crossjumping"
+    elif compiler == "clang":
+        # Keep the scalar clearing loop and distinct cleanup tails visible.
+        environment["CFLAGS"] = "-fno-unroll-loops -mllvm -enable-tail-merge=false -momit-leaf-frame-pointer"
     command = ["docker", "run", "--rm", "--pull=never"]
     if platform is not None:
         command.append(f"--platform={platform}")

@@ -733,7 +733,8 @@ static void poly_add(Poly output, const Poly left, const Poly right)
 
 static void ntt(Poly output, const Poly input)
 {
-    uint32_t zeta_index = 1;
+    /* Keep the public running index explicit even under loop strength reduction. */
+    volatile uint32_t zeta_index = 1;
     uint32_t length;
     uint32_t index;
 

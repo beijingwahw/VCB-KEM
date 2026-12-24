@@ -294,7 +294,8 @@ class LinuxBaselineTests(unittest.TestCase):
                         self.assertIn(variable, command)
                     self.assertEqual(
                         [flag for flag in command if flag.startswith("CFLAGS=")],
-                        ["CFLAGS=-fno-crossjumping"] if compiler == "gcc" else [],
+                        ["CFLAGS=-fno-crossjumping"] if compiler == "gcc" else
+                        ["CFLAGS=-fno-unroll-loops -mllvm -enable-tail-merge=false -momit-leaf-frame-pointer"],
                     )
                     self.assertNotIn("git", command)
                     self.assertEqual(

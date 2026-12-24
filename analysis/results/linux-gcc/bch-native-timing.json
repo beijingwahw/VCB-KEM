@@ -20,7 +20,7 @@
     "schedule_seed": 1456144900,
     "permutation_seed": 1456144901,
     "reduction_reason": "",
-    "wall_seconds_including_fixture_setup_and_statistics": 4.223508776000017,
+    "wall_seconds_including_fixture_setup_and_statistics": 4.171691910999996,
     "source_sha256": {
       "src/vcb_kem/_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
       "src/vcb_kem/bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
@@ -36,12 +36,12 @@
       "analysis/release_timing.py": "2f00ce8940416fea6ec97890dc5f7d2f3fa9a3fbe8ec51b384578fb60b4d0b7b"
     },
     "native_binary": {
-      "path": "/root/.cache/vcb-kem/native-v1/_bch_native-90b87b59476ef401-d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a/_bch_native.cpython-314t-x86_64-linux-gnu.so",
-      "sha256": "d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a",
+      "path": "/root/.cache/vcb-kem/native-v1/_bch_native-23cb38f0af7617b3-a76cf57cec9e43b8cf034e22f34a5fe6c512103f4b21178d5c609edf4ae75d36/_bch_native.cpython-314t-x86_64-linux-gnu.so",
+      "sha256": "a76cf57cec9e43b8cf034e22f34a5fe6c512103f4b21178d5c609edf4ae75d36",
       "build": {
         "schema": "vcb-native-build-v1",
         "module": "_bch_native",
-        "created_utc": "2026-12-24T03:23:23.553376+00:00",
+        "created_utc": "2026-12-24T11:09:19.557838+00:00",
         "target": {
           "implementation": "cpython",
           "python_version": [
@@ -60,11 +60,11 @@
           "gil_disabled": true
         },
         "target_id": "cpython-314t-linux-x86_64",
-        "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+        "python_sha256": "23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091",
         "python_sources": {
           "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
           "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-          "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+          "_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
           "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
           "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
           "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -84,7 +84,7 @@
         },
         "binary": {
           "filename": "_bch_native.cpython-314t-x86_64-linux-gnu.so",
-          "sha256": "d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a",
+          "sha256": "a76cf57cec9e43b8cf034e22f34a5fe6c512103f4b21178d5c609edf4ae75d36",
           "format": "ELF",
           "machine": 62,
           "type": 3
@@ -146,8 +146,9 @@
             "-Wall",
             "-Wextra",
             "-Werror",
+            "-fno-crossjumping",
             "-DVCB_SOURCE_SHA256=\"5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b\"",
-            "-DVCB_PYTHON_SHA256=\"90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029\"",
+            "-DVCB_PYTHON_SHA256=\"23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091\"",
             "-DVCB_BUILD_ABI=\"cpython-314t-x86_64-linux-gnu\"",
             "-DVCB_POINTER_BITS=64",
             "-DVCB_LITTLE_ENDIAN=1",
@@ -157,18 +158,18 @@
             "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/_bch_native.c",
             "-shared",
             "-o",
-            "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._bch_native-wvu083ue/_bch_native.cpython-314t-x86_64-linux-gnu.so"
+            "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._bch_native-vlvusr1v/_bch_native.cpython-314t-x86_64-linux-gnu.so"
           ],
-          "cwd": "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._bch_native-wvu083ue",
+          "cwd": "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._bch_native-vlvusr1v",
           "stdout": "",
           "stderr": "",
           "returncode": 0
         },
-        "manifest_sha256": "ceae89b44175c874792f3a34d715c516e2566100a0ea3d12237bae93ea15f7e5",
+        "manifest_sha256": "7250fa5be2715e9aacba9fa9250971be1873cde2ef6dcd79ee07b705bd6d8c0f",
         "loaded_binary": {
-          "path": "/root/.cache/vcb-kem/native-v1/_bch_native-90b87b59476ef401-d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a/_bch_native.cpython-314t-x86_64-linux-gnu.so",
-          "sha256": "d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a",
-          "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+          "path": "/root/.cache/vcb-kem/native-v1/_bch_native-23cb38f0af7617b3-a76cf57cec9e43b8cf034e22f34a5fe6c512103f4b21178d5c609edf4ae75d36/_bch_native.cpython-314t-x86_64-linux-gnu.so",
+          "sha256": "a76cf57cec9e43b8cf034e22f34a5fe6c512103f4b21178d5c609edf4ae75d36",
+          "python_sha256": "23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091",
           "suffixes": [
             ".cpython-314t-x86_64-linux-gnu.so",
             ".abi3.so",
@@ -180,7 +181,7 @@
         "verified_python_sources": {
           "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
           "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-          "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+          "_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
           "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
           "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
           "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -282,7 +283,7 @@
       "BCH16",
       "BCH17"
     ],
-    "setup_seconds": 0.42542040800003633
+    "setup_seconds": 0.40772892600000077
   },
   "previous_after_descriptive": {
     "note": "Historical Python after-stage report is absent in this checkout; no cross-stage comparison is claimed.",
@@ -292,7 +293,7 @@
   },
   "raw_data": {
     "path": "analysis/results/bch-native-timing.csv",
-    "sha256": "f3ebfe89df9f541bd45e9bd93632095e7076a9f1f61665572e5e4042591e6e19",
+    "sha256": "fcf037f7c81693043b7bf92797dde19a3b82cffda4fcabad6d8eebbb807c6e40",
     "records": 1024,
     "all_output_semantics_passed": true
   },
@@ -301,132 +302,132 @@
     "decode_block": {
       "BCH0": {
         "count": 256,
-        "mean": 1736611.09765625,
-        "median": 1685506.0,
-        "stdev": 128974.49460910006,
-        "min": 1566863,
-        "max": 2211636,
-        "p05": 1599744.0,
-        "p95": 1979495.75
+        "mean": 1710654.93359375,
+        "median": 1685732.0,
+        "stdev": 89910.42754138145,
+        "min": 1567781,
+        "max": 2109760,
+        "p05": 1599792.0,
+        "p95": 1890359.5
       },
       "BCH1": {
         "count": 256,
-        "mean": 1747105.48046875,
-        "median": 1685623.5,
-        "stdev": 142109.93024548315,
-        "min": 1581036,
-        "max": 2331173,
-        "p05": 1598376.5,
-        "p95": 2009107.5
+        "mean": 1713596.16015625,
+        "median": 1682899.0,
+        "stdev": 101589.86109242482,
+        "min": 1567624,
+        "max": 2291341,
+        "p05": 1600172.5,
+        "p95": 1893281.25
       },
       "BCH16": {
         "count": 256,
-        "mean": 1745011.40625,
-        "median": 1688895.0,
-        "stdev": 136190.23881836372,
-        "min": 1569600,
-        "max": 2283142,
-        "p05": 1599471.25,
-        "p95": 1993393.0
+        "mean": 1708382.62890625,
+        "median": 1681482.0,
+        "stdev": 92981.59635367332,
+        "min": 1565522,
+        "max": 2041592,
+        "p05": 1598477.75,
+        "p95": 1886198.0
       },
       "BCH17": {
         "count": 256,
-        "mean": 1732954.01171875,
-        "median": 1683693.0,
-        "stdev": 127322.1815201994,
-        "min": 1567876,
-        "max": 2359097,
-        "p05": 1602744.0,
-        "p95": 1965077.25
+        "mean": 1711074.91796875,
+        "median": 1684752.5,
+        "stdev": 97858.51274993167,
+        "min": 1547887,
+        "max": 2113741,
+        "p05": 1601380.0,
+        "p95": 1909845.5
       }
     },
     "decode_block_by_block": {
       "BCH0": {
         "0": {
           "count": 128,
-          "mean": 1738663.34375,
-          "median": 1686769.5,
-          "stdev": 131458.12475074816,
-          "min": 1566863,
-          "max": 2211636,
-          "p05": 1599199.0,
-          "p95": 1992587.2999999996
+          "mean": 1709943.453125,
+          "median": 1683996.5,
+          "stdev": 95742.5802865112,
+          "min": 1567781,
+          "max": 2109760,
+          "p05": 1597173.4,
+          "p95": 1895958.7
         },
         "1": {
           "count": 128,
-          "mean": 1734558.8515625,
-          "median": 1684478.5,
-          "stdev": 126925.53678902649,
-          "min": 1571184,
-          "max": 2205051,
-          "p05": 1601409.95,
-          "p95": 1975285.25
+          "mean": 1711366.4140625,
+          "median": 1694212.0,
+          "stdev": 84046.18098660701,
+          "min": 1589192,
+          "max": 1943545,
+          "p05": 1600504.2,
+          "p95": 1876774.75
         }
       },
       "BCH1": {
         "0": {
           "count": 128,
-          "mean": 1754706.5546875,
-          "median": 1683536.5,
-          "stdev": 152691.4166829382,
-          "min": 1585260,
-          "max": 2313676,
-          "p05": 1613928.7,
-          "p95": 2099844.9999999995
+          "mean": 1705811.40625,
+          "median": 1680102.0,
+          "stdev": 87719.77769444468,
+          "min": 1574879,
+          "max": 2008003,
+          "p05": 1597263.9,
+          "p95": 1863420.75
         },
         "1": {
           "count": 128,
-          "mean": 1739504.40625,
-          "median": 1693377.0,
-          "stdev": 130837.11581604819,
-          "min": 1581036,
-          "max": 2331173,
-          "p05": 1592397.9,
-          "p95": 1989870.2999999998
+          "mean": 1721380.9140625,
+          "median": 1689207.0,
+          "stdev": 113601.69443361928,
+          "min": 1567624,
+          "max": 2291341,
+          "p05": 1602321.45,
+          "p95": 1904107.65
         }
       },
       "BCH16": {
         "0": {
           "count": 128,
-          "mean": 1749133.90625,
-          "median": 1685536.5,
-          "stdev": 140160.9483894291,
-          "min": 1589691,
-          "max": 2264913,
-          "p05": 1601691.75,
-          "p95": 2005867.3499999999
+          "mean": 1707783.7734375,
+          "median": 1676819.0,
+          "stdev": 92199.11050147515,
+          "min": 1565522,
+          "max": 2041592,
+          "p05": 1602198.8,
+          "p95": 1886331.45
         },
         "1": {
           "count": 128,
-          "mean": 1740888.90625,
-          "median": 1699625.0,
-          "stdev": 132522.67245965655,
-          "min": 1569600,
-          "max": 2283142,
-          "p05": 1599858.05,
-          "p95": 1981562.3499999999
+          "mean": 1708981.484375,
+          "median": 1686638.5,
+          "stdev": 94116.05097837209,
+          "min": 1578483,
+          "max": 1993909,
+          "p05": 1597681.6,
+          "p95": 1884643.15
         }
       },
       "BCH17": {
         "0": {
           "count": 128,
-          "mean": 1736145.5546875,
-          "median": 1683602.5,
-          "stdev": 134914.34671390985,
-          "min": 1567876,
-          "max": 2359097,
-          "p05": 1605628.95,
-          "p95": 1989393.5999999999
+          "mean": 1711851.921875,
+          "median": 1690334.0,
+          "stdev": 96322.90744809197,
+          "min": 1569472,
+          "max": 2112536,
+          "p05": 1597717.75,
+          "p95": 1895420.1
         },
         "1": {
           "count": 128,
-          "mean": 1729762.46875,
-          "median": 1684929.0,
-          "stdev": 119695.89693721884,
-          "min": 1571058,
-          "max": 2333756,
-          "p05": 1601389.85,
-          "p95": 1934082.4
+          "mean": 1710297.9140625,
+          "median": 1680214.0,
+          "stdev": 99742.97671926244,
+          "min": 1547887,
+          "max": 2113741,
+          "p05": 1604731.3,
+          "p95": 1919301.45
         }
       }
     },
@@ -438,41 +439,41 @@
         "direction": {
           "elapsed_ns": "other-minus-baseline"
         },
-        "difference": 10494.3828125,
-        "baseline_mean": 1736611.09765625,
-        "other_mean": 1747105.48046875,
+        "difference": 2941.2265625,
+        "baseline_mean": 1710654.93359375,
+        "other_mean": 1713596.16015625,
         "label_permutation": {
-          "p_value": 0.3926518370407398,
+          "p_value": 0.7313171707073232,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "welch": {
-          "difference": 10494.3828125,
-          "t": 0.8749396018006432,
+          "difference": 2941.2265625,
+          "t": 0.3468868278967785,
           "tail": "normal approximation",
-          "p_value": 0.3816067698374586
+          "p_value": 0.7286763427635679
         },
-        "rank_biserial_correlation": 0.03143310546875,
+        "rank_biserial_correlation": -0.0074615478515625,
         "paired_round_cluster_count": 128,
         "round_label_permutation": {
           "method": "paired round sign flips",
-          "extreme": 783,
-          "p_value": 0.19595101224693826,
+          "extreme": 2543,
+          "p_value": 0.635841039740065,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "cluster_bootstrap": {
           "resamples": 2000,
-          "mean_difference": 10494.3828125,
+          "mean_difference": 2941.2265625,
           "method": "paired round means, nearest-rank percentiles",
           "ci95": [
-            -5064.73046875,
-            26004.38671875
+            -9066.23046875,
+            15080.3203125
           ]
         },
         "holm": {
           "rank": 1,
-          "adjusted_p_value": 0.5878530367408148,
+          "adjusted_p_value": 1.0,
           "family": "bch:elapsed_ns:pooled-v1"
         }
       },
@@ -483,41 +484,41 @@
         "direction": {
           "elapsed_ns": "other-minus-baseline"
         },
-        "difference": 8400.30859375,
-        "baseline_mean": 1736611.09765625,
-        "other_mean": 1745011.40625,
+        "difference": -2272.3046875,
+        "baseline_mean": 1710654.93359375,
+        "other_mean": 1708382.62890625,
         "label_permutation": {
-          "p_value": 0.47813046738315423,
+          "p_value": 0.7833041739565109,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "welch": {
-          "difference": 8400.30859375,
-          "t": 0.7165619086470296,
+          "difference": -2272.3046875,
+          "t": -0.2810901042037538,
           "tail": "normal approximation",
-          "p_value": 0.47364445509892594
+          "p_value": 0.7786412910156366
         },
-        "rank_biserial_correlation": 0.034698486328125,
+        "rank_biserial_correlation": -0.0333099365234375,
         "paired_round_cluster_count": 128,
         "round_label_permutation": {
           "method": "paired round sign flips",
-          "extreme": 956,
-          "p_value": 0.23919020244938766,
+          "extreme": 2625,
+          "p_value": 0.6563359160209947,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "cluster_bootstrap": {
           "resamples": 2000,
-          "mean_difference": 8400.30859375,
+          "mean_difference": -2272.3046875,
           "method": "paired round means, nearest-rank percentiles",
           "ci95": [
-            -4756.578125,
-            22017.0078125
+            -12748.12890625,
+            7466.7421875
           ]
         },
         "holm": {
           "rank": 2,
-          "adjusted_p_value": 0.5878530367408148,
+          "adjusted_p_value": 1.0,
           "family": "bch:elapsed_ns:pooled-v1"
         }
       },
@@ -528,41 +529,41 @@
         "direction": {
           "elapsed_ns": "other-minus-baseline"
         },
-        "difference": -3657.0859375,
-        "baseline_mean": 1736611.09765625,
-        "other_mean": 1732954.01171875,
+        "difference": 419.984375,
+        "baseline_mean": 1710654.93359375,
+        "other_mean": 1711074.91796875,
         "label_permutation": {
-          "p_value": 0.7460634841289677,
+          "p_value": 0.9590102474381405,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "welch": {
-          "difference": -3657.0859375,
-          "t": -0.3228629031136208,
+          "difference": 419.984375,
+          "t": 0.05056565451012577,
           "tail": "normal approximation",
-          "p_value": 0.7467990719824227
+          "p_value": 0.9596716315275586
         },
-        "rank_biserial_correlation": -0.007049560546875,
+        "rank_biserial_correlation": -0.0128631591796875,
         "paired_round_cluster_count": 128,
         "round_label_permutation": {
           "method": "paired round sign flips",
-          "extreme": 2401,
-          "p_value": 0.6003499125218695,
+          "extreme": 3805,
+          "p_value": 0.9512621844538866,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "cluster_bootstrap": {
           "resamples": 2000,
-          "mean_difference": -3657.0859375,
+          "mean_difference": 419.984375,
           "method": "paired round means, nearest-rank percentiles",
           "ci95": [
-            -16084.80859375,
-            9664.39453125
+            -10786.71484375,
+            12241.07421875
           ]
         },
         "holm": {
           "rank": 3,
-          "adjusted_p_value": 0.6003499125218695,
+          "adjusted_p_value": 1.0,
           "family": "bch:elapsed_ns:pooled-v1"
         }
       }
@@ -576,36 +577,173 @@
           "direction": {
             "elapsed_ns": "other-minus-baseline"
           },
-          "difference": 16043.2109375,
-          "baseline_mean": 1738663.34375,
-          "other_mean": 1754706.5546875,
+          "difference": -4132.046875,
+          "baseline_mean": 1709943.453125,
+          "other_mean": 1705811.40625,
           "label_permutation": {
-            "p_value": 0.374656335916021,
+            "p_value": 0.7193201699575106,
             "permutations": 4000,
             "p_value_resolution": 0.00024993751562109475
           },
           "welch": {
-            "difference": 16043.2109375,
-            "t": 0.9008555375228136,
+            "difference": -4132.046875,
+            "t": -0.36001732024792027,
             "tail": "normal approximation",
-            "p_value": 0.3676651341565977
+            "p_value": 0.7188341811556291
           },
-          "rank_biserial_correlation": 0.0361328125,
+          "rank_biserial_correlation": -0.01031494140625,
           "paired_round_cluster_count": 128,
           "round_label_permutation": {
             "method": "paired round sign flips",
-            "extreme": 681,
-            "p_value": 0.1704573856535866,
+            "extreme": 2291,
+            "p_value": 0.5728567858035492,
             "permutations": 4000,
             "p_value_resolution": 0.00024993751562109475
           },
           "cluster_bootstrap": {
             "resamples": 2000,
-            "mean_difference": 16043.2109375,
+            "mean_difference": -4132.046875,
             "method": "paired round means, nearest-rank percentiles",
             "ci95": [
-              -8020.3125,
-              39490.78125
+              -19174.90625,
+              10163.1015625
+            ]
+          },
+          "holm": {
+            "rank": 2,
+            "adjusted_p_value": 1.0,
+            "family": "bch:elapsed_ns:weight-block-strata-v1"
+          }
+        },
+        "BCH16": {
+          "baseline": "BCH0",
+          "other": "BCH16",
+          "metric": "elapsed_ns",
+          "direction": {
+            "elapsed_ns": "other-minus-baseline"
+          },
+          "difference": -2159.6796875,
+          "baseline_mean": 1709943.453125,
+          "other_mean": 1707783.7734375,
+          "label_permutation": {
+            "p_value": 0.8540364908772807,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "welch": {
+            "difference": -2159.6796875,
+            "t": -0.18382688143675407,
+            "tail": "normal approximation",
+            "p_value": 0.8541492671515278
+          },
+          "rank_biserial_correlation": -0.014892578125,
+          "paired_round_cluster_count": 128,
+          "round_label_permutation": {
+            "method": "paired round sign flips",
+            "extreme": 3143,
+            "p_value": 0.7858035491127218,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "cluster_bootstrap": {
+            "resamples": 2000,
+            "mean_difference": -2159.6796875,
+            "method": "paired round means, nearest-rank percentiles",
+            "ci95": [
+              -18183.09375,
+              12905.609375
+            ]
+          },
+          "holm": {
+            "rank": 4,
+            "adjusted_p_value": 1.0,
+            "family": "bch:elapsed_ns:weight-block-strata-v1"
+          }
+        },
+        "BCH17": {
+          "baseline": "BCH0",
+          "other": "BCH17",
+          "metric": "elapsed_ns",
+          "direction": {
+            "elapsed_ns": "other-minus-baseline"
+          },
+          "difference": 1908.46875,
+          "baseline_mean": 1709943.453125,
+          "other_mean": 1711851.921875,
+          "label_permutation": {
+            "p_value": 0.8767808047988003,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "welch": {
+            "difference": 1908.46875,
+            "t": 0.1589841099207846,
+            "tail": "normal approximation",
+            "p_value": 0.8736813930426637
+          },
+          "rank_biserial_correlation": 0.0240478515625,
+          "paired_round_cluster_count": 128,
+          "round_label_permutation": {
+            "method": "paired round sign flips",
+            "extreme": 3237,
+            "p_value": 0.8092976755811048,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "cluster_bootstrap": {
+            "resamples": 2000,
+            "mean_difference": 1908.46875,
+            "method": "paired round means, nearest-rank percentiles",
+            "ci95": [
+              -13309.875,
+              17433.046875
+            ]
+          },
+          "holm": {
+            "rank": 5,
+            "adjusted_p_value": 1.0,
+            "family": "bch:elapsed_ns:weight-block-strata-v1"
+          }
+        }
+      },
+      "1": {
+        "BCH1": {
+          "baseline": "BCH0",
+          "other": "BCH1",
+          "metric": "elapsed_ns",
+          "direction": {
+            "elapsed_ns": "other-minus-baseline"
+          },
+          "difference": 10014.5,
+          "baseline_mean": 1711366.4140625,
+          "other_mean": 1721380.9140625,
+          "label_permutation": {
+            "p_value": 0.44713821544613847,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "welch": {
+            "difference": 10014.5,
+            "t": 0.8017795034214521,
+            "tail": "normal approximation",
+            "p_value": 0.4226805170209491
+          },
+          "rank_biserial_correlation": -0.0045166015625,
+          "paired_round_cluster_count": 128,
+          "round_label_permutation": {
+            "method": "paired round sign flips",
+            "extreme": 1118,
+            "p_value": 0.279680079980005,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "cluster_bootstrap": {
+            "resamples": 2000,
+            "mean_difference": 10014.5,
+            "method": "paired round means, nearest-rank percentiles",
+            "ci95": [
+              -6981.4375,
+              28334.96875
             ]
           },
           "holm": {
@@ -621,173 +759,36 @@
           "direction": {
             "elapsed_ns": "other-minus-baseline"
           },
-          "difference": 10470.5625,
-          "baseline_mean": 1738663.34375,
-          "other_mean": 1749133.90625,
+          "difference": -2384.9296875,
+          "baseline_mean": 1711366.4140625,
+          "other_mean": 1708981.484375,
           "label_permutation": {
-            "p_value": 0.5481129717570608,
+            "p_value": 0.8365408647838041,
             "permutations": 4000,
             "p_value_resolution": 0.00024993751562109475
           },
           "welch": {
-            "difference": 10470.5625,
-            "t": 0.6164628715603032,
+            "difference": -2384.9296875,
+            "t": -0.21383920185544855,
             "tail": "normal approximation",
-            "p_value": 0.5375890693181675
+            "p_value": 0.8306724532975379
           },
-          "rank_biserial_correlation": 0.0377197265625,
+          "rank_biserial_correlation": -0.05279541015625,
           "paired_round_cluster_count": 128,
           "round_label_permutation": {
             "method": "paired round sign flips",
-            "extreme": 1468,
-            "p_value": 0.36715821044738817,
+            "extreme": 2984,
+            "p_value": 0.7460634841289677,
             "permutations": 4000,
             "p_value_resolution": 0.00024993751562109475
           },
           "cluster_bootstrap": {
             "resamples": 2000,
-            "mean_difference": 10470.5625,
+            "mean_difference": -2384.9296875,
             "method": "paired round means, nearest-rank percentiles",
             "ci95": [
-              -11215.8203125,
-              32438.90625
-            ]
-          },
-          "holm": {
-            "rank": 2,
-            "adjusted_p_value": 1.0,
-            "family": "bch:elapsed_ns:weight-block-strata-v1"
-          }
-        },
-        "BCH17": {
-          "baseline": "BCH0",
-          "other": "BCH17",
-          "metric": "elapsed_ns",
-          "direction": {
-            "elapsed_ns": "other-minus-baseline"
-          },
-          "difference": -2517.7890625,
-          "baseline_mean": 1738663.34375,
-          "other_mean": 1736145.5546875,
-          "label_permutation": {
-            "p_value": 0.8827793051737066,
-            "permutations": 4000,
-            "p_value_resolution": 0.00024993751562109475
-          },
-          "welch": {
-            "difference": -2517.7890625,
-            "t": -0.1512214612828132,
-            "tail": "normal approximation",
-            "p_value": 0.8798010213171339
-          },
-          "rank_biserial_correlation": -0.01171875,
-          "paired_round_cluster_count": 128,
-          "round_label_permutation": {
-            "method": "paired round sign flips",
-            "extreme": 3308,
-            "p_value": 0.8270432391902024,
-            "permutations": 4000,
-            "p_value_resolution": 0.00024993751562109475
-          },
-          "cluster_bootstrap": {
-            "resamples": 2000,
-            "mean_difference": -2517.7890625,
-            "method": "paired round means, nearest-rank percentiles",
-            "ci95": [
-              -24601.625,
-              19867.15625
-            ]
-          },
-          "holm": {
-            "rank": 6,
-            "adjusted_p_value": 1.0,
-            "family": "bch:elapsed_ns:weight-block-strata-v1"
-          }
-        }
-      },
-      "1": {
-        "BCH1": {
-          "baseline": "BCH0",
-          "other": "BCH1",
-          "metric": "elapsed_ns",
-          "direction": {
-            "elapsed_ns": "other-minus-baseline"
-          },
-          "difference": 4945.5546875,
-          "baseline_mean": 1734558.8515625,
-          "other_mean": 1739504.40625,
-          "label_permutation": {
-            "p_value": 0.759810047488128,
-            "permutations": 4000,
-            "p_value_resolution": 0.00024993751562109475
-          },
-          "welch": {
-            "difference": 4945.5546875,
-            "t": 0.306948135065038,
-            "tail": "normal approximation",
-            "p_value": 0.7588828498844921
-          },
-          "rank_biserial_correlation": 0.0296630859375,
-          "paired_round_cluster_count": 128,
-          "round_label_permutation": {
-            "method": "paired round sign flips",
-            "extreme": 2647,
-            "p_value": 0.6618345413646588,
-            "permutations": 4000,
-            "p_value_resolution": 0.00024993751562109475
-          },
-          "cluster_bootstrap": {
-            "resamples": 2000,
-            "mean_difference": 4945.5546875,
-            "method": "paired round means, nearest-rank percentiles",
-            "ci95": [
-              -15931.6640625,
-              27375.1875
-            ]
-          },
-          "holm": {
-            "rank": 5,
-            "adjusted_p_value": 1.0,
-            "family": "bch:elapsed_ns:weight-block-strata-v1"
-          }
-        },
-        "BCH16": {
-          "baseline": "BCH0",
-          "other": "BCH16",
-          "metric": "elapsed_ns",
-          "direction": {
-            "elapsed_ns": "other-minus-baseline"
-          },
-          "difference": 6330.0546875,
-          "baseline_mean": 1734558.8515625,
-          "other_mean": 1740888.90625,
-          "label_permutation": {
-            "p_value": 0.6915771057235691,
-            "permutations": 4000,
-            "p_value_resolution": 0.00024993751562109475
-          },
-          "welch": {
-            "difference": 6330.0546875,
-            "t": 0.3902794906293804,
-            "tail": "normal approximation",
-            "p_value": 0.6963298873477533
-          },
-          "rank_biserial_correlation": 0.0362548828125,
-          "paired_round_cluster_count": 128,
-          "round_label_permutation": {
-            "method": "paired round sign flips",
-            "extreme": 2055,
-            "p_value": 0.5138715321169708,
-            "permutations": 4000,
-            "p_value_resolution": 0.00024993751562109475
-          },
-          "cluster_bootstrap": {
-            "resamples": 2000,
-            "mean_difference": 6330.0546875,
-            "method": "paired round means, nearest-rank percentiles",
-            "ci95": [
-              -10863.53125,
-              25131.4375
+              -15971.6640625,
+              11785.2734375
             ]
           },
           "holm": {
@@ -803,40 +804,40 @@
           "direction": {
             "elapsed_ns": "other-minus-baseline"
           },
-          "difference": -4796.3828125,
-          "baseline_mean": 1734558.8515625,
-          "other_mean": 1729762.46875,
+          "difference": -1068.5,
+          "baseline_mean": 1711366.4140625,
+          "other_mean": 1710297.9140625,
           "label_permutation": {
-            "p_value": 0.7543114221444639,
+            "p_value": 0.9187703074231443,
             "permutations": 4000,
             "p_value_resolution": 0.00024993751562109475
           },
           "welch": {
-            "difference": -4796.3828125,
-            "t": -0.3110401670426416,
+            "difference": -1068.5,
+            "t": -0.09268222228730055,
             "tail": "normal approximation",
-            "p_value": 0.7557700861682779
+            "p_value": 0.9261560207713634
           },
-          "rank_biserial_correlation": -0.003173828125,
+          "rank_biserial_correlation": -0.0526123046875,
           "paired_round_cluster_count": 128,
           "round_label_permutation": {
             "method": "paired round sign flips",
-            "extreme": 2414,
-            "p_value": 0.6035991002249438,
+            "extreme": 3537,
+            "p_value": 0.8842789302674331,
             "permutations": 4000,
             "p_value_resolution": 0.00024993751562109475
           },
           "cluster_bootstrap": {
             "resamples": 2000,
-            "mean_difference": -4796.3828125,
+            "mean_difference": -1068.5,
             "method": "paired round means, nearest-rank percentiles",
             "ci95": [
-              -22476.1328125,
-              13205.609375
+              -15624.7109375,
+              13757.890625
             ]
           },
           "holm": {
-            "rank": 4,
+            "rank": 6,
             "adjusted_p_value": 1.0,
             "family": "bch:elapsed_ns:weight-block-strata-v1"
           }

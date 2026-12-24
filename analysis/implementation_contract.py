@@ -19,7 +19,7 @@ if __name__ == "__main__" and not __package__:
     import sys
     sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from scripts.verify_qrom import MODULES, STANDARD
-from analysis import amd64_validation
+from analysis import amd64_validation, native_kernels
 PYTHON = ROOT / "src/vcb_kem/pure_public_v5.py"
 PKE_C = ROOT / "src/vcb_kem/_pke_native.c"
 LEAN = ROOT / "formal/VCB.lean"
@@ -400,6 +400,7 @@ def verify(*, functional_only: bool = False) -> dict[str, object]:
             "decoded_margin": "VCB.QGame.Joint.V5.Loop.Binary.decoded_margin",
             "decoded_conditional64": "VCB.QGame.Joint.V5.Loop.Binary.decoded_conditional64",
             "amd64_validator": amd64_validation.contract(),
+            "native_kernels": native_kernels.contract(),
             "conditional_scope": {
                 "status": "sufficient-conditions-only",
                 "numeric_premises_proved": False,

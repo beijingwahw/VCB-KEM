@@ -609,19 +609,21 @@ def _validate_loaded_binaries(
     if not isinstance(loaded, list) or len(loaded) != 2:
         raise DiagnosticsError(f"{compiler} {size}-byte stack run did not load both native libraries")
     record = baseline["compilers"][compiler]
-    expected_paths = {
-        _container_path("/baseline", baseline["root"], record["native"][module]["path"])
-        for module in MODULES
-    }
-    actual_paths = set()
-    actual_hashes = set()
+    expected = {}
+    for module in MODULES:
+        native = record["evidence_context"]["native"][module]
+        digest = record["artifacts"][module]
+        directory = f"{module}-{native['python_sha256'][:16]}-{digest}"
+        expected[f"/tmp/.cache/vcb-kem/native-v1/{directory}/{native['binary']['path']}"] = digest
     for binary in loaded:
-        if not isinstance(binary, dict) or not isinstance(binary.get("path"), str):
-            raise DiagnosticsError(f"{compiler} {size}-byte native load record is invalid")
-        actual_paths.add(binary["path"])
-        actual_hashes.add(binary.get("sha256"))
-    if actual_paths != expected_paths or actual_hashes != set(record["artifacts"].values()):
-        raise DiagnosticsError(f"{compiler} {size}-byte stack run loaded unbound native libraries")
+        if (
+            not isinstance(binary, dict)
+            or binary.get("source") != "verified-per-user-copy"
+            or not isinstance(binary.get("path"), str)
+            or binary["path"] not in expected
+            or binary.get("sha256") != expected.pop(binary["path"])
+        ):
+            raise DiagnosticsError(f"{compiler} {size}-byte stack run loaded unbound native libraries")
 
 
 def _validate_stack_configuration(

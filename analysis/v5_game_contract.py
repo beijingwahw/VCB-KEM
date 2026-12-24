@@ -28,7 +28,7 @@ MODULES = ("V5Wire.lean", "V5Experiment.lean", "V5Hybrids.lean", "V5Codec.lean",
            "V5Uniform.lean", "V5Packed.lean", "V5Adaptive.lean", "V5ConcreteClosure.lean",
            "V5Binary.lean", "V5ByteAPI.lean", "V5ByteGame.lean", "V5RowFailure.lean",
            "V5Validation.lean", "V5KeyMemory.lean", "V5Accumulator.lean",
-           "V5Slices.lean", "V5DecodedGame.lean", "V5KeySource.lean", "V5AMD64.lean")
+           "V5Slices.lean", "V5DecodedGame.lean", "V5KeySource.lean", "V5AMD64.lean", "V5Kernels.lean")
 SAMPLER_REPORT = ROOT / "analysis/results/real-sampler-crosscheck.json"
 SAMPLER_RUNNER = 'import V5Packed\n#eval VCB.QGame.Joint.V5.Loop.runSampler "real-input.txt" "sampler.bin"\n'
 RUNNER = 'import V5KeySource\n#eval VCB.QGame.Joint.V5.runFixture "calls.txt" "hashes.bin" "outputs.bin" (VCB.QGame.Joint.V5.Loop.Binary.runDecoded "byte-api.bin")\n'
@@ -41,6 +41,7 @@ def sha(data):
 def bindings():
     paths = [Path(__file__), Path(dynamic.__file__), Path(sponge.__file__), Path(v5_c_ops.__file__),
              Path(sampler.__file__), sampler.INPUT, SAMPLER_REPORT, ROOT / "analysis/amd64_validation.py",
+             ROOT / "analysis/native_kernels.py",
              ROOT / "analysis/v5_round_lift.py", ROOT / "analysis/v5_sampler_lift.py", ROOT / "analysis/pke_trace.py", VECTOR, ROOT / "scripts/verify_qrom.py"]
     paths += [ROOT / "formal" / name for name in MODULES]
     paths += [ROOT / "src/vcb_kem" / name for name in (

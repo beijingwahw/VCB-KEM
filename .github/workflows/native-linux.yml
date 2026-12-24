@@ -15,6 +15,13 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Supply the pinned provenance record to the diagnostic build
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: malb/lattice-estimator
+          ref: f31b86fe490ab11abb4a69efa13007583791e10a
+          path: .cache/lattice-estimator
+          persist-credentials: false
       - name: Run pinned Linux baseline
         run: python3 scripts/linux_baseline.py --output-root "$RUNNER_TEMP/native-linux-baseline" --base-image public.ecr.aws/docker/library/python:3.14-trixie
       - name: Run extended Linux diagnostics

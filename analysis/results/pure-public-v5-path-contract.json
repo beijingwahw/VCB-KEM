@@ -2,45 +2,45 @@
   "schema": "vcb-v5-path-contract-v1",
   "runs": {
     "windows-msvc": {
-      "csv_sha256": "90015516840660253bd43569cefb8d3a7e7aca797da2813558bce1bc1e8d40cf",
-      "report_sha256": "8e65280b6d6e8b70af9236b3bd1911c79034035a1caf590ee621fd879a89717f",
+      "csv_sha256": "29bb65ec4412d55185f721369a701e06483eab3b53ab66c476796ee574d3c1b0",
+      "report_sha256": "262549075b40ab568d27fcda022ad18e5989a4f66ae8feac58c841be431bd611",
       "native_sha256": {
-        "pke": "2cf0c516bbfb18849a1993da3659becbc9328126afc84d494e7cf6662d1707ca",
-        "bch": "273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064"
+        "pke": "5e9d8a894da9e9afeef2412641924e2d652b80d9e3bb611ceac992cb8cf10735",
+        "bch": "dc54525e8f482afa12ae272eaa56f9c7a0d251c795a8020e5e9535de166b13ad"
       },
       "interpreter_sha256": "434b361fe0c5960d404974feed493db47f2603a1ace2574312104fbed0182c6f",
       "statistics": {
         "encaps": {
           "count": 128,
-          "minimum_ns": 559100,
-          "sum_ns": 76309500,
-          "maximum_ns": 1462100,
-          "mean_ns": 596167.96875,
-          "median_ns": 575600.0
+          "minimum_ns": 564700,
+          "sum_ns": 75217700,
+          "maximum_ns": 789800,
+          "mean_ns": 587638.28125,
+          "median_ns": 576450.0
         },
         "decaps": {
           "count": 128,
-          "minimum_ns": 4116900,
-          "sum_ns": 548159400,
-          "maximum_ns": 4944600,
-          "mean_ns": 4282495.3125,
-          "median_ns": 4227600.0
+          "minimum_ns": 4123900,
+          "sum_ns": 552994700,
+          "maximum_ns": 6355200,
+          "mean_ns": 4320271.09375,
+          "median_ns": 4237200.0
         },
         "decaps_from_seed": {
           "count": 128,
-          "minimum_ns": 6876800,
-          "sum_ns": 927817500,
-          "maximum_ns": 8952400,
-          "mean_ns": 7248574.21875,
-          "median_ns": 7147550.0
+          "minimum_ns": 6960500,
+          "sum_ns": 933617100,
+          "maximum_ns": 8336200,
+          "mean_ns": 7293883.59375,
+          "median_ns": 7195900.0
         },
         "encaps_deterministic": {
           "count": 128,
-          "minimum_ns": 558000,
-          "sum_ns": 75571800,
-          "maximum_ns": 1168700,
-          "mean_ns": 590404.6875,
-          "median_ns": 575300.0
+          "minimum_ns": 560500,
+          "sum_ns": 74969200,
+          "maximum_ns": 830600,
+          "mean_ns": 585696.875,
+          "median_ns": 574450.0
         }
       },
       "mismatches": {
@@ -51,45 +51,45 @@
       }
     },
     "linux-gcc": {
-      "csv_sha256": "bffaefa6e59eba6a7586d4b29f0e9f737abe38c9e7b02dc4c44409d8b6334846",
-      "report_sha256": "b64bf21269c74191dabb7fe585a2c5796e46f93c5ac18a675dc651a4624824c1",
+      "csv_sha256": "e4a154f190e072da9f3b391db3d9df907edd0cde7d3c3c3834d1c74fab991a39",
+      "report_sha256": "ad205aa0d5bac8e73c7c736e862260cb7a297c68885dfff177798cd9aa0c5a16",
       "native_sha256": {
-        "pke": "6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7",
-        "bch": "d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a"
+        "pke": "70c97a7512e5851a2bce3aea665b5a52a27c402ce1302731b502f731595885f6",
+        "bch": "a76cf57cec9e43b8cf034e22f34a5fe6c512103f4b21178d5c609edf4ae75d36"
       },
       "interpreter_sha256": "9bcfc06e5c3b277ce2124d33d29fb2268381568b9792e01e72a1f6a40a6a7a3a",
       "statistics": {
         "encaps": {
           "count": 128,
-          "minimum_ns": 615600,
-          "sum_ns": 82739046,
-          "maximum_ns": 1474200,
-          "mean_ns": 646398.796875,
-          "median_ns": 629316.5
+          "minimum_ns": 615843,
+          "sum_ns": 82530797,
+          "maximum_ns": 1163404,
+          "mean_ns": 644771.8515625,
+          "median_ns": 631540.0
         },
         "decaps": {
           "count": 128,
-          "minimum_ns": 3933936,
-          "sum_ns": 526104571,
-          "maximum_ns": 4675559,
-          "mean_ns": 4110191.9609375,
-          "median_ns": 4073301.0
+          "minimum_ns": 3915070,
+          "sum_ns": 527842029,
+          "maximum_ns": 6043995,
+          "mean_ns": 4123765.8515625,
+          "median_ns": 4067081.0
         },
         "decaps_from_seed": {
           "count": 128,
-          "minimum_ns": 7074503,
-          "sum_ns": 932959352,
-          "maximum_ns": 8140875,
-          "mean_ns": 7288744.9375,
-          "median_ns": 7239463.0
+          "minimum_ns": 7013595,
+          "sum_ns": 932413754,
+          "maximum_ns": 8505573,
+          "mean_ns": 7284482.453125,
+          "median_ns": 7209909.5
         },
         "encaps_deterministic": {
           "count": 128,
-          "minimum_ns": 615389,
-          "sum_ns": 83684059,
-          "maximum_ns": 1856457,
-          "mean_ns": 653781.7109375,
-          "median_ns": 629729.0
+          "minimum_ns": 617470,
+          "sum_ns": 82373790,
+          "maximum_ns": 1182401,
+          "mean_ns": 643545.234375,
+          "median_ns": 630570.5
         }
       },
       "mismatches": {
@@ -100,45 +100,45 @@
       }
     },
     "linux-clang": {
-      "csv_sha256": "4c6aace88bfd9af4e77ad1f17177a196690022271da509264b7b1fa2d1c05c12",
-      "report_sha256": "fcea938e35fb825f368be914119a1e8dfca5e121b101b2475a012c1a91a8ba16",
+      "csv_sha256": "ee28acb658899a704a0c88039a7f6fa13bd095c5ffb8dca9d82b5d824455e8b7",
+      "report_sha256": "c4b7263548bb9cbc286838e5bea10c83f630e303cf10623a4f9815853bd66345",
       "native_sha256": {
-        "pke": "a52325072c995b1e31ebd006aed6059f8f58408b9c47a314276225f40219742a",
-        "bch": "382f9dc7f5ec843b92e88c4c22022f4952a77317b4533b7f5950db3c7d5ac83d"
+        "pke": "d25bc2751e4190d3ed07caed3698417a66eab217f7e6416b4713b60016e5b608",
+        "bch": "8bcbe6a297b205c960824cec44e65fbdf9afefe07416b29c4111da0a31572b4f"
       },
       "interpreter_sha256": "9bcfc06e5c3b277ce2124d33d29fb2268381568b9792e01e72a1f6a40a6a7a3a",
       "statistics": {
         "encaps": {
           "count": 128,
-          "minimum_ns": 599661,
-          "sum_ns": 81304358,
-          "maximum_ns": 965113,
-          "mean_ns": 635190.296875,
-          "median_ns": 617628.5
+          "minimum_ns": 551425,
+          "sum_ns": 73853198,
+          "maximum_ns": 742926,
+          "mean_ns": 576978.109375,
+          "median_ns": 568686.5
         },
         "decaps": {
           "count": 128,
-          "minimum_ns": 4051589,
-          "sum_ns": 544483391,
-          "maximum_ns": 5854008,
-          "mean_ns": 4253776.4921875,
-          "median_ns": 4167919.0
+          "minimum_ns": 4146525,
+          "sum_ns": 544964272,
+          "maximum_ns": 5558861,
+          "mean_ns": 4257533.375,
+          "median_ns": 4214689.0
         },
         "decaps_from_seed": {
           "count": 128,
-          "minimum_ns": 6487662,
-          "sum_ns": 867544344,
-          "maximum_ns": 9424908,
-          "mean_ns": 6777690.1875,
-          "median_ns": 6657005.5
+          "minimum_ns": 6622298,
+          "sum_ns": 867482969,
+          "maximum_ns": 7729141,
+          "mean_ns": 6777210.6953125,
+          "median_ns": 6733127.5
         },
         "encaps_deterministic": {
           "count": 128,
-          "minimum_ns": 598659,
-          "sum_ns": 81246988,
-          "maximum_ns": 1021251,
-          "mean_ns": 634742.09375,
-          "median_ns": 619665.5
+          "minimum_ns": 555005,
+          "sum_ns": 73726679,
+          "maximum_ns": 838855,
+          "mean_ns": 575989.6796875,
+          "median_ns": 566452.0
         }
       },
       "mismatches": {
@@ -151,6 +151,6 @@
   },
   "calls": 1536,
   "verifier_sha256": "c2908dcb3eae95819badb490bef118ad7ff0dafceb5edf9f3777e29f3c72dfdb",
-  "formal_sha256": "8876a80e814d057ca9b3276e6f2dac002b992b01b805d2ac10a3debd87c7338f",
+  "formal_sha256": "12304a0f6ff30673881605b97ffa4cdd202d1bd8eb8d02e83da729e20813a4ea",
   "scope": "Wall-clock performance of successful v0.5 test calls. No leakage inference or security premise."
 }

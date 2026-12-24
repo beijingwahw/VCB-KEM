@@ -59,7 +59,7 @@
     },
     "native_pke": {
       "path": "src/vcb_kem/_pke_native.c",
-      "sha256": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e"
+      "sha256": "bcebfe6755a2dad0b51dfcc3ec980d37a88e897d0be2d6401a2c33950cf4e82c"
     },
     "interface_lean": {
       "path": "formal/PKEInterface.lean",

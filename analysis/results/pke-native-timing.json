@@ -2,7 +2,7 @@
   "schema": "vcb-kem-v0.4-pke-native-timing-v1",
   "metadata": {
     "status": "current native full-decapsulation local retest; not a constant-time certification",
-    "timestamp_utc": "2026-12-24T03:26:52.074054+00:00",
+    "timestamp_utc": "2026-12-24T11:09:37.898279+00:00",
     "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
     "gil_enabled": true,
     "python_implementation": "CPython",
@@ -24,7 +24,7 @@
       "src/vcb_kem/ring.py": "c427e0aa76b104e98867bd865ac24db057d9baeaa01d0d8c33cfdc5dfcef336b",
       "src/vcb_kem/params.py": "361d149453191ef99cd9eb601c5234836d49a07bd8ebf5af5ed850b438a0ec79",
       "src/vcb_kem/_bch_native.c": "5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b",
-      "src/vcb_kem/_pke_native.c": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e",
+      "src/vcb_kem/_pke_native.c": "bcebfe6755a2dad0b51dfcc3ec980d37a88e897d0be2d6401a2c33950cf4e82c",
       "scripts/build_native.py": "73a257e45d4b35f8342ae18b9264cfff6703f4ef070c921be348be943046b348",
       "scripts/build.py": "f8091c995925b550131a30a0df85284b08b6f68090819f97e3e15bfccaafa514",
       "analysis/side_channel.py": "245092493de8c52c641dc1b9ff0e2755340c77c4dd81ee108de73b441b2ec9c4",
@@ -38,12 +38,12 @@
     },
     "native_binaries": {
       "pke": {
-        "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_pke_native-90b87b59476ef401-2cf0c516bbfb18849a1993da3659becbc9328126afc84d494e7cf6662d1707ca\\_pke_native.cp314-win_amd64.pyd",
-        "sha256": "2cf0c516bbfb18849a1993da3659becbc9328126afc84d494e7cf6662d1707ca",
+        "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_pke_native-23cb38f0af7617b3-5e9d8a894da9e9afeef2412641924e2d652b80d9e3bb611ceac992cb8cf10735\\_pke_native.cp314-win_amd64.pyd",
+        "sha256": "5e9d8a894da9e9afeef2412641924e2d652b80d9e3bb611ceac992cb8cf10735",
         "build": {
           "schema": "vcb-native-build-v1",
           "module": "_pke_native",
-          "created_utc": "2026-12-23T23:44:51.985620+00:00",
+          "created_utc": "2026-12-24T11:09:20.145745+00:00",
           "target": {
             "implementation": "cpython",
             "python_version": [
@@ -62,11 +62,11 @@
             "gil_disabled": false
           },
           "target_id": "cpython-314-win-amd64",
-          "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+          "python_sha256": "23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091",
           "python_sources": {
             "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
             "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-            "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+            "_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
             "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
             "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
             "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -82,11 +82,11 @@
           "source": {
             "path": "src/vcb_kem/_pke_native.c",
             "name": "_pke_native.c",
-            "sha256": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e"
+            "sha256": "bcebfe6755a2dad0b51dfcc3ec980d37a88e897d0be2d6401a2c33950cf4e82c"
           },
           "binary": {
             "filename": "_pke_native.cp314-win_amd64.pyd",
-            "sha256": "2cf0c516bbfb18849a1993da3659becbc9328126afc84d494e7cf6662d1707ca",
+            "sha256": "5e9d8a894da9e9afeef2412641924e2d652b80d9e3bb611ceac992cb8cf10735",
             "format": "PE",
             "machine": 34404,
             "optional_magic": 523
@@ -94,7 +94,7 @@
           "debug_symbols": [
             {
               "filename": "_pke_native.pdb",
-              "sha256": "45d4851a909be7ac8fefd6d57a5a1ae7835ea269bcf575fbcc7f701836dc1d39"
+              "sha256": "bab66f36e7b3337d461c066c9a524ec61b80d3c41ea11eb10cdd6de69447d570"
             }
           ],
           "compiler": {
@@ -113,7 +113,7 @@
                 "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
                 "/nologo",
                 "/EP",
-                "D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-jlm6lk2i\\target-probe.c"
+                "D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-uk0be1lg\\target-probe.c"
               ],
               "returncode": 0,
               "stdout": "\n\nVCB_TARGET_X64\n\n\n\n\n\n\n\n",
@@ -139,16 +139,16 @@
               "/WX",
               "/std:c11",
               "/Z7",
-              "/DVCB_SOURCE_SHA256=\"0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e\"",
-              "/DVCB_PYTHON_SHA256=\"90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029\"",
+              "/DVCB_SOURCE_SHA256=\"bcebfe6755a2dad0b51dfcc3ec980d37a88e897d0be2d6401a2c33950cf4e82c\"",
+              "/DVCB_PYTHON_SHA256=\"23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091\"",
               "/DVCB_BUILD_ABI=\"cp314-win_amd64\"",
               "/DVCB_POINTER_BITS=64",
               "/DVCB_LITTLE_ENDIAN=1",
               "/IC:\\Users\\ASUS\\tools\\python314\\Include",
               "/IC:\\Users\\ASUS\\tools\\python314\\Include",
               "D:\\VCB-KEM\\src\\vcb_kem\\_pke_native.c",
-              "/FeD:\\VCB-KEM\\src\\vcb_kem\\._pke_native-jlm6lk2i\\_pke_native.cp314-win_amd64.pyd",
-              "/FoD:\\VCB-KEM\\src\\vcb_kem\\._pke_native-jlm6lk2i\\",
+              "/FeD:\\VCB-KEM\\src\\vcb_kem\\._pke_native-uk0be1lg\\_pke_native.cp314-win_amd64.pyd",
+              "/FoD:\\VCB-KEM\\src\\vcb_kem\\._pke_native-uk0be1lg\\",
               "/link",
               "/LIBPATH:C:\\Users\\ASUS\\tools\\python314\\libs",
               "python314.lib",
@@ -159,16 +159,16 @@
               "/DEBUG:FULL",
               "/PDB:_pke_native.pdb"
             ],
-            "cwd": "D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-jlm6lk2i",
-            "stdout": "_pke_native.c\n  姝ｅ湪鍒涘缓搴� D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-jlm6lk2i\\_pke_native.cp314-win_amd64.lib 鍜屽璞� D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-jlm6lk2i\\_pke_native.cp314-win_amd64.exp\n",
+            "cwd": "D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-uk0be1lg",
+            "stdout": "_pke_native.c\n  姝ｅ湪鍒涘缓搴� D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-uk0be1lg\\_pke_native.cp314-win_amd64.lib 鍜屽璞� D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-uk0be1lg\\_pke_native.cp314-win_amd64.exp\n",
             "stderr": "",
             "returncode": 0
           },
-          "manifest_sha256": "7f48bdd9a5345f80e879e5c4bc4c9e2841718304c20032c51ef67c11b6bfcdce",
+          "manifest_sha256": "4e999ff69d3c94edce756bd4e398b07f8be5f1e1da3a4f5f06a144656fd663e4",
           "loaded_binary": {
-            "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_pke_native-90b87b59476ef401-2cf0c516bbfb18849a1993da3659becbc9328126afc84d494e7cf6662d1707ca\\_pke_native.cp314-win_amd64.pyd",
-            "sha256": "2cf0c516bbfb18849a1993da3659becbc9328126afc84d494e7cf6662d1707ca",
-            "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+            "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_pke_native-23cb38f0af7617b3-5e9d8a894da9e9afeef2412641924e2d652b80d9e3bb611ceac992cb8cf10735\\_pke_native.cp314-win_amd64.pyd",
+            "sha256": "5e9d8a894da9e9afeef2412641924e2d652b80d9e3bb611ceac992cb8cf10735",
+            "python_sha256": "23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091",
             "suffixes": [
               ".cp314-win_amd64.pyd",
               ".pyd"
@@ -179,7 +179,7 @@
           "verified_python_sources": {
             "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
             "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-            "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+            "_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
             "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
             "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
             "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -196,12 +196,12 @@
         }
       },
       "bch": {
-        "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_bch_native-90b87b59476ef401-273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064\\_bch_native.cp314-win_amd64.pyd",
-        "sha256": "273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064",
+        "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_bch_native-23cb38f0af7617b3-dc54525e8f482afa12ae272eaa56f9c7a0d251c795a8020e5e9535de166b13ad\\_bch_native.cp314-win_amd64.pyd",
+        "sha256": "dc54525e8f482afa12ae272eaa56f9c7a0d251c795a8020e5e9535de166b13ad",
         "build": {
           "schema": "vcb-native-build-v1",
           "module": "_bch_native",
-          "created_utc": "2026-12-23T23:44:49.847885+00:00",
+          "created_utc": "2026-12-24T11:09:17.973703+00:00",
           "target": {
             "implementation": "cpython",
             "python_version": [
@@ -220,11 +220,11 @@
             "gil_disabled": false
           },
           "target_id": "cpython-314-win-amd64",
-          "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+          "python_sha256": "23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091",
           "python_sources": {
             "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
             "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-            "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+            "_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
             "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
             "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
             "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -244,7 +244,7 @@
           },
           "binary": {
             "filename": "_bch_native.cp314-win_amd64.pyd",
-            "sha256": "273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064",
+            "sha256": "dc54525e8f482afa12ae272eaa56f9c7a0d251c795a8020e5e9535de166b13ad",
             "format": "PE",
             "machine": 34404,
             "optional_magic": 523
@@ -252,7 +252,7 @@
           "debug_symbols": [
             {
               "filename": "_bch_native.pdb",
-              "sha256": "38715d12aa94c7404836c219fe1c679d0a84a5940b0a8d8ba1dadf94f7144756"
+              "sha256": "47ad8264ff44a25300cd38dc0963c5daecc6589e543879fe351040e8eedbeb5d"
             }
           ],
           "compiler": {
@@ -271,7 +271,7 @@
                 "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
                 "/nologo",
                 "/EP",
-                "D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m\\target-probe.c"
+                "D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-s8b7gvek\\target-probe.c"
               ],
               "returncode": 0,
               "stdout": "\n\nVCB_TARGET_X64\n\n\n\n\n\n\n\n",
@@ -298,15 +298,15 @@
               "/std:c11",
               "/Z7",
               "/DVCB_SOURCE_SHA256=\"5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b\"",
-              "/DVCB_PYTHON_SHA256=\"90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029\"",
+              "/DVCB_PYTHON_SHA256=\"23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091\"",
               "/DVCB_BUILD_ABI=\"cp314-win_amd64\"",
               "/DVCB_POINTER_BITS=64",
               "/DVCB_LITTLE_ENDIAN=1",
               "/IC:\\Users\\ASUS\\tools\\python314\\Include",
               "/IC:\\Users\\ASUS\\tools\\python314\\Include",
               "D:\\VCB-KEM\\src\\vcb_kem\\_bch_native.c",
-              "/FeD:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m\\_bch_native.cp314-win_amd64.pyd",
-              "/FoD:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m\\",
+              "/FeD:\\VCB-KEM\\src\\vcb_kem\\._bch_native-s8b7gvek\\_bch_native.cp314-win_amd64.pyd",
+              "/FoD:\\VCB-KEM\\src\\vcb_kem\\._bch_native-s8b7gvek\\",
               "/link",
               "/LIBPATH:C:\\Users\\ASUS\\tools\\python314\\libs",
               "python314.lib",
@@ -317,16 +317,16 @@
               "/DEBUG:FULL",
               "/PDB:_bch_native.pdb"
             ],
-            "cwd": "D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m",
-            "stdout": "_bch_native.c\n  姝ｅ湪鍒涘缓搴� D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m\\_bch_native.cp314-win_amd64.lib 鍜屽璞� D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m\\_bch_native.cp314-win_amd64.exp\n",
+            "cwd": "D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-s8b7gvek",
+            "stdout": "_bch_native.c\n  姝ｅ湪鍒涘缓搴� D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-s8b7gvek\\_bch_native.cp314-win_amd64.lib 鍜屽璞� D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-s8b7gvek\\_bch_native.cp314-win_amd64.exp\n",
             "stderr": "",
             "returncode": 0
           },
-          "manifest_sha256": "4156ba079c7736420af168f9ca2e3f0db6e9e3be2819bf5029bcd32ab1df93bd",
+          "manifest_sha256": "05f9ed006381e88907891d0d7a033f5260098ac141acfa6b75f1383365390e37",
           "loaded_binary": {
-            "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_bch_native-90b87b59476ef401-273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064\\_bch_native.cp314-win_amd64.pyd",
-            "sha256": "273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064",
-            "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+            "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_bch_native-23cb38f0af7617b3-dc54525e8f482afa12ae272eaa56f9c7a0d251c795a8020e5e9535de166b13ad\\_bch_native.cp314-win_amd64.pyd",
+            "sha256": "dc54525e8f482afa12ae272eaa56f9c7a0d251c795a8020e5e9535de166b13ad",
+            "python_sha256": "23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091",
             "suffixes": [
               ".cp314-win_amd64.pyd",
               ".pyd"
@@ -337,7 +337,7 @@
           "verified_python_sources": {
             "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
             "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-            "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+            "_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
             "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
             "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
             "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -388,7 +388,7 @@
     "gc_stats_before_write": [
       {
         "collections": 19,
-        "collected": 12050,
+        "collected": 12040,
         "uncollectable": 0
       },
       {
@@ -413,8 +413,8 @@
       "Welch tail probabilities use a normal approximation; permutation p-values use the add-one estimator and have finite resolution.",
       "Only the standalone decoder corpus has assigned BCH weights. The three additional valid cases use public message boundaries."
     ],
-    "fixture_setup_seconds": 0.4807989999972051,
-    "measurement_wall_seconds_including_statistics": 5.343143799997051
+    "fixture_setup_seconds": 0.4450462999957381,
+    "measurement_wall_seconds_including_statistics": 5.231910500006052
   },
   "fixtures": {
     "schema": "vcb-kem-timing-fixtures-v1",
@@ -491,11 +491,11 @@
       "BCH16",
       "BCH17"
     ],
-    "setup_seconds": 0.4807989999972051
+    "setup_seconds": 0.4450462999957381
   },
   "raw_data": {
     "path": "analysis/results/pke-native-timing.csv",
-    "sha256": "c92f4fe1e28a7f061afb243c27defa8902b9419332777ae8124ad456da34b292",
+    "sha256": "d2bdc49d47ad86b3835ea2a8b8fc74d4af860e70b21e651d9e760b84530986e4",
     "records": 896,
     "all_output_semantics_passed": true
   },
@@ -506,73 +506,73 @@
     "decaps": {
       "valid": {
         "count": 128,
-        "mean": 4302071.875,
-        "median": 4224450.0,
-        "stdev": 299830.10489472386,
-        "min": 4131700,
-        "max": 6935600,
-        "p05": 4137805.0,
-        "p95": 4641769.999999999
+        "mean": 4218060.15625,
+        "median": 4172150.0,
+        "stdev": 129394.72742963512,
+        "min": 4065300,
+        "max": 4838200,
+        "p05": 4097500.0,
+        "p95": 4459760.0
       },
       "random-invalid": {
         "count": 128,
-        "mean": 4300600.78125,
-        "median": 4246350.0,
-        "stdev": 225502.9124927036,
-        "min": 4101600,
-        "max": 5668400,
-        "p05": 4133565.0,
-        "p95": 4601885.0
+        "mean": 4259167.96875,
+        "median": 4180500.0,
+        "stdev": 195469.9606112237,
+        "min": 4056000,
+        "max": 5191100,
+        "p05": 4123275.0,
+        "p95": 4687469.999999999
       },
       "tampered-u": {
         "count": 128,
-        "mean": 4279325,
-        "median": 4209450.0,
-        "stdev": 163699.18878677688,
-        "min": 4069700,
-        "max": 5097200,
-        "p05": 4131315.0,
-        "p95": 4558315.0
+        "mean": 4224235.15625,
+        "median": 4174550.0,
+        "stdev": 173021.72299547202,
+        "min": 4058700,
+        "max": 5662100,
+        "p05": 4102840.0,
+        "p95": 4521995.0
       },
       "tampered-v": {
         "count": 128,
-        "mean": 4285457.8125,
-        "median": 4210450.0,
-        "stdev": 166723.51982989235,
-        "min": 4122100,
-        "max": 4920700,
-        "p05": 4133800.0,
-        "p95": 4585595.0
+        "mean": 4238939.84375,
+        "median": 4170550.0,
+        "stdev": 175178.73092945426,
+        "min": 4042800,
+        "max": 5107000,
+        "p05": 4088050.0,
+        "p95": 4596834.999999999
       },
       "valid-zero": {
         "count": 128,
-        "mean": 4271532.8125,
-        "median": 4209300.0,
-        "stdev": 158522.68627697584,
-        "min": 4116900,
-        "max": 5033100,
-        "p05": 4139680.0,
-        "p95": 4599365.0
+        "mean": 4283844.53125,
+        "median": 4191450.0,
+        "stdev": 267551.14039331395,
+        "min": 4085800,
+        "max": 6083700,
+        "p05": 4111375.0,
+        "p95": 4781499.999999999
       },
       "valid-ones": {
         "count": 128,
-        "mean": 4283264.84375,
-        "median": 4222200.0,
-        "stdev": 171727.54817311693,
-        "min": 4075200,
-        "max": 5142600,
-        "p05": 4136065.0,
-        "p95": 4631509.999999999
+        "mean": 4254735.15625,
+        "median": 4176400.0,
+        "stdev": 204469.21859471,
+        "min": 4053900,
+        "max": 5141900,
+        "p05": 4118460.0,
+        "p95": 4563040.0
       },
       "valid-pattern": {
         "count": 128,
-        "mean": 4300542.1875,
-        "median": 4211250.0,
-        "stdev": 243809.77049833906,
-        "min": 4106900,
-        "max": 5920000,
-        "p05": 4134625.0,
-        "p95": 4638885.0
+        "mean": 4270447.65625,
+        "median": 4180750.0,
+        "stdev": 251295.80648444634,
+        "min": 4051700,
+        "max": 5939800,
+        "p05": 4117405.0,
+        "p95": 4578675.0
       }
     },
     "decaps_valid_vs": {
@@ -583,41 +583,41 @@
         "direction": {
           "elapsed_ns": "other-minus-baseline"
         },
-        "difference": -1471.09375,
-        "baseline_mean": 4302071.875,
-        "other_mean": 4300600.78125,
+        "difference": 41107.8125,
+        "baseline_mean": 4218060.15625,
+        "other_mean": 4259167.96875,
         "label_permutation": {
-          "p_value": 0.9660084978755311,
+          "p_value": 0.04673831542114471,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "welch": {
-          "difference": -1471.09375,
-          "t": -0.04436307742912079,
+          "difference": 41107.8125,
+          "t": 1.983990425642128,
           "tail": "normal approximation",
-          "p_value": 0.964614992599915
+          "p_value": 0.04725690728124819
         },
-        "rank_biserial_correlation": 0.0213623046875,
+        "rank_biserial_correlation": 0.1046142578125,
         "paired_round_cluster_count": 128,
         "round_label_permutation": {
           "method": "paired round sign flips",
-          "extreme": 3852,
-          "p_value": 0.9630092476880779,
+          "extreme": 104,
+          "p_value": 0.026243439140214948,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "cluster_bootstrap": {
           "resamples": 2000,
-          "mean_difference": -1471.09375,
+          "mean_difference": 41107.8125,
           "method": "paired round means, nearest-rank percentiles",
           "ci95": [
-            -66542.96875,
-            58242.96875
+            5478.125,
+            80001.5625
           ]
         },
         "holm": {
-          "rank": 6,
-          "adjusted_p_value": 1.0,
+          "rank": 3,
+          "adjusted_p_value": 0.1224693826543364,
           "family": "pke-fo:elapsed_ns:valid-vs-corpus-v1"
         }
       },
@@ -628,41 +628,41 @@
         "direction": {
           "elapsed_ns": "other-minus-baseline"
         },
-        "difference": -22746.875,
-        "baseline_mean": 4302071.875,
-        "other_mean": 4279325,
+        "difference": 6175.0,
+        "baseline_mean": 4218060.15625,
+        "other_mean": 4224235.15625,
         "label_permutation": {
-          "p_value": 0.4976255936015996,
+          "p_value": 0.7740564858785304,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "welch": {
-          "difference": -22746.875,
-          "t": -0.7533549412405453,
+          "difference": 6175.0,
+          "t": 0.3233544131877388,
           "tail": "normal approximation",
-          "p_value": 0.4512366517446597
+          "p_value": 0.746426849602219
         },
-        "rank_biserial_correlation": -0.00628662109375,
+        "rank_biserial_correlation": -0.00732421875,
         "paired_round_cluster_count": 128,
         "round_label_permutation": {
           "method": "paired round sign flips",
-          "extreme": 1812,
-          "p_value": 0.45313671582104476,
+          "extreme": 2920,
+          "p_value": 0.7300674831292177,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "cluster_bootstrap": {
           "resamples": 2000,
-          "mean_difference": -22746.875,
+          "mean_difference": 6175.0,
           "method": "paired round means, nearest-rank percentiles",
           "ci95": [
-            -80167.1875,
-            21856.25
+            -25957.03125,
+            39290.625
           ]
         },
         "holm": {
-          "rank": 2,
-          "adjusted_p_value": 1.0,
+          "rank": 6,
+          "adjusted_p_value": 0.7300674831292177,
           "family": "pke-fo:elapsed_ns:valid-vs-corpus-v1"
         }
       },
@@ -673,41 +673,41 @@
         "direction": {
           "elapsed_ns": "other-minus-baseline"
         },
-        "difference": -16614.0625,
-        "baseline_mean": 4302071.875,
-        "other_mean": 4285457.8125,
+        "difference": 20879.6875,
+        "baseline_mean": 4218060.15625,
+        "other_mean": 4238939.84375,
         "label_permutation": {
-          "p_value": 0.6078480379905024,
+          "p_value": 0.28142964258935266,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "welch": {
-          "difference": -16614.0625,
-          "t": -0.5479010630532462,
+          "difference": 20879.6875,
+          "t": 1.0846752900782812,
           "tail": "normal approximation",
-          "p_value": 0.5837598388628775
+          "p_value": 0.27806549569280886
         },
-        "rank_biserial_correlation": -0.0048828125,
+        "rank_biserial_correlation": 0.02972412109375,
         "paired_round_cluster_count": 128,
         "round_label_permutation": {
           "method": "paired round sign flips",
-          "extreme": 2328,
-          "p_value": 0.5821044738815296,
+          "extreme": 986,
+          "p_value": 0.2466883279180205,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "cluster_bootstrap": {
           "resamples": 2000,
-          "mean_difference": -16614.0625,
+          "mean_difference": 20879.6875,
           "method": "paired round means, nearest-rank percentiles",
           "ci95": [
-            -73383.59375,
-            29970.3125
+            -11870.3125,
+            55913.28125
           ]
         },
         "holm": {
-          "rank": 4,
-          "adjusted_p_value": 1.0,
+          "rank": 5,
+          "adjusted_p_value": 0.493376655836041,
           "family": "pke-fo:elapsed_ns:valid-vs-corpus-v1"
         }
       },
@@ -718,41 +718,41 @@
         "direction": {
           "elapsed_ns": "other-minus-baseline"
         },
-        "difference": -30539.0625,
-        "baseline_mean": 4302071.875,
-        "other_mean": 4271532.8125,
+        "difference": 65784.375,
+        "baseline_mean": 4218060.15625,
+        "other_mean": 4283844.53125,
         "label_permutation": {
-          "p_value": 0.3279180204948763,
+          "p_value": 0.00849787553111722,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "welch": {
-          "difference": -30539.0625,
-          "t": -1.0187316081190447,
+          "difference": 65784.375,
+          "t": 2.504274670986457,
           "tail": "normal approximation",
-          "p_value": 0.3083304023693839
+          "p_value": 0.012270273552745244
         },
-        "rank_biserial_correlation": -0.02960205078125,
+        "rank_biserial_correlation": 0.17877197265625,
         "paired_round_cluster_count": 128,
         "round_label_permutation": {
           "method": "paired round sign flips",
-          "extreme": 1200,
-          "p_value": 0.30017495626093477,
+          "extreme": 3,
+          "p_value": 0.000999750062484379,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "cluster_bootstrap": {
           "resamples": 2000,
-          "mean_difference": -30539.0625,
+          "mean_difference": 65784.375,
           "method": "paired round means, nearest-rank percentiles",
           "ci95": [
-            -89415.625,
-            19421.875
+            26429.6875,
+            112982.8125
           ]
         },
         "holm": {
           "rank": 1,
-          "adjusted_p_value": 1.0,
+          "adjusted_p_value": 0.005998500374906274,
           "family": "pke-fo:elapsed_ns:valid-vs-corpus-v1"
         }
       },
@@ -763,41 +763,41 @@
         "direction": {
           "elapsed_ns": "other-minus-baseline"
         },
-        "difference": -18807.03125,
-        "baseline_mean": 4302071.875,
-        "other_mean": 4283264.84375,
+        "difference": 36675.0,
+        "baseline_mean": 4218060.15625,
+        "other_mean": 4254735.15625,
         "label_permutation": {
-          "p_value": 0.5703574106473381,
+          "p_value": 0.08972756810797301,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "welch": {
-          "difference": -18807.03125,
-          "t": -0.6158062431405339,
+          "difference": 36675.0,
+          "t": 1.714783206271797,
           "tail": "normal approximation",
-          "p_value": 0.538022406452895
+          "p_value": 0.08638498164137173
         },
-        "rank_biserial_correlation": -0.00897216796875,
+        "rank_biserial_correlation": 0.06243896484375,
         "paired_round_cluster_count": 128,
         "round_label_permutation": {
           "method": "paired round sign flips",
-          "extreme": 2165,
-          "p_value": 0.5413646588352912,
+          "extreme": 256,
+          "p_value": 0.06423394151462135,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "cluster_bootstrap": {
           "resamples": 2000,
-          "mean_difference": -18807.03125,
+          "mean_difference": 36675.0,
           "method": "paired round means, nearest-rank percentiles",
           "ci95": [
-            -76855.46875,
-            28899.21875
+            -1648.4375,
+            77064.0625
           ]
         },
         "holm": {
-          "rank": 3,
-          "adjusted_p_value": 1.0,
+          "rank": 4,
+          "adjusted_p_value": 0.19270182454386403,
           "family": "pke-fo:elapsed_ns:valid-vs-corpus-v1"
         }
       },
@@ -808,41 +808,41 @@
         "direction": {
           "elapsed_ns": "other-minus-baseline"
         },
-        "difference": -1529.6875,
-        "baseline_mean": 4302071.875,
-        "other_mean": 4300542.1875,
+        "difference": 52387.5,
+        "baseline_mean": 4218060.15625,
+        "other_mean": 4270447.65625,
         "label_permutation": {
-          "p_value": 0.9635091227193202,
+          "p_value": 0.03299175206198451,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "welch": {
-          "difference": -1529.6875,
-          "t": -0.04478347034301615,
+          "difference": 52387.5,
+          "t": 2.0969083130055837,
           "tail": "normal approximation",
-          "p_value": 0.9642799006287724
+          "p_value": 0.036001692506140846
         },
-        "rank_biserial_correlation": -0.00494384765625,
+        "rank_biserial_correlation": 0.11639404296875,
         "paired_round_cluster_count": 128,
         "round_label_permutation": {
           "method": "paired round sign flips",
-          "extreme": 3843,
-          "p_value": 0.9607598100474881,
+          "extreme": 97,
+          "p_value": 0.024493876530867282,
           "permutations": 4000,
           "p_value_resolution": 0.00024993751562109475
         },
         "cluster_bootstrap": {
           "resamples": 2000,
-          "mean_difference": -1529.6875,
+          "mean_difference": 52387.5,
           "method": "paired round means, nearest-rank percentiles",
           "ci95": [
-            -64134.375,
-            47732.8125
+            9534.375,
+            101408.59375
           ]
         },
         "holm": {
-          "rank": 5,
-          "adjusted_p_value": 1.0,
+          "rank": 2,
+          "adjusted_p_value": 0.1224693826543364,
           "family": "pke-fo:elapsed_ns:valid-vs-corpus-v1"
         }
       }

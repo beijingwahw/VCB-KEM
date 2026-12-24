@@ -271,7 +271,8 @@ python scripts/verify_qrom.py
 | [两个读取模型的游戏与条件数值界](../formal/V5DecodedGame.lean) | 1 | 11 |
 | [固定源码片段检查](../formal/V5KeySource.lean) | 1 | 2 |
 | [Linux GCC 密钥校验函数](../formal/V5AMD64.lean) | 1 | 18 |
-| **合计** | **70** | **693** |
+| [三种编译器的蝶形、约简和 BCH 乘法](../formal/V5Kernels.lean) | 1 | 27 |
+| **合计** | **71** | **720** |
 
 脚本使用 `-DwarningAsError=true`，按顺序检查每项声明的传递公理，仅允许 `propext`、`Classical.choice`、`Quot.sound`，拒绝 `sorryAx`。依赖库二进制的来源仍需独立核验。
 

@@ -134,6 +134,7 @@ def make_baseline(root):
             "native": {module: {"family": compiler} for module in MODULES},
         })
         compilers[compiler] = {
+            "evidence_context": evidence_context,
             "target": target,
             "archive_sha256": archive_hash,
             "archive_path": archive,
@@ -222,7 +223,9 @@ def report(baseline, compiler, platform):
         }
     loaded = [
         {
-            "path": "/baseline/" + record["native"][module]["path"].relative_to(baseline["root"]).as_posix(),
+            "source": "verified-per-user-copy",
+            "path": f"/tmp/.cache/vcb-kem/native-v1/{module}-aaaaaaaaaaaaaaaa-"
+            f"{record['artifacts'][module]}/{record['native'][module]['path'].name}",
             "sha256": record["artifacts"][module],
         }
         for module in MODULES

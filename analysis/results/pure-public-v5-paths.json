@@ -1,7 +1,7 @@
 {
   "schema": "vcb-public-v5-paths-v1",
   "target": "windows-msvc",
-  "start_utc": "2026-12-24T03:47:41.315262+00:00",
+  "start_utc": "2026-12-24T11:09:38.223480+00:00",
   "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
   "kernel": "11",
   "gil_enabled": true,
@@ -13,8 +13,8 @@
     "src/vcb_kem/__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
     "src/vcb_kem/_bch_native.c": "5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b",
     "src/vcb_kem/_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-    "src/vcb_kem/_pke_native.c": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e",
-    "src/vcb_kem/_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+    "src/vcb_kem/_pke_native.c": "bcebfe6755a2dad0b51dfcc3ec980d37a88e897d0be2d6401a2c33950cf4e82c",
+    "src/vcb_kem/_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
     "src/vcb_kem/bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
     "src/vcb_kem/cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
     "src/vcb_kem/codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -30,12 +30,12 @@
   },
   "binaries": {
     "pke": {
-      "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_pke_native-90b87b59476ef401-2cf0c516bbfb18849a1993da3659becbc9328126afc84d494e7cf6662d1707ca\\_pke_native.cp314-win_amd64.pyd",
-      "sha256": "2cf0c516bbfb18849a1993da3659becbc9328126afc84d494e7cf6662d1707ca",
+      "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_pke_native-23cb38f0af7617b3-5e9d8a894da9e9afeef2412641924e2d652b80d9e3bb611ceac992cb8cf10735\\_pke_native.cp314-win_amd64.pyd",
+      "sha256": "5e9d8a894da9e9afeef2412641924e2d652b80d9e3bb611ceac992cb8cf10735",
       "build": {
         "schema": "vcb-native-build-v1",
         "module": "_pke_native",
-        "created_utc": "2026-12-23T23:44:51.985620+00:00",
+        "created_utc": "2026-12-24T11:09:20.145745+00:00",
         "target": {
           "implementation": "cpython",
           "python_version": [
@@ -54,11 +54,11 @@
           "gil_disabled": false
         },
         "target_id": "cpython-314-win-amd64",
-        "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+        "python_sha256": "23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091",
         "python_sources": {
           "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
           "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-          "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+          "_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
           "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
           "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
           "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -74,11 +74,11 @@
         "source": {
           "path": "src/vcb_kem/_pke_native.c",
           "name": "_pke_native.c",
-          "sha256": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e"
+          "sha256": "bcebfe6755a2dad0b51dfcc3ec980d37a88e897d0be2d6401a2c33950cf4e82c"
         },
         "binary": {
           "filename": "_pke_native.cp314-win_amd64.pyd",
-          "sha256": "2cf0c516bbfb18849a1993da3659becbc9328126afc84d494e7cf6662d1707ca",
+          "sha256": "5e9d8a894da9e9afeef2412641924e2d652b80d9e3bb611ceac992cb8cf10735",
           "format": "PE",
           "machine": 34404,
           "optional_magic": 523
@@ -86,7 +86,7 @@
         "debug_symbols": [
           {
             "filename": "_pke_native.pdb",
-            "sha256": "45d4851a909be7ac8fefd6d57a5a1ae7835ea269bcf575fbcc7f701836dc1d39"
+            "sha256": "bab66f36e7b3337d461c066c9a524ec61b80d3c41ea11eb10cdd6de69447d570"
           }
         ],
         "compiler": {
@@ -105,7 +105,7 @@
               "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
               "/nologo",
               "/EP",
-              "D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-jlm6lk2i\\target-probe.c"
+              "D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-uk0be1lg\\target-probe.c"
             ],
             "returncode": 0,
             "stdout": "\n\nVCB_TARGET_X64\n\n\n\n\n\n\n\n",
@@ -131,16 +131,16 @@
             "/WX",
             "/std:c11",
             "/Z7",
-            "/DVCB_SOURCE_SHA256=\"0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e\"",
-            "/DVCB_PYTHON_SHA256=\"90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029\"",
+            "/DVCB_SOURCE_SHA256=\"bcebfe6755a2dad0b51dfcc3ec980d37a88e897d0be2d6401a2c33950cf4e82c\"",
+            "/DVCB_PYTHON_SHA256=\"23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091\"",
             "/DVCB_BUILD_ABI=\"cp314-win_amd64\"",
             "/DVCB_POINTER_BITS=64",
             "/DVCB_LITTLE_ENDIAN=1",
             "/IC:\\Users\\ASUS\\tools\\python314\\Include",
             "/IC:\\Users\\ASUS\\tools\\python314\\Include",
             "D:\\VCB-KEM\\src\\vcb_kem\\_pke_native.c",
-            "/FeD:\\VCB-KEM\\src\\vcb_kem\\._pke_native-jlm6lk2i\\_pke_native.cp314-win_amd64.pyd",
-            "/FoD:\\VCB-KEM\\src\\vcb_kem\\._pke_native-jlm6lk2i\\",
+            "/FeD:\\VCB-KEM\\src\\vcb_kem\\._pke_native-uk0be1lg\\_pke_native.cp314-win_amd64.pyd",
+            "/FoD:\\VCB-KEM\\src\\vcb_kem\\._pke_native-uk0be1lg\\",
             "/link",
             "/LIBPATH:C:\\Users\\ASUS\\tools\\python314\\libs",
             "python314.lib",
@@ -151,16 +151,16 @@
             "/DEBUG:FULL",
             "/PDB:_pke_native.pdb"
           ],
-          "cwd": "D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-jlm6lk2i",
-          "stdout": "_pke_native.c\n  \u59dd\uff45\u6e6a\u9352\u6d98\u7f13\u6434\ufffd D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-jlm6lk2i\\_pke_native.cp314-win_amd64.lib \u935c\u5c7d\ue1ee\u749e\ufffd D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-jlm6lk2i\\_pke_native.cp314-win_amd64.exp\n",
+          "cwd": "D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-uk0be1lg",
+          "stdout": "_pke_native.c\n  \u59dd\uff45\u6e6a\u9352\u6d98\u7f13\u6434\ufffd D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-uk0be1lg\\_pke_native.cp314-win_amd64.lib \u935c\u5c7d\ue1ee\u749e\ufffd D:\\VCB-KEM\\src\\vcb_kem\\._pke_native-uk0be1lg\\_pke_native.cp314-win_amd64.exp\n",
           "stderr": "",
           "returncode": 0
         },
-        "manifest_sha256": "7f48bdd9a5345f80e879e5c4bc4c9e2841718304c20032c51ef67c11b6bfcdce",
+        "manifest_sha256": "4e999ff69d3c94edce756bd4e398b07f8be5f1e1da3a4f5f06a144656fd663e4",
         "loaded_binary": {
-          "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_pke_native-90b87b59476ef401-2cf0c516bbfb18849a1993da3659becbc9328126afc84d494e7cf6662d1707ca\\_pke_native.cp314-win_amd64.pyd",
-          "sha256": "2cf0c516bbfb18849a1993da3659becbc9328126afc84d494e7cf6662d1707ca",
-          "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+          "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_pke_native-23cb38f0af7617b3-5e9d8a894da9e9afeef2412641924e2d652b80d9e3bb611ceac992cb8cf10735\\_pke_native.cp314-win_amd64.pyd",
+          "sha256": "5e9d8a894da9e9afeef2412641924e2d652b80d9e3bb611ceac992cb8cf10735",
+          "python_sha256": "23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091",
           "suffixes": [
             ".cp314-win_amd64.pyd",
             ".pyd"
@@ -171,7 +171,7 @@
         "verified_python_sources": {
           "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
           "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-          "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+          "_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
           "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
           "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
           "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -188,12 +188,12 @@
       }
     },
     "bch": {
-      "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_bch_native-90b87b59476ef401-273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064\\_bch_native.cp314-win_amd64.pyd",
-      "sha256": "273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064",
+      "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_bch_native-23cb38f0af7617b3-dc54525e8f482afa12ae272eaa56f9c7a0d251c795a8020e5e9535de166b13ad\\_bch_native.cp314-win_amd64.pyd",
+      "sha256": "dc54525e8f482afa12ae272eaa56f9c7a0d251c795a8020e5e9535de166b13ad",
       "build": {
         "schema": "vcb-native-build-v1",
         "module": "_bch_native",
-        "created_utc": "2026-12-23T23:44:49.847885+00:00",
+        "created_utc": "2026-12-24T11:09:17.973703+00:00",
         "target": {
           "implementation": "cpython",
           "python_version": [
@@ -212,11 +212,11 @@
           "gil_disabled": false
         },
         "target_id": "cpython-314-win-amd64",
-        "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+        "python_sha256": "23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091",
         "python_sources": {
           "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
           "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-          "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+          "_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
           "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
           "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
           "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -236,7 +236,7 @@
         },
         "binary": {
           "filename": "_bch_native.cp314-win_amd64.pyd",
-          "sha256": "273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064",
+          "sha256": "dc54525e8f482afa12ae272eaa56f9c7a0d251c795a8020e5e9535de166b13ad",
           "format": "PE",
           "machine": 34404,
           "optional_magic": 523
@@ -244,7 +244,7 @@
         "debug_symbols": [
           {
             "filename": "_bch_native.pdb",
-            "sha256": "38715d12aa94c7404836c219fe1c679d0a84a5940b0a8d8ba1dadf94f7144756"
+            "sha256": "47ad8264ff44a25300cd38dc0963c5daecc6589e543879fe351040e8eedbeb5d"
           }
         ],
         "compiler": {
@@ -263,7 +263,7 @@
               "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
               "/nologo",
               "/EP",
-              "D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m\\target-probe.c"
+              "D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-s8b7gvek\\target-probe.c"
             ],
             "returncode": 0,
             "stdout": "\n\nVCB_TARGET_X64\n\n\n\n\n\n\n\n",
@@ -290,15 +290,15 @@
             "/std:c11",
             "/Z7",
             "/DVCB_SOURCE_SHA256=\"5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b\"",
-            "/DVCB_PYTHON_SHA256=\"90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029\"",
+            "/DVCB_PYTHON_SHA256=\"23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091\"",
             "/DVCB_BUILD_ABI=\"cp314-win_amd64\"",
             "/DVCB_POINTER_BITS=64",
             "/DVCB_LITTLE_ENDIAN=1",
             "/IC:\\Users\\ASUS\\tools\\python314\\Include",
             "/IC:\\Users\\ASUS\\tools\\python314\\Include",
             "D:\\VCB-KEM\\src\\vcb_kem\\_bch_native.c",
-            "/FeD:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m\\_bch_native.cp314-win_amd64.pyd",
-            "/FoD:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m\\",
+            "/FeD:\\VCB-KEM\\src\\vcb_kem\\._bch_native-s8b7gvek\\_bch_native.cp314-win_amd64.pyd",
+            "/FoD:\\VCB-KEM\\src\\vcb_kem\\._bch_native-s8b7gvek\\",
             "/link",
             "/LIBPATH:C:\\Users\\ASUS\\tools\\python314\\libs",
             "python314.lib",
@@ -309,16 +309,16 @@
             "/DEBUG:FULL",
             "/PDB:_bch_native.pdb"
           ],
-          "cwd": "D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m",
-          "stdout": "_bch_native.c\n  \u59dd\uff45\u6e6a\u9352\u6d98\u7f13\u6434\ufffd D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m\\_bch_native.cp314-win_amd64.lib \u935c\u5c7d\ue1ee\u749e\ufffd D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m\\_bch_native.cp314-win_amd64.exp\n",
+          "cwd": "D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-s8b7gvek",
+          "stdout": "_bch_native.c\n  \u59dd\uff45\u6e6a\u9352\u6d98\u7f13\u6434\ufffd D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-s8b7gvek\\_bch_native.cp314-win_amd64.lib \u935c\u5c7d\ue1ee\u749e\ufffd D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-s8b7gvek\\_bch_native.cp314-win_amd64.exp\n",
           "stderr": "",
           "returncode": 0
         },
-        "manifest_sha256": "4156ba079c7736420af168f9ca2e3f0db6e9e3be2819bf5029bcd32ab1df93bd",
+        "manifest_sha256": "05f9ed006381e88907891d0d7a033f5260098ac141acfa6b75f1383365390e37",
         "loaded_binary": {
-          "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_bch_native-90b87b59476ef401-273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064\\_bch_native.cp314-win_amd64.pyd",
-          "sha256": "273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064",
-          "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+          "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_bch_native-23cb38f0af7617b3-dc54525e8f482afa12ae272eaa56f9c7a0d251c795a8020e5e9535de166b13ad\\_bch_native.cp314-win_amd64.pyd",
+          "sha256": "dc54525e8f482afa12ae272eaa56f9c7a0d251c795a8020e5e9535de166b13ad",
+          "python_sha256": "23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091",
           "suffixes": [
             ".cp314-win_amd64.pyd",
             ".pyd"
@@ -329,7 +329,7 @@
         "verified_python_sources": {
           "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
           "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-          "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+          "_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
           "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
           "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
           "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -346,7 +346,7 @@
       }
     }
   },
-  "csv_sha256": "90015516840660253bd43569cefb8d3a7e7aca797da2813558bce1bc1e8d40cf",
+  "csv_sha256": "29bb65ec4412d55185f721369a701e06483eab3b53ab66c476796ee574d3c1b0",
   "rounds": 128,
   "warmup": 4,
   "timer": "perf_counter_ns",
@@ -360,35 +360,35 @@
   "statistics": {
     "encaps": {
       "count": 128,
-      "minimum_ns": 559100,
-      "sum_ns": 76309500,
-      "maximum_ns": 1462100,
-      "mean_ns": 596167.96875,
-      "median_ns": 575600.0
+      "minimum_ns": 564700,
+      "sum_ns": 75217700,
+      "maximum_ns": 789800,
+      "mean_ns": 587638.28125,
+      "median_ns": 576450.0
     },
     "decaps": {
       "count": 128,
-      "minimum_ns": 4116900,
-      "sum_ns": 548159400,
-      "maximum_ns": 4944600,
-      "mean_ns": 4282495.3125,
-      "median_ns": 4227600.0
+      "minimum_ns": 4123900,
+      "sum_ns": 552994700,
+      "maximum_ns": 6355200,
+      "mean_ns": 4320271.09375,
+      "median_ns": 4237200.0
     },
     "decaps_from_seed": {
       "count": 128,
-      "minimum_ns": 6876800,
-      "sum_ns": 927817500,
-      "maximum_ns": 8952400,
-      "mean_ns": 7248574.21875,
-      "median_ns": 7147550.0
+      "minimum_ns": 6960500,
+      "sum_ns": 933617100,
+      "maximum_ns": 8336200,
+      "mean_ns": 7293883.59375,
+      "median_ns": 7195900.0
     },
     "encaps_deterministic": {
       "count": 128,
-      "minimum_ns": 558000,
-      "sum_ns": 75571800,
-      "maximum_ns": 1168700,
-      "mean_ns": 590404.6875,
-      "median_ns": 575300.0
+      "minimum_ns": 560500,
+      "sum_ns": 74969200,
+      "maximum_ns": 830600,
+      "mean_ns": 585696.875,
+      "median_ns": 574450.0
     }
   },
   "scope": "Public test key, successful API calls in fixed order. No leakage or security inference."

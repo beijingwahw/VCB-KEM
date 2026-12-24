@@ -54,6 +54,8 @@ jobs:
             export _PYTHON_HOST_PLATFORM="macosx-$MACOSX_DEPLOYMENT_TARGET-$arch"
           fi
           python -c 'import platform, sysconfig; assert sysconfig.get_platform().endswith("-" + platform.machine())'
+          # Avoid /var aliases in the launcher's verified absolute paths.
+          export TMPDIR="$(cd "$RUNNER_TEMP" && pwd -P)"
           python scripts/build.py --build-only --output-root "$RUNNER_TEMP/native-macos-baseline"
       - name: Bind build-only evidence to this workflow run
         shell: bash

@@ -1,3 +1,5 @@
+import ctypes
+import errno
 import os
 from pathlib import Path
 import stat
@@ -24,9 +26,56 @@ class PlatformPolicyTests(unittest.TestCase):
                     with self.assertRaises(trusted.UnsupportedPlatformError):
                         operation("directory")
 
-    def test_non_linux_posix_fails_closed(self):
+    def test_darwin_acl_checks_object_and_frees_list(self):
+        with patch.object(trusted.sys, "platform", "darwin"), patch.object(ctypes, "CDLL") as load:
+            lib = load.return_value
+            lib.acl_valid.return_value = 0
+            lib.acl_get_fd.return_value = 123
+            def get_entry(acl, cursor, entry):
+                self.assertEqual(acl, 123)
+                if cursor == 0:
+                    entry._obj.value = 456
+                    return 0
+                self.assertEqual(cursor, -1)
+                ctypes.set_errno(errno.EINVAL)
+                return -1
+            lib.acl_get_entry.side_effect = get_entry
+            for tag in (2, 1, 0, 32):
+                lib.acl_get_tag_type.side_effect = lambda _, out: setattr(out._obj, "value", tag) or 0
+                if tag == 2:
+                    trusted._darwin_acl(9, Path("object"))
+                else:
+                    with self.assertRaisesRegex(trusted.TrustedDirectoryError, "grant"):
+                        trusted._darwin_acl(9, Path("object"))
+                lib.acl_get_fd.assert_called_with(9)
+                lib.acl_free.assert_called_once_with(123)
+                lib.acl_free.reset_mock()
+            def fail_entry(*_):
+                ctypes.set_errno(errno.EIO)
+                return -1
+            lib.acl_get_entry.side_effect = fail_entry
+            with self.assertRaises(trusted.TrustedDirectoryError):
+                trusted._darwin_acl(9, Path("object"))
+            lib.acl_free.assert_called_once_with(123)
+
+    def test_darwin_acl_distinguishes_absence_from_error(self):
+        with patch.object(trusted.sys, "platform", "darwin"), patch.object(ctypes, "CDLL") as load:
+            lib = load.return_value
+            for error in (errno.ENOENT, errno.EACCES, errno.EIO, 0):
+                def get_fd(_):
+                    ctypes.set_errno(error)
+                    return None
+                lib.acl_get_fd.side_effect = get_fd
+                if error == errno.ENOENT:
+                    trusted._darwin_acl(9, Path("object"))
+                else:
+                    with self.assertRaises(trusted.TrustedDirectoryError):
+                        trusted._darwin_acl(9, Path("object"))
+            lib.acl_free.assert_not_called()
+
+    def test_other_posix_fails_closed(self):
         with patch.object(trusted.os, "name", "posix"), patch.object(
-            trusted.sys, "platform", "darwin"
+            trusted.sys, "platform", "freebsd14"
         ):
             for operation in (
                 trusted.create_trusted_directory,
@@ -272,7 +321,8 @@ class WindowsTrustedDirectoryTests(unittest.TestCase):
 
 
 @unittest.skipUnless(
-    os.name == "posix" and sys.platform.startswith("linux"), "Linux integration tests"
+    os.name == "posix" and (sys.platform.startswith("linux") or sys.platform == "darwin"),
+    "Linux and macOS integration tests"
 )
 class LinuxTrustedDirectoryTests(unittest.TestCase):
     def setUp(self):

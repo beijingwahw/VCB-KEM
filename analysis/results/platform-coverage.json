@@ -1,7 +1,7 @@
 {
   "schema": "vcb-platform-coverage-v1",
-  "discovered": 633,
-  "passed_on_at_least_one_target": 633,
+  "discovered": 637,
+  "passed_on_at_least_one_target": 637,
   "uncovered": [],
   "linux_required_passes": [
     "test_freethreaded.FreeThreadedIntegrationTests.test_cold_load_and_shared_inputs_without_gil_reenable",
@@ -19,11 +19,59 @@
       "machine": "AMD64",
       "gil_enabled": true,
       "built_without_gil": false,
-      "source_sha256": "4d0cd9527e42870763bfbc34dc035aacc5c3aebca041ed7835cbb7e865b62a59",
+      "source_sha256": "35bdf3b0f15f8a1e01270c4e5c5d43edbd791b4ca40639db31ca33b485b2cc00",
       "interpreter_sha256": "434b361fe0c5960d404974feed493db47f2603a1ace2574312104fbed0182c6f",
       "binaries": {
-        "bch": "273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064",
-        "pke": "2cf0c516bbfb18849a1993da3659becbc9328126afc84d494e7cf6662d1707ca"
+        "bch": "dc54525e8f482afa12ae272eaa56f9c7a0d251c795a8020e5e9535de166b13ad",
+        "pke": "5e9d8a894da9e9afeef2412641924e2d652b80d9e3bb611ceac992cb8cf10735"
+      },
+      "native_kernels": {
+        "bch": {
+          "binary_sha256": "dc54525e8f482afa12ae272eaa56f9c7a0d251c795a8020e5e9535de166b13ad",
+          "blocks": {
+            "msvcSelect": {
+              "compiler": "msvc",
+              "module": "bch",
+              "rva": 6752,
+              "instructions": 15,
+              "bytes": 49,
+              "code_sha256": "78890bfffcab5383d02884bb973b1dd393c1ae6b652b258feb9127b04f256a40",
+              "file_offset": 3680
+            },
+            "msvcGF": {
+              "compiler": "msvc",
+              "module": "bch",
+              "rva": 11137,
+              "instructions": 20,
+              "bytes": 63,
+              "code_sha256": "2e898678211752baa6a681cc5c867d38634cd5759e9b8e6e99e5d9c6fe25e373",
+              "file_offset": 8065
+            }
+          }
+        },
+        "pke": {
+          "binary_sha256": "5e9d8a894da9e9afeef2412641924e2d652b80d9e3bb611ceac992cb8cf10735",
+          "blocks": {
+            "msvcNTT": {
+              "compiler": "msvc",
+              "module": "pke",
+              "rva": 26065,
+              "instructions": 30,
+              "bytes": 116,
+              "code_sha256": "4b3b6510b352c3ec2ae5ea97d177a6a1306d10358bdda5b4229aea6ffea36733",
+              "file_offset": 22993
+            },
+            "msvcReduce": {
+              "compiler": "msvc",
+              "module": "pke",
+              "rva": 27952,
+              "instructions": 11,
+              "bytes": 40,
+              "code_sha256": "b2c7e7208830ffea8abf1682873e52cabe8730dac8b2cc0827b504b0ced8219a",
+              "file_offset": 24880
+            }
+          }
+        }
       },
       "native_table": {
         "encrypt": {
@@ -36,7 +84,7 @@
         }
       },
       "real_sampler_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
-      "v5_game_replay_sha256": "139b2d3d114472f85c4f79cc7fb37d465b3161641c65cb171d064f0872eaf170",
+      "v5_game_replay_sha256": "6f398dfaaa29237732527e06b23549699d67b2f485d1d20c2b2a205ee05d2071",
       "dynamic_matrix_sha256": "ee2344d106a1d55ae9ed3c617f3959dc0107e874dcdb53313ce8f1241f48b79e",
       "fixed_sponge_sha256": "fc3a830a50e47fe03c28a7d83335b350d35eaa93a79f3312aa01c3a0388ad245",
       "lane_trace_sha256": "a0a1fc0a3b5e23f6f172ae69f324534bd18daf02859c392556e556c6db108680",
@@ -59,17 +107,17 @@
       },
       "byte_api_sha256": "33bf391c83dbf24e8b9f1ec4784daae2c32246b7844519e0698012b6edf570b1",
       "gil_enabled_after_tests": true,
-      "passed": 627,
+      "passed": 631,
       "skipped": {
         "test_freethreaded.FreeThreadedIntegrationTests.test_cold_load_and_shared_inputs_without_gil_reenable": "requires a real free-threaded CPython runtime",
         "test_native_audit.RealCompilerIntegrationTests.test_compiled_secret_and_public_divisions_are_distinguished": "set VCB_NATIVE_AUDIT_RUN_INTEGRATION=1 to run the real compiler/objdump integration",
-        "test_trusted_directory.LinuxTrustedDirectoryTests.test_create_verify_and_mode_tampering": "Linux integration tests",
-        "test_trusted_directory.LinuxTrustedDirectoryTests.test_symlink_leaf_and_parent_are_rejected": "Linux integration tests",
-        "test_trusted_directory.LinuxTrustedDirectoryTests.test_trusted_file_rejects_hard_links_and_group_write": "Linux integration tests",
-        "test_trusted_directory.LinuxTrustedDirectoryTests.test_trusted_file_rejects_symlink": "Linux integration tests"
+        "test_trusted_directory.LinuxTrustedDirectoryTests.test_create_verify_and_mode_tampering": "Linux and macOS integration tests",
+        "test_trusted_directory.LinuxTrustedDirectoryTests.test_symlink_leaf_and_parent_are_rejected": "Linux and macOS integration tests",
+        "test_trusted_directory.LinuxTrustedDirectoryTests.test_trusted_file_rejects_hard_links_and_group_write": "Linux and macOS integration tests",
+        "test_trusted_directory.LinuxTrustedDirectoryTests.test_trusted_file_rejects_symlink": "Linux and macOS integration tests"
       },
       "skipped_count": 6,
-      "report_sha256": "230ba495921514dfafea4d32c9540c3c0496410481b5d96ab35fb64fe1dab15f"
+      "report_sha256": "0fe3e05c47285db402499e3a1a4babb47bf1ebb73f9f435a04a6e99f745922f1"
     },
     "linux-gcc": {
       "target": "linux-gcc",
@@ -78,14 +126,53 @@
       "machine": "x86_64",
       "gil_enabled": false,
       "built_without_gil": true,
-      "source_sha256": "4d0cd9527e42870763bfbc34dc035aacc5c3aebca041ed7835cbb7e865b62a59",
+      "source_sha256": "35bdf3b0f15f8a1e01270c4e5c5d43edbd791b4ca40639db31ca33b485b2cc00",
       "interpreter_sha256": "9bcfc06e5c3b277ce2124d33d29fb2268381568b9792e01e72a1f6a40a6a7a3a",
       "compiler": "cc (Debian 14.2.0-19) 14.2.0",
       "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
       "distribution": "Debian GNU/Linux 13 (trixie)",
       "binaries": {
-        "bch": "d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a",
-        "pke": "6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7"
+        "bch": "a76cf57cec9e43b8cf034e22f34a5fe6c512103f4b21178d5c609edf4ae75d36",
+        "pke": "70c97a7512e5851a2bce3aea665b5a52a27c402ce1302731b502f731595885f6"
+      },
+      "native_kernels": {
+        "bch": {
+          "binary_sha256": "a76cf57cec9e43b8cf034e22f34a5fe6c512103f4b21178d5c609edf4ae75d36",
+          "blocks": {
+            "gccSelect": {
+              "compiler": "gcc",
+              "module": "bch",
+              "rva": 4744,
+              "instructions": 13,
+              "bytes": 34,
+              "code_sha256": "daaec5c2a680d8177118c469e771bad3ef22a4a4d85eade09d74fbe7b076dbc5",
+              "file_offset": 4744
+            },
+            "gccGF": {
+              "compiler": "gcc",
+              "module": "bch",
+              "rva": 5680,
+              "instructions": 20,
+              "bytes": 61,
+              "code_sha256": "78af0fd01fd563190f72f2f506249a7d57438ac4af15ee7d73313c5407ccab44",
+              "file_offset": 5680
+            }
+          }
+        },
+        "pke": {
+          "binary_sha256": "70c97a7512e5851a2bce3aea665b5a52a27c402ce1302731b502f731595885f6",
+          "blocks": {
+            "gccNTT": {
+              "compiler": "gcc",
+              "module": "pke",
+              "rva": 6048,
+              "instructions": 30,
+              "bytes": 114,
+              "code_sha256": "5e15a38e31833e7df6eef0c07b1d6530f2fff67052fdb17232c510c3144b2761",
+              "file_offset": 6048
+            }
+          }
+        }
       },
       "amd64_validator": {
         "scope": "Validator only, Linux x86-64, GCC. Projected instruction semantics with read-only memory and normal RET.",
@@ -108,7 +195,7 @@
           "VCB.QGame.Joint.V5.Loop.Binary.AMD64.returned",
           "VCB.QGame.Joint.V5.Loop.Binary.AMD64.reader_equivalence"
         ],
-        "elf_sha256": "6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7",
+        "elf_sha256": "70c97a7512e5851a2bce3aea665b5a52a27c402ce1302731b502f731595885f6",
         "symbol_address": 7616,
         "file_offset": 7616
       },
@@ -123,7 +210,7 @@
         }
       },
       "real_sampler_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
-      "v5_game_replay_sha256": "139b2d3d114472f85c4f79cc7fb37d465b3161641c65cb171d064f0872eaf170",
+      "v5_game_replay_sha256": "6f398dfaaa29237732527e06b23549699d67b2f485d1d20c2b2a205ee05d2071",
       "dynamic_matrix_sha256": "ee2344d106a1d55ae9ed3c617f3959dc0107e874dcdb53313ce8f1241f48b79e",
       "fixed_sponge_sha256": "fc3a830a50e47fe03c28a7d83335b350d35eaa93a79f3312aa01c3a0388ad245",
       "lane_trace_sha256": "a0a1fc0a3b5e23f6f172ae69f324534bd18daf02859c392556e556c6db108680",
@@ -146,7 +233,7 @@
       },
       "byte_api_sha256": "33bf391c83dbf24e8b9f1ec4784daae2c32246b7844519e0698012b6edf570b1",
       "gil_enabled_after_tests": false,
-      "passed": 605,
+      "passed": 609,
       "skipped": {
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_and_inline_cannot_backfill_incomplete_source_lengths": "requires the Windows machine audit path",
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_zero_rejects_wrong_or_missing_machine_arguments": "requires the Windows machine audit path",
@@ -178,7 +265,7 @@
         "test_trusted_directory.WindowsTrustedDirectoryTests.test_verify_trusted_file": "Windows security API tests"
       },
       "skipped_count": 28,
-      "report_sha256": "a1700beb052edd4b541e6f46edb736f10f68c567f49fd2475837f9877e1ff750"
+      "report_sha256": "b49be797ab0661fc95c29835867a494d6bc937a0c2e7ad03b7fa72d4f3ae36cc"
     },
     "linux-clang": {
       "target": "linux-clang",
@@ -187,14 +274,53 @@
       "machine": "x86_64",
       "gil_enabled": false,
       "built_without_gil": true,
-      "source_sha256": "4d0cd9527e42870763bfbc34dc035aacc5c3aebca041ed7835cbb7e865b62a59",
+      "source_sha256": "35bdf3b0f15f8a1e01270c4e5c5d43edbd791b4ca40639db31ca33b485b2cc00",
       "interpreter_sha256": "9bcfc06e5c3b277ce2124d33d29fb2268381568b9792e01e72a1f6a40a6a7a3a",
       "compiler": "Debian clang version 19.1.7 (3+b1)",
       "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
       "distribution": "Debian GNU/Linux 13 (trixie)",
       "binaries": {
-        "bch": "382f9dc7f5ec843b92e88c4c22022f4952a77317b4533b7f5950db3c7d5ac83d",
-        "pke": "a52325072c995b1e31ebd006aed6059f8f58408b9c47a314276225f40219742a"
+        "bch": "8bcbe6a297b205c960824cec44e65fbdf9afefe07416b29c4111da0a31572b4f",
+        "pke": "d25bc2751e4190d3ed07caed3698417a66eab217f7e6416b4713b60016e5b608"
+      },
+      "native_kernels": {
+        "bch": {
+          "binary_sha256": "8bcbe6a297b205c960824cec44e65fbdf9afefe07416b29c4111da0a31572b4f",
+          "blocks": {
+            "clangSelect": {
+              "compiler": "clang",
+              "module": "bch",
+              "rva": 10725,
+              "instructions": 10,
+              "bytes": 27,
+              "code_sha256": "9c491664fd42ebf6a63f8da7f6354b96972f5ef4475db8c31909975720e4362f",
+              "file_offset": 10725
+            },
+            "clangGF": {
+              "compiler": "clang",
+              "module": "bch",
+              "rva": 6288,
+              "instructions": 18,
+              "bytes": 64,
+              "code_sha256": "588cdb229f6e656238b93cac7a3d9203258ffdad742340ffabbfbe8f1c7b8220",
+              "file_offset": 6288
+            }
+          }
+        },
+        "pke": {
+          "binary_sha256": "d25bc2751e4190d3ed07caed3698417a66eab217f7e6416b4713b60016e5b608",
+          "blocks": {
+            "clangNTT": {
+              "compiler": "clang",
+              "module": "pke",
+              "rva": 6160,
+              "instructions": 24,
+              "bytes": 119,
+              "code_sha256": "da87c105a78a2b36bea982e7997212affdca962a57e1b74c85b79955918ad3e2",
+              "file_offset": 6160
+            }
+          }
+        }
       },
       "native_table": {
         "encrypt": {
@@ -207,7 +333,7 @@
         }
       },
       "real_sampler_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
-      "v5_game_replay_sha256": "139b2d3d114472f85c4f79cc7fb37d465b3161641c65cb171d064f0872eaf170",
+      "v5_game_replay_sha256": "6f398dfaaa29237732527e06b23549699d67b2f485d1d20c2b2a205ee05d2071",
       "dynamic_matrix_sha256": "ee2344d106a1d55ae9ed3c617f3959dc0107e874dcdb53313ce8f1241f48b79e",
       "fixed_sponge_sha256": "fc3a830a50e47fe03c28a7d83335b350d35eaa93a79f3312aa01c3a0388ad245",
       "lane_trace_sha256": "a0a1fc0a3b5e23f6f172ae69f324534bd18daf02859c392556e556c6db108680",
@@ -230,7 +356,7 @@
       },
       "byte_api_sha256": "33bf391c83dbf24e8b9f1ec4784daae2c32246b7844519e0698012b6edf570b1",
       "gil_enabled_after_tests": false,
-      "passed": 605,
+      "passed": 609,
       "skipped": {
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_and_inline_cannot_backfill_incomplete_source_lengths": "requires the Windows machine audit path",
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_zero_rejects_wrong_or_missing_machine_arguments": "requires the Windows machine audit path",
@@ -262,7 +388,7 @@
         "test_trusted_directory.WindowsTrustedDirectoryTests.test_verify_trusted_file": "Windows security API tests"
       },
       "skipped_count": 28,
-      "report_sha256": "bdfca93b6fd90ad76112fa5c29bfd7382b0384e34b22c32fdaacb785d8e13aa6"
+      "report_sha256": "f59b849693f0e76a6948a7e426d4036035aa6e1e6be14c798c53c10bccd57326"
     }
   },
   "test_ids": [
@@ -811,7 +937,9 @@
     "test_trusted_directory.LinuxTrustedDirectoryTests.test_symlink_leaf_and_parent_are_rejected",
     "test_trusted_directory.LinuxTrustedDirectoryTests.test_trusted_file_rejects_hard_links_and_group_write",
     "test_trusted_directory.LinuxTrustedDirectoryTests.test_trusted_file_rejects_symlink",
-    "test_trusted_directory.PlatformPolicyTests.test_non_linux_posix_fails_closed",
+    "test_trusted_directory.PlatformPolicyTests.test_darwin_acl_checks_object_and_frees_list",
+    "test_trusted_directory.PlatformPolicyTests.test_darwin_acl_distinguishes_absence_from_error",
+    "test_trusted_directory.PlatformPolicyTests.test_other_posix_fails_closed",
     "test_trusted_directory.PlatformPolicyTests.test_posix_isolated_directory_policy",
     "test_trusted_directory.PlatformPolicyTests.test_posix_parent_policy",
     "test_trusted_directory.PlatformPolicyTests.test_posix_trusted_file_policy",
@@ -871,6 +999,8 @@
     "test_v5_games.GameReplayTests.test_current_binary_and_python_against_lean_replay",
     "test_v5_games.GameReplayTests.test_each_target_must_reproduce_the_same_witness",
     "test_v5_games.GameReplayTests.test_implicit_rejection_even_when_message_recovers",
+    "test_v5_games.GameReplayTests.test_kernel_images_every_byte_and_permissions",
+    "test_v5_games.GameReplayTests.test_native_kernels_bind_compiler_and_proof",
     "test_v5_games.GameReplayTests.test_output_must_match_every_field_and_length",
     "test_v5_games.GameReplayTests.test_real_sampler_bytes_and_stopping_groups",
     "test_v5_games.GameReplayTests.test_real_sampler_rejects_stale_records",
@@ -900,6 +1030,6 @@
     "test_xof_contract.XOFContractTests.test_fixed_source_and_runtime_contract",
     "test_xof_contract.XOFContractTests.test_fixed_xof_distance_is_composed_into_qrom_bound"
   ],
-  "v5_game_replay_sha256": "139b2d3d114472f85c4f79cc7fb37d465b3161641c65cb171d064f0872eaf170",
-  "v5_path_contract_sha256": "6a6860a7ee237647b07b8d658c9a5ee154237e9b34ed24f7b6af85cc2eae042f"
+  "v5_game_replay_sha256": "6f398dfaaa29237732527e06b23549699d67b2f485d1d20c2b2a205ee05d2071",
+  "v5_path_contract_sha256": "06e8138f972f0c75532e86ae3a84654d409e7c9482ec1bfaef6e310e055ea644"
 }

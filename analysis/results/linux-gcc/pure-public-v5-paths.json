@@ -1,7 +1,7 @@
 {
   "schema": "vcb-public-v5-paths-v1",
   "target": "linux-gcc",
-  "start_utc": "2026-12-24T03:47:48.600320+00:00",
+  "start_utc": "2026-12-24T11:09:55.406718+00:00",
   "python": "3.14.8 free-threading build (main, Dec 24 2026, 11:22:44) [GCC 14.2.0]",
   "kernel": "6.18.33.2-microsoft-standard-WSL2",
   "gil_enabled": false,
@@ -13,8 +13,8 @@
     "src/vcb_kem/__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
     "src/vcb_kem/_bch_native.c": "5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b",
     "src/vcb_kem/_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-    "src/vcb_kem/_pke_native.c": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e",
-    "src/vcb_kem/_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+    "src/vcb_kem/_pke_native.c": "bcebfe6755a2dad0b51dfcc3ec980d37a88e897d0be2d6401a2c33950cf4e82c",
+    "src/vcb_kem/_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
     "src/vcb_kem/bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
     "src/vcb_kem/cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
     "src/vcb_kem/codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -30,12 +30,12 @@
   },
   "binaries": {
     "pke": {
-      "path": "/root/.cache/vcb-kem/native-v1/_pke_native-90b87b59476ef401-6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7/_pke_native.cpython-314t-x86_64-linux-gnu.so",
-      "sha256": "6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7",
+      "path": "/root/.cache/vcb-kem/native-v1/_pke_native-23cb38f0af7617b3-70c97a7512e5851a2bce3aea665b5a52a27c402ce1302731b502f731595885f6/_pke_native.cpython-314t-x86_64-linux-gnu.so",
+      "sha256": "70c97a7512e5851a2bce3aea665b5a52a27c402ce1302731b502f731595885f6",
       "build": {
         "schema": "vcb-native-build-v1",
         "module": "_pke_native",
-        "created_utc": "2026-12-24T03:23:24.115717+00:00",
+        "created_utc": "2026-12-24T11:09:20.294575+00:00",
         "target": {
           "implementation": "cpython",
           "python_version": [
@@ -54,11 +54,11 @@
           "gil_disabled": true
         },
         "target_id": "cpython-314t-linux-x86_64",
-        "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+        "python_sha256": "23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091",
         "python_sources": {
           "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
           "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-          "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+          "_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
           "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
           "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
           "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -74,11 +74,11 @@
         "source": {
           "path": "src/vcb_kem/_pke_native.c",
           "name": "_pke_native.c",
-          "sha256": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e"
+          "sha256": "bcebfe6755a2dad0b51dfcc3ec980d37a88e897d0be2d6401a2c33950cf4e82c"
         },
         "binary": {
           "filename": "_pke_native.cpython-314t-x86_64-linux-gnu.so",
-          "sha256": "6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7",
+          "sha256": "70c97a7512e5851a2bce3aea665b5a52a27c402ce1302731b502f731595885f6",
           "format": "ELF",
           "machine": 62,
           "type": 3
@@ -140,8 +140,9 @@
             "-Wall",
             "-Wextra",
             "-Werror",
-            "-DVCB_SOURCE_SHA256=\"0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e\"",
-            "-DVCB_PYTHON_SHA256=\"90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029\"",
+            "-fno-crossjumping",
+            "-DVCB_SOURCE_SHA256=\"bcebfe6755a2dad0b51dfcc3ec980d37a88e897d0be2d6401a2c33950cf4e82c\"",
+            "-DVCB_PYTHON_SHA256=\"23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091\"",
             "-DVCB_BUILD_ABI=\"cpython-314t-x86_64-linux-gnu\"",
             "-DVCB_POINTER_BITS=64",
             "-DVCB_LITTLE_ENDIAN=1",
@@ -151,18 +152,18 @@
             "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/_pke_native.c",
             "-shared",
             "-o",
-            "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._pke_native-14jme231/_pke_native.cpython-314t-x86_64-linux-gnu.so"
+            "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._pke_native-bet47bv1/_pke_native.cpython-314t-x86_64-linux-gnu.so"
           ],
-          "cwd": "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._pke_native-14jme231",
+          "cwd": "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._pke_native-bet47bv1",
           "stdout": "",
           "stderr": "",
           "returncode": 0
         },
-        "manifest_sha256": "15ce0177c7c650d7ac008bacfd9c95023fa296783a5d8297db3963bf8be81d8c",
+        "manifest_sha256": "e3ad614313f196975dbbd615e5287861aba37f15daa4d9b1e513b0974b16e60f",
         "loaded_binary": {
-          "path": "/root/.cache/vcb-kem/native-v1/_pke_native-90b87b59476ef401-6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7/_pke_native.cpython-314t-x86_64-linux-gnu.so",
-          "sha256": "6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7",
-          "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+          "path": "/root/.cache/vcb-kem/native-v1/_pke_native-23cb38f0af7617b3-70c97a7512e5851a2bce3aea665b5a52a27c402ce1302731b502f731595885f6/_pke_native.cpython-314t-x86_64-linux-gnu.so",
+          "sha256": "70c97a7512e5851a2bce3aea665b5a52a27c402ce1302731b502f731595885f6",
+          "python_sha256": "23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091",
           "suffixes": [
             ".cpython-314t-x86_64-linux-gnu.so",
             ".abi3.so",
@@ -174,7 +175,7 @@
         "verified_python_sources": {
           "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
           "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-          "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+          "_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
           "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
           "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
           "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -191,12 +192,12 @@
       }
     },
     "bch": {
-      "path": "/root/.cache/vcb-kem/native-v1/_bch_native-90b87b59476ef401-d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a/_bch_native.cpython-314t-x86_64-linux-gnu.so",
-      "sha256": "d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a",
+      "path": "/root/.cache/vcb-kem/native-v1/_bch_native-23cb38f0af7617b3-a76cf57cec9e43b8cf034e22f34a5fe6c512103f4b21178d5c609edf4ae75d36/_bch_native.cpython-314t-x86_64-linux-gnu.so",
+      "sha256": "a76cf57cec9e43b8cf034e22f34a5fe6c512103f4b21178d5c609edf4ae75d36",
       "build": {
         "schema": "vcb-native-build-v1",
         "module": "_bch_native",
-        "created_utc": "2026-12-24T03:23:23.553376+00:00",
+        "created_utc": "2026-12-24T11:09:19.557838+00:00",
         "target": {
           "implementation": "cpython",
           "python_version": [
@@ -215,11 +216,11 @@
           "gil_disabled": true
         },
         "target_id": "cpython-314t-linux-x86_64",
-        "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+        "python_sha256": "23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091",
         "python_sources": {
           "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
           "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-          "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+          "_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
           "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
           "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
           "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -239,7 +240,7 @@
         },
         "binary": {
           "filename": "_bch_native.cpython-314t-x86_64-linux-gnu.so",
-          "sha256": "d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a",
+          "sha256": "a76cf57cec9e43b8cf034e22f34a5fe6c512103f4b21178d5c609edf4ae75d36",
           "format": "ELF",
           "machine": 62,
           "type": 3
@@ -301,8 +302,9 @@
             "-Wall",
             "-Wextra",
             "-Werror",
+            "-fno-crossjumping",
             "-DVCB_SOURCE_SHA256=\"5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b\"",
-            "-DVCB_PYTHON_SHA256=\"90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029\"",
+            "-DVCB_PYTHON_SHA256=\"23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091\"",
             "-DVCB_BUILD_ABI=\"cpython-314t-x86_64-linux-gnu\"",
             "-DVCB_POINTER_BITS=64",
             "-DVCB_LITTLE_ENDIAN=1",
@@ -312,18 +314,18 @@
             "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/_bch_native.c",
             "-shared",
             "-o",
-            "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._bch_native-wvu083ue/_bch_native.cpython-314t-x86_64-linux-gnu.so"
+            "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._bch_native-vlvusr1v/_bch_native.cpython-314t-x86_64-linux-gnu.so"
           ],
-          "cwd": "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._bch_native-wvu083ue",
+          "cwd": "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._bch_native-vlvusr1v",
           "stdout": "",
           "stderr": "",
           "returncode": 0
         },
-        "manifest_sha256": "ceae89b44175c874792f3a34d715c516e2566100a0ea3d12237bae93ea15f7e5",
+        "manifest_sha256": "7250fa5be2715e9aacba9fa9250971be1873cde2ef6dcd79ee07b705bd6d8c0f",
         "loaded_binary": {
-          "path": "/root/.cache/vcb-kem/native-v1/_bch_native-90b87b59476ef401-d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a/_bch_native.cpython-314t-x86_64-linux-gnu.so",
-          "sha256": "d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a",
-          "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+          "path": "/root/.cache/vcb-kem/native-v1/_bch_native-23cb38f0af7617b3-a76cf57cec9e43b8cf034e22f34a5fe6c512103f4b21178d5c609edf4ae75d36/_bch_native.cpython-314t-x86_64-linux-gnu.so",
+          "sha256": "a76cf57cec9e43b8cf034e22f34a5fe6c512103f4b21178d5c609edf4ae75d36",
+          "python_sha256": "23cb38f0af7617b362f2c424165f80d465df6f0e211738b1d70221ab98588091",
           "suffixes": [
             ".cpython-314t-x86_64-linux-gnu.so",
             ".abi3.so",
@@ -335,7 +337,7 @@
         "verified_python_sources": {
           "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
           "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
-          "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+          "_trusted_directory.py": "dc7b02ecfbe61fd26967bf79bc03d3f4990057331a15dd26ed9d4fe8b775f29e",
           "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
           "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
           "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
@@ -352,7 +354,7 @@
       }
     }
   },
-  "csv_sha256": "bffaefa6e59eba6a7586d4b29f0e9f737abe38c9e7b02dc4c44409d8b6334846",
+  "csv_sha256": "e4a154f190e072da9f3b391db3d9df907edd0cde7d3c3c3834d1c74fab991a39",
   "rounds": 128,
   "warmup": 4,
   "timer": "perf_counter_ns",
@@ -366,35 +368,35 @@
   "statistics": {
     "encaps": {
       "count": 128,
-      "minimum_ns": 615600,
-      "sum_ns": 82739046,
-      "maximum_ns": 1474200,
-      "mean_ns": 646398.796875,
-      "median_ns": 629316.5
+      "minimum_ns": 615843,
+      "sum_ns": 82530797,
+      "maximum_ns": 1163404,
+      "mean_ns": 644771.8515625,
+      "median_ns": 631540.0
     },
     "decaps": {
       "count": 128,
-      "minimum_ns": 3933936,
-      "sum_ns": 526104571,
-      "maximum_ns": 4675559,
-      "mean_ns": 4110191.9609375,
-      "median_ns": 4073301.0
+      "minimum_ns": 3915070,
+      "sum_ns": 527842029,
+      "maximum_ns": 6043995,
+      "mean_ns": 4123765.8515625,
+      "median_ns": 4067081.0
     },
     "decaps_from_seed": {
       "count": 128,
-      "minimum_ns": 7074503,
-      "sum_ns": 932959352,
-      "maximum_ns": 8140875,
-      "mean_ns": 7288744.9375,
-      "median_ns": 7239463.0
+      "minimum_ns": 7013595,
+      "sum_ns": 932413754,
+      "maximum_ns": 8505573,
+      "mean_ns": 7284482.453125,
+      "median_ns": 7209909.5
     },
     "encaps_deterministic": {
       "count": 128,
-      "minimum_ns": 615389,
-      "sum_ns": 83684059,
-      "maximum_ns": 1856457,
-      "mean_ns": 653781.7109375,
-      "median_ns": 629729.0
+      "minimum_ns": 617470,
+      "sum_ns": 82373790,
+      "maximum_ns": 1182401,
+      "mean_ns": 643545.234375,
+      "median_ns": 630570.5
     }
   },
   "scope": "Public test key, successful API calls in fixed order. No leakage or security inference."

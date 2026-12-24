@@ -1,7 +1,7 @@
 {
   "schema": "vcb-pure-public-v5-implementation-contract-v5",
   "public_paths": {
-    "sha256": "6a6860a7ee237647b07b8d658c9a5ee154237e9b34ed24f7b6af85cc2eae042f",
+    "sha256": "06e8138f972f0c75532e86ae3a84654d409e7c9482ec1bfaef6e310e055ea644",
     "checked_axioms": {
       "V5Paths.lean": {
         "V5Paths.path_counts": [],
@@ -2129,9 +2129,131 @@
           "Quot.sound",
           "propext"
         ]
+      },
+      "V5Kernels.lean": {
+        "Kernels.exact_image": [
+          "propext"
+        ],
+        "Kernels.gcc_fix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.clang_fix": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.msvc_fix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.negative_multiplier": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.diff_order": [
+          "propext"
+        ],
+        "Kernels.clang_difference": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.msvc_reduce": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.gcc_ntt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.clang_ntt": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.msvc_ntt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.half_zx": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.product_zx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.butterfly_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.gcc_select": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.clang_select": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.msvc_select": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.mask_low": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.mask_high": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.mask_sar": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.double_byte": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.counter": [],
+        "Kernels.round": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.gf_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.bch_product": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.ntt_result": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Kernels.ntt_bytes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
       }
     },
-    "replay_sha256": "139b2d3d114472f85c4f79cc7fb37d465b3161641c65cb171d064f0872eaf170",
+    "replay_sha256": "6f398dfaaa29237732527e06b23549699d67b2f485d1d20c2b2a205ee05d2071",
     "reference_mass": "VCB.QGame.Joint.V5.reduced_mass",
     "coin_row_loss": "8*q^2/2^256",
     "prefix_loss": "pre/2^256 + fixedError",
@@ -2509,6 +2631,102 @@
         "VCB.QGame.Joint.V5.Loop.Binary.AMD64.reader_equivalence"
       ]
     },
+    "native_kernels": {
+      "scope": "x86-64 live data, distinct butterfly cells, selector slots, normal ABI return",
+      "full_native_equivalence": false,
+      "lean_sha256": "40a28753e3ff92efd8a2c8d189cefdf4cb7c725a48aa384878bdaae29a1b047c",
+      "checker_sha256": "de203ec1217d4cb99245e82e2041d9316fda9141ff43f0129aaf63be7b74cced",
+      "theorems": [
+        "VCB.Kernels.exact_image",
+        "VCB.Kernels.msvc_reduce",
+        "VCB.Kernels.round",
+        "VCB.Kernels.gf_prefix",
+        "VCB.Kernels.bch_product",
+        "VCB.Kernels.ntt_bytes"
+      ],
+      "blocks": {
+        "gccNTT": {
+          "compiler": "gcc",
+          "module": "pke",
+          "rva": 6048,
+          "instructions": 30,
+          "bytes": 114,
+          "code_sha256": "5e15a38e31833e7df6eef0c07b1d6530f2fff67052fdb17232c510c3144b2761"
+        },
+        "clangNTT": {
+          "compiler": "clang",
+          "module": "pke",
+          "rva": 6160,
+          "instructions": 24,
+          "bytes": 119,
+          "code_sha256": "da87c105a78a2b36bea982e7997212affdca962a57e1b74c85b79955918ad3e2"
+        },
+        "msvcNTT": {
+          "compiler": "msvc",
+          "module": "pke",
+          "rva": 26065,
+          "instructions": 30,
+          "bytes": 116,
+          "code_sha256": "4b3b6510b352c3ec2ae5ea97d177a6a1306d10358bdda5b4229aea6ffea36733"
+        },
+        "msvcReduce": {
+          "compiler": "msvc",
+          "module": "pke",
+          "rva": 27952,
+          "instructions": 11,
+          "bytes": 40,
+          "code_sha256": "b2c7e7208830ffea8abf1682873e52cabe8730dac8b2cc0827b504b0ced8219a"
+        },
+        "gccSelect": {
+          "compiler": "gcc",
+          "module": "bch",
+          "rva": 4744,
+          "instructions": 13,
+          "bytes": 34,
+          "code_sha256": "daaec5c2a680d8177118c469e771bad3ef22a4a4d85eade09d74fbe7b076dbc5"
+        },
+        "clangSelect": {
+          "compiler": "clang",
+          "module": "bch",
+          "rva": 10725,
+          "instructions": 10,
+          "bytes": 27,
+          "code_sha256": "9c491664fd42ebf6a63f8da7f6354b96972f5ef4475db8c31909975720e4362f"
+        },
+        "msvcSelect": {
+          "compiler": "msvc",
+          "module": "bch",
+          "rva": 6752,
+          "instructions": 15,
+          "bytes": 49,
+          "code_sha256": "78890bfffcab5383d02884bb973b1dd393c1ae6b652b258feb9127b04f256a40"
+        },
+        "gccGF": {
+          "compiler": "gcc",
+          "module": "bch",
+          "rva": 5680,
+          "instructions": 20,
+          "bytes": 61,
+          "code_sha256": "78af0fd01fd563190f72f2f506249a7d57438ac4af15ee7d73313c5407ccab44"
+        },
+        "clangGF": {
+          "compiler": "clang",
+          "module": "bch",
+          "rva": 6288,
+          "instructions": 18,
+          "bytes": 64,
+          "code_sha256": "588cdb229f6e656238b93cac7a3d9203258ffdad742340ffabbfbe8f1c7b8220"
+        },
+        "msvcGF": {
+          "compiler": "msvc",
+          "module": "bch",
+          "rva": 11137,
+          "instructions": 20,
+          "bytes": 63,
+          "code_sha256": "2e898678211752baa6a681cc5c867d38634cd5759e9b8e6e99e5d9c6fe25e373"
+        }
+      }
+    },
     "conditional_scope": {
       "status": "sufficient-conditions-only",
       "numeric_premises_proved": false,
@@ -2581,7 +2799,7 @@
     },
     "native_c": {
       "path": "src/vcb_kem/_pke_native.c",
-      "sha256": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e"
+      "sha256": "bcebfe6755a2dad0b51dfcc3ec980d37a88e897d0be2d6401a2c33950cf4e82c"
     },
     "lean": {
       "path": "formal/VCB.lean",
@@ -2748,7 +2966,7 @@
       },
       "native_pke": {
         "path": "src/vcb_kem/_pke_native.c",
-        "sha256": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e"
+        "sha256": "bcebfe6755a2dad0b51dfcc3ec980d37a88e897d0be2d6401a2c33950cf4e82c"
       },
       "interface_lean": {
         "path": "formal/PKEInterface.lean",

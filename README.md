@@ -12,10 +12,10 @@ VCB-KEM v0.4 将两个缩短 BCH 码块的 Gray/8-PAM 符号沿 84 个秘密层�
 |---|---|---|
 | 10,000 个逻辑量子比特情景 | **仅限可选 PSK512/v1 模式**。双方另有独立均匀 64 字节秘密，在指定查询上限和理想预言机下，单挑战优势小于 \(2^{-145}\) | [前提与证明](docs/psk.md) · [可选模块](src/vcb_kem/psk.py) · [精确复算](analysis/results/qrom-psk.json) |
 | 纯公钥 v0.5 | 解封装私钥使用 512 位隐式拒绝种子，不依赖发送方预共享秘密。早期数值示例在 10,000 逻辑量子比特、最多 4,096 查询层、经典调用与解封装预算及联合 MLWE 假设下，条件界小于 \(2^{-64}\)。该示例不提供下方新定理所需的实际差距上界 | [纯公钥证明](docs/pure-public-v5.md) · [实现](src/vcb_kem/pure_public_v5.py) · [精确复算](analysis/results/qrom-pure-public-v5.json) |
-| QROM 下的 IND-CCA | 允许挑战前的自适应经典解封装，挑战后禁止查询挑战密文。Lean 在 70 个模块中核对 693 项声明。两个解码模型已有[条件数值界](docs/pure-public-v5.md#实际字节游戏的条件数值界)。MLWE、固定函数差距和理想失败率的阈值仍是前提 | [证明范围与计数](docs/qrom.md) · [公理报告](analysis/results/qrom-lean.json) |
+| QROM 下的 IND-CCA | 允许挑战前的自适应经典解封装，挑战后禁止查询挑战密文。Lean 在 71 个模块中核对 720 项声明。两个解码模型已有[条件数值界](docs/pure-public-v5.md#实际字节游戏的条件数值界)。MLWE、固定函数差距和理想失败率的阈值仍是前提 | [证明范围与计数](docs/qrom.md) · [公理报告](analysis/results/qrom-lean.json) |
 | 纯公钥 v0.5 游戏 | 固定 SHAKE256 对全部矩阵种子在模型中终止。统一前缀 `blockSize 1607` 只能说明有限性。C 整表校验与 Python 位累加器模型对任意字节列表给出相同解码结果，均匀的紧凑种子接入自适应游戏。联合固定函数差距、理想表失败率与查询质量差仍待定量约束 | [两条条件界](docs/pure-public-v5.md#两阶段共用一次失败计费) · [全种子证明](formal/V5Uniform.lean) · [字节语义](docs/pke-formal.md#独立密钥读取循环) · [游戏定理](formal/V5DecodedGame.lean) · [功能记录](analysis/results/pure-public-v5-functional.json) |
 | PKE 核心语义 | Lean 证明任意 256 项规范多项式对经缓冲区 NTT 乘法后等于模 \(X^{256}+1\) 的负循环卷积。另覆盖全 32 位 Barrett 商余数与 11 位打包往返。重放 24,576 条算术事件和 11,394 条编解码事件 | [形式化说明](docs/pke-formal.md) · [算术](formal/PKE.lean) · [NTT 证明](formal/NTT.lean) · [证书](analysis/results/pke-core-semantics.json) · [脚本](analysis/pke_core_contract.py) |
-| 原生指令语义 | 已核对 Linux x86-64 GCC 的一个 90 字节密钥校验函数，覆盖全部 43,008 轮和正常返回。整个原生扩展的机器码等价性仍未证明 | [边界与复验](docs/pke-formal.md#linux-gcc-密钥校验函数的机器码) · [Lean](formal/V5AMD64.lean) |
+| 原生指令语义 | GCC 的 90 字节校验函数已覆盖 43,008 轮和正常返回。GCC、Clang 和 MSVC 的 10 个算术片段已核对 191 条指令，覆盖正向 NTT 蝶形、BCH 域乘法等。整套原生扩展的等价性仍待证明 | [边界与复验](docs/pke-formal.md#三种编译器的算术指令) · [Lean](formal/V5Kernels.lean) |
 | BCH 解码语义 | Lean 已证明任意 16 字节消息在 252 个传输位中至多有 16 位出错时，两种解码模型均逐字节恢复原消息并验收。两个 C 入口、Python 和 Lean 逐条核对 57,776 条记录，含全部 65,536 对字节乘法 | [恢复证明](formal/BCHRecovery.lean) · [内存模型](formal/BCHMemory.lean) · [重放](analysis/bch_trace.py) |
 | 解密正确性 | 理想采样下，对每把密钥先取最坏消息再求密钥平均，失败概率上界从约 \(2^{-159.98}\) 收紧到 \(2^{-342}\) | [证明](docs/correctness.md) · [有理数证书](analysis/results/correctness-v04.json) · [独立算术复算](tests/test_correctness.py) |
 | 原生实现 | 保留两个坐标直接计算，BCH 校验使用掩码异或。Windows x64 本地封装中位数 1.350 → 0.631 ms，解封装 9.900 → 4.244 ms | [测量方法与样本](docs/performance.md) |
@@ -43,7 +43,7 @@ python analysis/pke_core_contract.py --check analysis/results/pke-core-semantics
 python scripts/verify_research.py
 ```
 
-`verify_research.py` 覆盖正确性证书、QROM 小表与预算、可选预共享秘密模式、纯公钥 v0.5、显式全种子前缀上界、MLWE 归约计数、Python/C/Lean 外层契约、NTT 表和 BCH 循环变更检查、KAT、密钥配对、原生与 Python 参考差分以及 FIPS 203。本机 226 项研究测试通过。Windows MSVC、Linux GCC 和 Linux Clang 三套环境合并覆盖 633 项测试，详细结果见[验证记录](docs/audit.md)。下文各平台的旧发布记录仅对应各自的历史快照。
+`verify_research.py` 覆盖正确性证书、QROM 小表与预算、可选预共享秘密模式、纯公钥 v0.5、显式全种子前缀上界、MLWE 归约计数、Python/C/Lean 外层契约、NTT 表和 BCH 循环变更检查、KAT、密钥配对、原生与 Python 参考差分以及 FIPS 203。本机 228 项研究测试通过。Windows MSVC、Linux GCC 和 Linux Clang 三套环境合并覆盖 637 项测试，详细结果见[验证记录](docs/audit.md)。下文各平台的旧发布记录仅对应各自的历史快照。
 
 Lean 复验单独运行 `python scripts/verify_qrom.py`。首次准备依赖见[复验说明](docs/qrom.md#8-复验)。[默认公钥模式计算样例](analysis/results/qrom.json)对各类外部查询各计一次，使用平凡的判定优势上界，最终为 \(1/2\)。
 

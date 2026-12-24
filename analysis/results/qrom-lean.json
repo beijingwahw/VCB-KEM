@@ -21,7 +21,7 @@
     "PKEInterface.lean": "66468bb21c057f7b5be42027d176b24ade850b81f17cf696459e5be61383ff3b",
     "XOFContract.lean": "d423eb43d82727259830eb4a4a632d3372cf380368ac183c878ae78933073f39",
     "MLWENumeric.lean": "ae8cef24b2500a93d2991546258f02b1d8e67bbdcc0ce9bc3f06409e8bfbb5da",
-    "SideChannel.lean": "7b3fe37f0d08e2bc3d9045e510f6abfeaafc3e87fe2f355578cebcd0ba170dc4",
+    "SideChannel.lean": "f42e0953a5d30eb4b307f2d34aceda243a10c54e6047f4f23f753ff415ac472a",
     "PKECompiler.lean": "ce3b68649bab31b4132b7c3703e675def06b1f793db2967a353bc426c30991f3",
     "PKEWitness.lean": "55fe223da4f2a4efd47f4c80733b6b8bd4b16f5931a65d0256f4eed7c1706382",
     "QROMState.lean": "0f16fd0a01d17e816607c60de5913d22633daee33b36aea6eb556501dfecf8ee",
@@ -33,7 +33,7 @@
     "QROMReduction.lean": "bcf075aa8738a64a42c0a58d3752e087653db81e72db28ed41c0b3facfc89e09",
     "QROMFailure.lean": "7beca23bb06f86fa739bf0f861c26cef481c5b7e30349d773547b3d4bc6d28cd",
     "QROMFamily.lean": "2d20d0bc121acf56e10075db298acf1bbf7111d8ca3717335e319d08b4c03f3e",
-    "V5Paths.lean": "8876a80e814d057ca9b3276e6f2dac002b992b01b805d2ac10a3debd87c7338f",
+    "V5Paths.lean": "12304a0f6ff30673881605b97ffa4cdd202d1bd8eb8d02e83da729e20813a4ea",
     "V5Composition.lean": "b73960001dfb8ca0a38167aa2d0d418c0c1ef91d0ff0e3c6936ecc31725fc22b",
     "V5Wire.lean": "c3db6267f7ec55ca599756287d61568760b59ac5ad974af8822f9466a61cb32f",
     "V5Experiment.lean": "52b063a2c56072eecebb175cbd19953595a6345bab6c99f81447b816232ff1bf",
@@ -73,11 +73,12 @@
     "V5DecodedGame.lean": "1c5aefdd3217ad3b81ea5b9485fe8a6a6d05c150843afdc015ef33fc0f7b2b5c",
     "V5KeySource.lean": "b394c210144e358fca618402ca5799db78fbe8139704c3b8aa8cc442664de10a",
     "V5AMD64.lean": "5adf40db105877979d59fd809b584f5320cad65d3c6717d6bdc62ef34ceb84c7",
+    "V5Kernels.lean": "40a28753e3ff92efd8a2c8d189cefdf4cb7c725a48aa384878bdaae29a1b047c",
     "lakefile.toml": "275a6e2914b769fc338f4e992af223d1d848171b0e74077b8802b5e9f67fbb7e",
     "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
   },
   "included_sha256": {
-    "_pke_native.c": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e",
+    "_pke_native.c": "bcebfe6755a2dad0b51dfcc3ec980d37a88e897d0be2d6401a2c33950cf4e82c",
     "_bch_native.c": "5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b",
     "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
     "params.py": "361d149453191ef99cd9eb601c5234836d49a07bd8ebf5af5ed850b438a0ec79",
@@ -3235,6 +3236,126 @@
       "Classical.choice",
       "Quot.sound",
       "propext"
+    ],
+    "VCB.Kernels.exact_image": [
+      "propext"
+    ],
+    "VCB.Kernels.gcc_fix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.clang_fix": [
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.msvc_fix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.negative_multiplier": [
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.diff_order": [
+      "propext"
+    ],
+    "VCB.Kernels.clang_difference": [
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.msvc_reduce": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.gcc_ntt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.clang_ntt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.msvc_ntt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.half_zx": [
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.product_zx": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.butterfly_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.gcc_select": [
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.clang_select": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.msvc_select": [
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.mask_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.mask_high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.mask_sar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.double_byte": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.counter": [],
+    "VCB.Kernels.round": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.gf_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.bch_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.ntt_result": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.Kernels.ntt_bytes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
     ]
   },
   "source_extraction": {
@@ -3259,8 +3380,8 @@
       "bch.py"
     ]
   },
-  "timing_contract_sha256": "54c92df4e54bcd4f9d741c92cbe01c6d25b77385f7c26cca47c555bdd5d785ac",
-  "v5_path_contract_sha256": "6a6860a7ee237647b07b8d658c9a5ee154237e9b34ed24f7b6af85cc2eae042f",
+  "timing_contract_sha256": "2cdfac7fa38ecdba35332690d6276c60b20d8461b45ac86c18a455841af7140a",
+  "v5_path_contract_sha256": "06e8138f972f0c75532e86ae3a84654d409e7c9482ec1bfaef6e310e055ea644",
   "v5_game_replay": {
     "schema": "vcb-v5-game-replay-v7",
     "byte_api": {
@@ -3436,7 +3557,7 @@
       "scope": "Extracted matrix loop with a supplied byte source. No inference about SHAKE."
     },
     "sources": {
-      "analysis/v5_game_contract.py": "b84af2ed9e2913e6c4a3ede5fb7f3ff84d437f76825df55f023cf41ad809e0e1",
+      "analysis/v5_game_contract.py": "04d3eef95fd5a9894014a5960b669ab61e59a5e5d44b1af130cc3df72153ecd6",
       "analysis/v5_dynamic_contract.py": "d6f2e70a0ada278d7f9b43916b82c5849f199f6ed28c9dd85a300c502e71b3b5",
       "analysis/v5_sponge_contract.py": "a9b6306ff7da648750a6a221316cac480e34c470fdb245ec3184ac76384cbf96",
       "analysis/v5_c_ops.py": "3960ccd18bb007f39289fb4d8a55f50b366848c1d66fa6f2478f4ff94a15d2b8",
@@ -3444,11 +3565,12 @@
       "analysis/real_sampler_inputs.txt": "6b23a71bc3d064a8970affbd766f623e5efd556ae81a857cfd701e5215074816",
       "analysis/results/real-sampler-crosscheck.json": "e04af52e4007c1bda04a6872ad68fd1a829d514280f347e759c735f589e0cabc",
       "analysis/amd64_validation.py": "02cc3bccc06184de4d030dace0d5b0423ef78b9c49f2ec4cbae84c2ef43eeeb4",
+      "analysis/native_kernels.py": "de203ec1217d4cb99245e82e2041d9316fda9141ff43f0129aaf63be7b74cced",
       "analysis/v5_round_lift.py": "14b4e92290942a57b8eecbafe4533c272b4c680f3cb1e123412562079230a98c",
       "analysis/v5_sampler_lift.py": "6eb27a4b21ae8d82fac312f8e1a452524f01e32ba53eca4057d442573076ab93",
       "analysis/pke_trace.py": "693863c39c6dca77e2d10d17e8a3517ede7187a5d0eb011e0b455d08fbac4a9f",
       "tests/vectors/kem.json": "0cd729485abc2d6131989fa418c3ac322a2abd3fc1428050206402810bebdf55",
-      "scripts/verify_qrom.py": "2e7e88a01ab223c1a2465134c62baf0cb9c7b224cd4d99cc7d9e264bb621671b",
+      "scripts/verify_qrom.py": "af50254f66ef30063ad8d01052abfd26eb9d715f46bee8480719a1afba289d1d",
       "formal/V5Wire.lean": "c3db6267f7ec55ca599756287d61568760b59ac5ad974af8822f9466a61cb32f",
       "formal/V5Experiment.lean": "52b063a2c56072eecebb175cbd19953595a6345bab6c99f81447b816232ff1bf",
       "formal/V5Hybrids.lean": "d271ca3a6f57f548b818f2ab27db7ff3740436072320e9631784c310ced19577",
@@ -3487,8 +3609,9 @@
       "formal/V5DecodedGame.lean": "1c5aefdd3217ad3b81ea5b9485fe8a6a6d05c150843afdc015ef33fc0f7b2b5c",
       "formal/V5KeySource.lean": "b394c210144e358fca618402ca5799db78fbe8139704c3b8aa8cc442664de10a",
       "formal/V5AMD64.lean": "5adf40db105877979d59fd809b584f5320cad65d3c6717d6bdc62ef34ceb84c7",
+      "formal/V5Kernels.lean": "40a28753e3ff92efd8a2c8d189cefdf4cb7c725a48aa384878bdaae29a1b047c",
       "src/vcb_kem/pke.py": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0",
-      "src/vcb_kem/_pke_native.c": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e",
+      "src/vcb_kem/_pke_native.c": "bcebfe6755a2dad0b51dfcc3ec980d37a88e897d0be2d6401a2c33950cf4e82c",
       "src/vcb_kem/_bch_native.c": "5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b",
       "src/vcb_kem/pure_public_v5.py": "6cebcbde820a16b609750069a0853f9fff34102a94135bf69b7672c55a701cec",
       "src/vcb_kem/randomness.py": "dba503843ed0164d0c16657aca1796c5a7a75c304b876e83e5a9c59e9247727b",

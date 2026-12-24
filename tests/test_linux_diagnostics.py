@@ -340,10 +340,9 @@ class FakeRunner:
         record = self.baseline["compilers"][compiler]
         return [
             {
-                "path": "/baseline/"
-                + record["native"][module]["path"]
-                .relative_to(self.baseline_root)
-                .as_posix(),
+                "source": "verified-per-user-copy",
+                "path": f"/tmp/.cache/vcb-kem/native-v1/{module}-aaaaaaaaaaaaaaaa-"
+                f"{record['artifacts'][module]}/{record['native'][module]['path'].name}",
                 "sha256": record["artifacts"][module],
             }
             for module in diagnostics.MODULES
@@ -731,6 +730,7 @@ class Arm64StackValidationTests(unittest.TestCase):
         record = {
             "target": selected_target,
             "archive_sha256": file_hash(build["archive"]),
+            "evidence_context": build["evidence_context"],
             "native": native,
             "artifacts": build["artifacts"],
         }
@@ -741,7 +741,9 @@ class Arm64StackValidationTests(unittest.TestCase):
         }
         loaded = [
             {
-                "path": "/baseline/" + native[module]["path"].relative_to(root).as_posix(),
+                "source": "verified-per-user-copy",
+                "path": f"/tmp/.cache/vcb-kem/native-v1/{module}-aaaaaaaaaaaaaaaa-"
+                f"{native[module]['sha256']}/{NATIVE_FILENAMES[module]}",
                 "sha256": native[module]["sha256"],
             }
             for module in diagnostics.MODULES
@@ -837,7 +839,8 @@ class Arm64StackValidationTests(unittest.TestCase):
                 diagnostics._validate_small_stack(platform_path, baseline, "gcc")
 
     def test_platform_rejects_forged_scope_callback_stack_outputs_and_binaries(self):
-        for case in ("scope", "stack", "abi", "callback", "operations", "native", "outputs", "tool", "archive", "python", "missing-size"):
+        for case in ("scope", "stack", "abi", "callback", "operations", "native", "source",
+                     "duplicate", "swapped", "path", "outputs", "tool", "archive", "python", "missing-size"):
             with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
                 baseline, path, _ = self.fixture(directory)
                 report = json.loads(path.read_text(encoding="utf-8"))
@@ -853,6 +856,16 @@ class Arm64StackValidationTests(unittest.TestCase):
                     report["evaluations"][0]["operations"].pop()
                 elif case == "native":
                     report["evaluations"][0]["loaded_binaries"][0]["sha256"] = "0" * 64
+                elif case in ("source", "duplicate", "swapped", "path"):
+                    pair = report["evaluations"][0]["loaded_binaries"]
+                    if case == "source":
+                        pair[0]["source"] = "unverified"
+                    elif case == "duplicate":
+                        pair[1] = pair[0]
+                    elif case == "swapped":
+                        pair[0]["sha256"], pair[1]["sha256"] = pair[1]["sha256"], pair[0]["sha256"]
+                    else:
+                        pair[0]["path"] = pair[0]["path"].replace("/tmp/", "/baseline/")
                 elif case == "outputs":
                     report["evaluations"][0]["shared_key_sha256"] = "c" * 64
                 elif case == "tool":

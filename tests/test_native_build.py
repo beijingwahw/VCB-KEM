@@ -253,6 +253,14 @@ class NativeTargetTests(unittest.TestCase):
                 self.assertEqual(build_native.validate_binary(path, self.target)["format"], "PE")
                 struct.pack_into("<H", content, 0x84, 0)
                 path.write_bytes(content)
+            elif self.target["platform"].startswith("macosx-"):
+                arm = self.target["machine"] == "arm64"
+                content = MacOSNativeTargetTests._macho(
+                    0x0100000C if arm else 0x01000007, 0 if arm else 3)
+                path.write_bytes(content)
+                self.assertEqual(build_native.validate_binary(path, self.target)["format"], "Mach-O")
+                content[4:8] = bytes(4)
+                path.write_bytes(content)
             else:
                 content = bytearray(64)
                 content[:7] = b"\x7fELF" + bytes((2, 1, 1))
@@ -262,7 +270,8 @@ class NativeTargetTests(unittest.TestCase):
                 self.assertEqual(build_native.validate_binary(path, self.target)["format"], "ELF")
                 content[18:20] = (0).to_bytes(2, "little")
                 path.write_bytes(content)
-            with self.assertRaisesRegex(RuntimeError, "architecture"):
+            message = "Mach-O CPU type" if self.target["platform"].startswith("macosx-") else "architecture"
+            with self.assertRaisesRegex(RuntimeError, message):
                 build_native.validate_binary(path, self.target)
 
 
