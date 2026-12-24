@@ -185,6 +185,30 @@ offset = (4 l + r) × 384 + 3 ⌊i/2⌋
 
 [`V5KeySource.lean`](../formal/V5KeySource.lean) 在构建时直接读取 C、`codec.py`、`pke.py` 和 `pure_public_v5.py`。检查器核对五个固定源码片段、首行唯一性和相关 C 常数。`extract_reader_sound` 证明匹配成功时存在完整的两个读取片段，选出的模型与规范解析器一致。片段到模型的解释仍由人工指定，未证明通用前端或预处理器正确。正式回放对两种模型分别重新编码公钥和私钥，并检查首对非法、末对高位系数恰为 3329、少一个字节及非规范私密系数。
 
+### Linux GCC 密钥校验函数的机器码
+
+**已核对一个完整函数的可观察结果。** [V5AMD64.lean](../formal/V5AMD64.lean) 对自由线程 Linux x86-64 GCC 构建中的 `validate_packed12.constprop.0` 建模。该函数在 [PKE 原生入口](../src/vcb_kem/_pke_native.c)中校验整张公钥或私钥系数表。它只返回校验结果，后续解包另有实现。
+
+| 对象 | 此次核对的值 |
+|---|---|
+| 已加载 ELF 文件 SHA-256 | `6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7` |
+| 符号虚拟地址和文件偏移 | 均为 `0x1dc0`，虚拟地址未加装载基址 |
+| 指令区间 | 90 字节，27 条静态指令，末字节为 `RET` |
+| 该区间的 SHA-256 | `66827f0674b550956b5fca33a3a6d78823b89c7d658a847e27ae1078df6f2240` |
+
+[提取器](../analysis/amd64_validation.py)在 ELF64 小端共享对象中查找唯一的本地函数符号，并核对节区、文件范围、可执行装载段和全部字节。[平台复验](../scripts/verify_platform.py)从实际加载的模块文件读取这些字节，核对文件摘要和 Lean 中的 `image`。合并时要求 [PKE 证书](../analysis/results/pke-core-semantics.json)、[外层契约](../analysis/results/pure-public-v5-contract.json)和 [Lean 公理报告](../analysis/results/qrom-lean.json)指向同一版本。只有[平台报告](../analysis/results/platform-coverage.json)中的 `targets.linux-gcc.amd64_validator` 具有这份实物记录。仓库不分发原生扩展。持有表中指定文件时，可在项目根目录执行 `python -B analysis/amd64_validation.py 文件路径`，文件摘要或指令流不符都会失败。
+
+| 定理 | 可复验的内容 |
+|---|---|
+| `decode_image` | 专用解码器读取入口 4 条、循环体 20 条、条件跳转、异或和返回。跳转位移为 −70 字节，回到函数偏移 16，未留下未解码的尾部。 |
+| `one_step` | 从任意暂存寄存器开始，按偏移 1、0、2 读取字节。核对低字节写入保留高位、零扩展、无符号比较、错误位累积、指针步长和分支条件。 |
+| `loop_all`、`full_scan`、`access_exact` | 由循环不变式覆盖 43,008 轮。所有 129,024 个字节都可读，当且仅当校验求值成功。非规范编码的返回值为 0，可读性失败单独用 `none` 表示。 |
+| `addresses`、`window`、`region` | 在地址不回绕时，访问不越过数据区。只要求输入区内容一致，后缀和其他内存可以不同。 |
+| `returned` | 在栈顶有可读的小端返回地址、地址计算有界和正常近返回的条件下，证明 EAX 的 0 或 1、返回地址和栈指针增加 8。接受结果等于 Python 位累加器模型的判断。 |
+| `reader_equivalence` | 将这个函数的结果接入原有 C 表读取模型，得到的系数表及剩余字节与 `cRead`、`pyRead` 和 `columns.get` 一致。 |
+
+**可信边界。** 指令解释器只描述实际用到的编码和后续可见的寄存器及标志，地址采用有界自然数，内存按稳定、只读映射处理。缺失字节只记录为失败，不断言硬件首先报告哪一个地址。ELF 提取器、装载后的代码一致性和指令模型对真实处理器的准确性仍需信任。异常、并发改写、CET、微架构时序、所有未观察的寄存器以及其他函数的机器码都未由此定理覆盖。`unpack_poly12` 仍使用已有的 C 模型。没有据此将整套原生模块或其他编译目标标成已验证。
+
 ### 动态矩阵的三层核对
 
 - **位运算与循环**。[`v5_sampler_lift.py`](../analysis/v5_sampler_lift.py) 识别限定的 C 和 Python 循环，将两种 12 位候选的表达式与 [Lean 定义](../formal/V5Dynamic.lean) 对照。`split12` 证明掩码和移位的含义。`scan_eq` 与 `scan_cap` 对任意字节列表和容量证明顺序读取等价于按顺序筛选再截取。末尾不足三字节时不再生成候选。第一个候选填满时，第二个不会越过容量。

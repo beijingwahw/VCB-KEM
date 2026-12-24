@@ -264,7 +264,7 @@ def verify(*, exhaustive: bool = False) -> dict[str, object]:
         used = proof["checked_axioms"]["VCB." + name]
         if not isinstance(used, list) or not set(used) <= STANDARD:
             raise ValueError(f"unexpected axiom in {name}")
-    from analysis import v5_game_contract, v5_sampler_lift, v5_round_lift, v5_key_codec
+    from analysis import amd64_validation, v5_game_contract, v5_sampler_lift, v5_round_lift, v5_key_codec
     real_sampler = v5_game_contract.sampler_evidence()
     uniform = {"checked_axioms": {name: proof["checked_axioms"]["VCB." + name]
                                   for name in MODULES["V5Uniform.lean"]},
@@ -273,6 +273,7 @@ def verify(*, exhaustive: bool = False) -> dict[str, object]:
                "block_size_round": 1607, "state_bits": 1600}
     result = {
         "schema": "vcb-pke-core-semantics-v3",
+        "amd64_validator": amd64_validation.contract(),
         "matrix_source": v5_sampler_lift.verify(),
         "keccak_round": v5_round_lift.verify(),
         "fixed_sponge": proof["v5_game_replay"]["fixed_sponge"],

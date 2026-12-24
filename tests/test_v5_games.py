@@ -17,6 +17,69 @@ class GameReplayTests(unittest.TestCase):
         cls.inputs, cls.fields = game.fixture()
         cls.report = json.loads((game.ROOT / "analysis/results/qrom-lean.json").read_bytes())
 
+    def test_validator_elf_symbol_and_every_byte(self):
+        from analysis import amd64_validation as elf
+        # A file-layout fixture only. It is never loaded or executed.
+        raw = bytearray(1024)
+        image = elf.image()
+        elf.HEADER.pack_into(raw, 0, b"\x7fELF\x02\x01\x01", 3, 62, 1, 0,
+                             64, 128, 0, 64, 56, 1, 64, 4, 0)
+        elf.SEGMENT.pack_into(raw, 64, 1, 5, 512, 0x1200, 0, 90, 90, 1)
+        names = b"\0" + elf.SYMBOL + b"\0"
+        raw[800:800+len(names)] = names
+        elf.SECTION.pack_into(raw, 192, 0, 1, 6, 0x1200, 512, 90, 0, 0, 1, 0)
+        elf.SECTION.pack_into(raw, 256, 0, 2, 0, 0, 640, 48, 3, 2, 8, 24)
+        elf.SECTION.pack_into(raw, 320, 0, 3, 0, 0, 800, len(names), 0, 0, 1, 0)
+        elf.SYMENT.pack_into(raw, 664, 1, 2, 0, 1, 0x1200, 90)
+        raw[512:602] = image
+        self.assertEqual(elf.extract(raw), (0x1200, 512, image))
+        self.assertFalse(elf.attest(raw, elf.sha(raw))["full_native_equivalence"])
+        with self.assertRaisesRegex(ValueError, "loaded ELF digest"):
+            elf.attest(raw, "0" * 64)
+        for offset in range(512, 602):
+            wrong = raw.copy()
+            wrong[offset] ^= 1
+            with self.subTest(offset=offset), self.assertRaisesRegex(ValueError, "instruction stream"):
+                elf.attest(wrong, elf.sha(wrong))
+        for offset in (0, 4, 18, 68, 72, 200, 668, 670, 680, 801):
+            wrong = raw.copy()
+            wrong[offset] ^= 1
+            with self.subTest(offset=offset), self.assertRaises(ValueError):
+                elf.extract(wrong)
+        with self.assertRaisesRegex(ValueError, "file extent"):
+            elf.extract(raw[:319])
+
+    def test_validator_binding_has_a_single_binary_scope(self):
+        from analysis import amd64_validation as elf
+        base = elf.contract()
+        outer = {"security_obligations": {"amd64_validator": base}}
+        core = {"amd64_validator": base}
+        reports = {name: {} for name in verify_platform.TARGETS}
+        evidence = dict(base, elf_sha256="a" * 64, symbol_address=0x1dc0, file_offset=0x1dc0)
+        reports["linux-gcc"] = {"binaries": {"pke": "a" * 64}, "amd64_validator": evidence}
+        for report in reports.values():
+            report["native_table"] = {
+                name: {"accepted_controls": 2, "single_rejections": 86016}
+                for name in ("encrypt", "decrypt")
+            }
+        verify_platform.bind_validator(reports, self.report, outer, core)
+        changed = copy.deepcopy(reports)
+        changed["windows-msvc"]["native_table"]["decrypt"]["single_rejections"] -= 1
+        with self.assertRaisesRegex(RuntimeError, "incomplete native table"):
+            verify_platform.bind_validator(changed, self.report, outer, core)
+        for field in ("elf_sha256", "code_sha256", "file_offset", "symbol_address", "lean_sha256"):
+            changed = copy.deepcopy(reports)
+            changed["linux-gcc"]["amd64_validator"][field] = None
+            with self.subTest(field=field), self.assertRaisesRegex(RuntimeError, "validator differs"):
+                verify_platform.bind_validator(changed, self.report, outer, core)
+        proof = copy.deepcopy(self.report)
+        del proof["checked_axioms"][elf.PREFIX + "returned"]
+        with self.assertRaisesRegex(RuntimeError, "unbound validator"):
+            verify_platform.bind_validator(reports, proof, outer, core)
+        reports["linux-clang"]["amd64_validator"] = evidence
+        with self.assertRaisesRegex(RuntimeError, "different target"):
+            verify_platform.bind_validator(reports, self.report, outer, core)
+
     def test_current_binary_and_python_against_lean_replay(self):
         witness = game.describe(self.inputs, self.fields)
         self.assertEqual(witness, self.report["v5_game_replay"])

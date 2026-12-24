@@ -1,7 +1,7 @@
 {
   "schema": "vcb-platform-coverage-v1",
-  "discovered": 631,
-  "passed_on_at_least_one_target": 631,
+  "discovered": 633,
+  "passed_on_at_least_one_target": 633,
   "uncovered": [],
   "linux_required_passes": [
     "test_freethreaded.FreeThreadedIntegrationTests.test_cold_load_and_shared_inputs_without_gil_reenable",
@@ -19,14 +19,24 @@
       "machine": "AMD64",
       "gil_enabled": true,
       "built_without_gil": false,
-      "source_sha256": "1410c2d071dc13784f7e40ab0e59ba8cba5cbbb80eea930b415eb3135d649b28",
+      "source_sha256": "4d0cd9527e42870763bfbc34dc035aacc5c3aebca041ed7835cbb7e865b62a59",
       "interpreter_sha256": "434b361fe0c5960d404974feed493db47f2603a1ace2574312104fbed0182c6f",
       "binaries": {
         "bch": "273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064",
         "pke": "2cf0c516bbfb18849a1993da3659becbc9328126afc84d494e7cf6662d1707ca"
       },
+      "native_table": {
+        "encrypt": {
+          "accepted_controls": 2,
+          "single_rejections": 86016
+        },
+        "decrypt": {
+          "accepted_controls": 2,
+          "single_rejections": 86016
+        }
+      },
       "real_sampler_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
-      "v5_game_replay_sha256": "a3c9fa48d16485727445cdab53374d3d2af6d564a16e67d9c12f7ea58052ad1f",
+      "v5_game_replay_sha256": "139b2d3d114472f85c4f79cc7fb37d465b3161641c65cb171d064f0872eaf170",
       "dynamic_matrix_sha256": "ee2344d106a1d55ae9ed3c617f3959dc0107e874dcdb53313ce8f1241f48b79e",
       "fixed_sponge_sha256": "fc3a830a50e47fe03c28a7d83335b350d35eaa93a79f3312aa01c3a0388ad245",
       "lane_trace_sha256": "a0a1fc0a3b5e23f6f172ae69f324534bd18daf02859c392556e556c6db108680",
@@ -49,7 +59,7 @@
       },
       "byte_api_sha256": "33bf391c83dbf24e8b9f1ec4784daae2c32246b7844519e0698012b6edf570b1",
       "gil_enabled_after_tests": true,
-      "passed": 625,
+      "passed": 627,
       "skipped": {
         "test_freethreaded.FreeThreadedIntegrationTests.test_cold_load_and_shared_inputs_without_gil_reenable": "requires a real free-threaded CPython runtime",
         "test_native_audit.RealCompilerIntegrationTests.test_compiled_secret_and_public_divisions_are_distinguished": "set VCB_NATIVE_AUDIT_RUN_INTEGRATION=1 to run the real compiler/objdump integration",
@@ -59,7 +69,7 @@
         "test_trusted_directory.LinuxTrustedDirectoryTests.test_trusted_file_rejects_symlink": "Linux integration tests"
       },
       "skipped_count": 6,
-      "report_sha256": "cdc349170b765a813602c5a34d7e6e547c0d16df77628efced16d1960e6e5fd3"
+      "report_sha256": "230ba495921514dfafea4d32c9540c3c0496410481b5d96ab35fb64fe1dab15f"
     },
     "linux-gcc": {
       "target": "linux-gcc",
@@ -68,7 +78,7 @@
       "machine": "x86_64",
       "gil_enabled": false,
       "built_without_gil": true,
-      "source_sha256": "1410c2d071dc13784f7e40ab0e59ba8cba5cbbb80eea930b415eb3135d649b28",
+      "source_sha256": "4d0cd9527e42870763bfbc34dc035aacc5c3aebca041ed7835cbb7e865b62a59",
       "interpreter_sha256": "9bcfc06e5c3b277ce2124d33d29fb2268381568b9792e01e72a1f6a40a6a7a3a",
       "compiler": "cc (Debian 14.2.0-19) 14.2.0",
       "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
@@ -77,8 +87,43 @@
         "bch": "d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a",
         "pke": "6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7"
       },
+      "amd64_validator": {
+        "scope": "Validator only, Linux x86-64, GCC. Projected instruction semantics with read-only memory and normal RET.",
+        "full_native_equivalence": false,
+        "symbol": "validate_packed12.constprop.0",
+        "bytes": 90,
+        "code_sha256": "66827f0674b550956b5fca33a3a6d78823b89c7d658a847e27ae1078df6f2240",
+        "lean_sha256": "5adf40db105877979d59fd809b584f5320cad65d3c6717d6bdc62ef34ceb84c7",
+        "checker_sha256": "02cc3bccc06184de4d030dace0d5b0423ef78b9c49f2ec4cbae84c2ef43eeeb4",
+        "loop_iterations": 43008,
+        "table_bytes": 129024,
+        "theorems": [
+          "VCB.QGame.Joint.V5.Loop.Binary.AMD64.decode_image",
+          "VCB.QGame.Joint.V5.Loop.Binary.AMD64.one_step",
+          "VCB.QGame.Joint.V5.Loop.Binary.AMD64.loop_all",
+          "VCB.QGame.Joint.V5.Loop.Binary.AMD64.full_scan",
+          "VCB.QGame.Joint.V5.Loop.Binary.AMD64.access_exact",
+          "VCB.QGame.Joint.V5.Loop.Binary.AMD64.addresses",
+          "VCB.QGame.Joint.V5.Loop.Binary.AMD64.region",
+          "VCB.QGame.Joint.V5.Loop.Binary.AMD64.returned",
+          "VCB.QGame.Joint.V5.Loop.Binary.AMD64.reader_equivalence"
+        ],
+        "elf_sha256": "6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7",
+        "symbol_address": 7616,
+        "file_offset": 7616
+      },
+      "native_table": {
+        "encrypt": {
+          "accepted_controls": 2,
+          "single_rejections": 86016
+        },
+        "decrypt": {
+          "accepted_controls": 2,
+          "single_rejections": 86016
+        }
+      },
       "real_sampler_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
-      "v5_game_replay_sha256": "a3c9fa48d16485727445cdab53374d3d2af6d564a16e67d9c12f7ea58052ad1f",
+      "v5_game_replay_sha256": "139b2d3d114472f85c4f79cc7fb37d465b3161641c65cb171d064f0872eaf170",
       "dynamic_matrix_sha256": "ee2344d106a1d55ae9ed3c617f3959dc0107e874dcdb53313ce8f1241f48b79e",
       "fixed_sponge_sha256": "fc3a830a50e47fe03c28a7d83335b350d35eaa93a79f3312aa01c3a0388ad245",
       "lane_trace_sha256": "a0a1fc0a3b5e23f6f172ae69f324534bd18daf02859c392556e556c6db108680",
@@ -101,7 +146,7 @@
       },
       "byte_api_sha256": "33bf391c83dbf24e8b9f1ec4784daae2c32246b7844519e0698012b6edf570b1",
       "gil_enabled_after_tests": false,
-      "passed": 603,
+      "passed": 605,
       "skipped": {
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_and_inline_cannot_backfill_incomplete_source_lengths": "requires the Windows machine audit path",
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_zero_rejects_wrong_or_missing_machine_arguments": "requires the Windows machine audit path",
@@ -133,7 +178,7 @@
         "test_trusted_directory.WindowsTrustedDirectoryTests.test_verify_trusted_file": "Windows security API tests"
       },
       "skipped_count": 28,
-      "report_sha256": "724505447b50363b60c1bcfe71084ecf216801c275438d0e5b331c51aaed0b47"
+      "report_sha256": "a1700beb052edd4b541e6f46edb736f10f68c567f49fd2475837f9877e1ff750"
     },
     "linux-clang": {
       "target": "linux-clang",
@@ -142,7 +187,7 @@
       "machine": "x86_64",
       "gil_enabled": false,
       "built_without_gil": true,
-      "source_sha256": "1410c2d071dc13784f7e40ab0e59ba8cba5cbbb80eea930b415eb3135d649b28",
+      "source_sha256": "4d0cd9527e42870763bfbc34dc035aacc5c3aebca041ed7835cbb7e865b62a59",
       "interpreter_sha256": "9bcfc06e5c3b277ce2124d33d29fb2268381568b9792e01e72a1f6a40a6a7a3a",
       "compiler": "Debian clang version 19.1.7 (3+b1)",
       "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
@@ -151,8 +196,18 @@
         "bch": "382f9dc7f5ec843b92e88c4c22022f4952a77317b4533b7f5950db3c7d5ac83d",
         "pke": "a52325072c995b1e31ebd006aed6059f8f58408b9c47a314276225f40219742a"
       },
+      "native_table": {
+        "encrypt": {
+          "accepted_controls": 2,
+          "single_rejections": 86016
+        },
+        "decrypt": {
+          "accepted_controls": 2,
+          "single_rejections": 86016
+        }
+      },
       "real_sampler_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
-      "v5_game_replay_sha256": "a3c9fa48d16485727445cdab53374d3d2af6d564a16e67d9c12f7ea58052ad1f",
+      "v5_game_replay_sha256": "139b2d3d114472f85c4f79cc7fb37d465b3161641c65cb171d064f0872eaf170",
       "dynamic_matrix_sha256": "ee2344d106a1d55ae9ed3c617f3959dc0107e874dcdb53313ce8f1241f48b79e",
       "fixed_sponge_sha256": "fc3a830a50e47fe03c28a7d83335b350d35eaa93a79f3312aa01c3a0388ad245",
       "lane_trace_sha256": "a0a1fc0a3b5e23f6f172ae69f324534bd18daf02859c392556e556c6db108680",
@@ -175,7 +230,7 @@
       },
       "byte_api_sha256": "33bf391c83dbf24e8b9f1ec4784daae2c32246b7844519e0698012b6edf570b1",
       "gil_enabled_after_tests": false,
-      "passed": 603,
+      "passed": 605,
       "skipped": {
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_and_inline_cannot_backfill_incomplete_source_lengths": "requires the Windows machine audit path",
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_zero_rejects_wrong_or_missing_machine_arguments": "requires the Windows machine audit path",
@@ -207,7 +262,7 @@
         "test_trusted_directory.WindowsTrustedDirectoryTests.test_verify_trusted_file": "Windows security API tests"
       },
       "skipped_count": 28,
-      "report_sha256": "0a94f2f28d53d7d41ca4615b830a83993d5d738141844020f6afbe0adf6ef065"
+      "report_sha256": "bdfca93b6fd90ad76112fa5c29bfd7382b0384e34b22c32fdaacb785d8e13aa6"
     }
   },
   "test_ids": [
@@ -821,6 +876,8 @@
     "test_v5_games.GameReplayTests.test_real_sampler_rejects_stale_records",
     "test_v5_games.GameReplayTests.test_rejects_stale_source_and_untrusted_declaration",
     "test_v5_games.GameReplayTests.test_rejects_substituted_runner_or_output",
+    "test_v5_games.GameReplayTests.test_validator_binding_has_a_single_binary_scope",
+    "test_v5_games.GameReplayTests.test_validator_elf_symbol_and_every_byte",
     "test_v5_paths.V5AssumptionTests.test_mismatched_sample_scenarios_fail",
     "test_v5_paths.V5AssumptionTests.test_no_unrequested_fixed_numeric_theorem",
     "test_v5_paths.V5AssumptionTests.test_numeric_commands_require_explicit_values",
@@ -843,6 +900,6 @@
     "test_xof_contract.XOFContractTests.test_fixed_source_and_runtime_contract",
     "test_xof_contract.XOFContractTests.test_fixed_xof_distance_is_composed_into_qrom_bound"
   ],
-  "v5_game_replay_sha256": "a3c9fa48d16485727445cdab53374d3d2af6d564a16e67d9c12f7ea58052ad1f",
+  "v5_game_replay_sha256": "139b2d3d114472f85c4f79cc7fb37d465b3161641c65cb171d064f0872eaf170",
   "v5_path_contract_sha256": "6a6860a7ee237647b07b8d658c9a5ee154237e9b34ed24f7b6af85cc2eae042f"
 }

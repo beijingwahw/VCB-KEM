@@ -36,6 +36,37 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def check_native_table(module):
+    """Exercise both public C entry points on the boundary at every position."""
+    rho, message, coins, ciphertext = bytes(32), bytes(32), bytes(32), bytes(1576)
+    # Encode two 3328s per triple, then increment just one of them to 3329.
+    table = bytearray(b"\x00\x0d\xd0" * 43008)
+    entries = (
+        ("encrypt", lambda data: module.encrypt(data + rho, message, coins), 1576),
+        ("decrypt", lambda data: module.decrypt(data, ciphertext), 32),
+    )
+    counts = {}
+    for name, call, size in entries:
+        for valid in (bytes(len(table)), bytes(table)):
+            require(len(call(valid)) == size, f"{name} rejected in-range coefficients")
+        rejected = 0
+        for start in range(0, len(table), 3):
+            for offset, inc in ((start, 1), (start + 1, 16)):
+                table[offset] += inc
+                try:
+                    call(bytes(table))
+                except ValueError as error:
+                    require(str(error) == "public or secret polynomial coefficient is out of range",
+                            f"{name} failed for an unrelated reason at coefficient {rejected}")
+                    rejected += 1
+                else:
+                    raise RuntimeError(f"{name} accepted 3329 at coefficient {rejected}")
+                finally:
+                    table[offset] -= inc
+        counts[name] = {"accepted_controls": 2, "single_rejections": rejected}
+    return counts
+
+
 def source_id():
     inputs = [p for folder in ("tests", "src", "scripts", "analysis", "formal")
               for p in (ROOT / folder).rglob("*")
@@ -94,6 +125,11 @@ def run(target, bin_dir):
         build = native_metadata(mod._native_module())
         require(build["compiler"]["family"] == compiler, "build native extensions with " + compiler)
         env["binaries"][name] = build["loaded_binary"]["sha256"]
+        if target == "linux-gcc" and name == "pke":
+            from analysis import amd64_validation
+            loaded = Path(build["loaded_binary"]["path"])
+            env["amd64_validator"] = amd64_validation.attest(loaded.read_bytes(), env["binaries"][name])
+    env["native_table"] = check_native_table(pke._native_module())
     from analysis import v5_game_contract, v5_dynamic_contract, v5_sponge_contract, v5_c_ops, real_sampler_crosscheck
     proof = json.loads((RESULTS / "qrom-lean.json").read_bytes())
     real_sampler = v5_game_contract.sampler_evidence()
@@ -166,6 +202,27 @@ def bind_game(reports, proof, outer, core):
     return digest_value
 
 
+def bind_validator(reports, proof, outer, core):
+    from analysis import amd64_validation
+    base = amd64_validation.contract()
+    require(outer["security_obligations"].get("amd64_validator") == core.get("amd64_validator") == base,
+            "validator contracts differ")
+    require(proof["formal_sha256"].get("V5AMD64.lean") == base["lean_sha256"] and
+            proof["v5_game_replay"]["sources"].get("analysis/amd64_validation.py") == base["checker_sha256"]
+            and all(name in proof["checked_axioms"] for name in base["theorems"]),
+            "unbound validator proof")
+    for target in TARGETS:
+        require(reports[target].get("native_table") == {
+            name: {"accepted_controls": 2, "single_rejections": 86016}
+            for name in ("encrypt", "decrypt")
+        }, "incomplete native table checks")
+        if target != "linux-gcc":
+            require("amd64_validator" not in reports[target], "validator assigned to a different target")
+    report = reports["linux-gcc"]
+    expected = dict(base, elf_sha256=report["binaries"]["pke"], symbol_address=0x1dc0, file_offset=0x1dc0)
+    require(report.get("amd64_validator") == expected, "loaded GCC validator differs")
+
+
 def combine(reports):
     require(set(reports) == set(TARGETS), "incomplete target matrix")
     require(len({r["source_sha256"] for r in reports.values()}) == 1, "different source revisions")
@@ -201,10 +258,11 @@ def main():
         inputs = {key: args.directory / f"{key}.json" for key in TARGETS}
         reports = {key: json.loads(path.read_bytes()) for key, path in inputs.items()}
         result = combine(reports)
-        result["v5_game_replay_sha256"] = bind_game(
-            reports, json.loads((RESULTS / "qrom-lean.json").read_bytes()),
-            json.loads((RESULTS / "pure-public-v5-contract.json").read_bytes()),
-            json.loads((RESULTS / "pke-core-semantics.json").read_bytes()))
+        proof = json.loads((RESULTS / "qrom-lean.json").read_bytes())
+        outer = json.loads((RESULTS / "pure-public-v5-contract.json").read_bytes())
+        core = json.loads((RESULTS / "pke-core-semantics.json").read_bytes())
+        result["v5_game_replay_sha256"] = bind_game(reports, proof, outer, core)
+        bind_validator(reports, proof, outer, core)
         contract = json.loads((RESULTS / "side-channel-contract.json").read_bytes())
         v5_path = RESULTS / "pure-public-v5-path-contract.json"
         v5 = json.loads(v5_path.read_bytes())

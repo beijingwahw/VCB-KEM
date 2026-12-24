@@ -270,7 +270,8 @@ python scripts/verify_qrom.py
 | [切片及摘要检查](../formal/V5Slices.lean) | 1 | 11 |
 | [两个读取模型的游戏与条件数值界](../formal/V5DecodedGame.lean) | 1 | 11 |
 | [固定源码片段检查](../formal/V5KeySource.lean) | 1 | 2 |
-| **合计** | **69** | **675** |
+| [Linux GCC 密钥校验函数](../formal/V5AMD64.lean) | 1 | 18 |
+| **合计** | **70** | **693** |
 
 脚本使用 `-DwarningAsError=true`，按顺序检查每项声明的传递公理，仅允许 `propext`、`Classical.choice`、`Quot.sound`，拒绝 `sorryAx`。依赖库二进制的来源仍需独立核验。
 

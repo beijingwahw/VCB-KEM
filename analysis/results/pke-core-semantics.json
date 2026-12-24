@@ -1,5 +1,27 @@
 {
   "schema": "vcb-pke-core-semantics-v3",
+  "amd64_validator": {
+    "scope": "Validator only, Linux x86-64, GCC. Projected instruction semantics with read-only memory and normal RET.",
+    "full_native_equivalence": false,
+    "symbol": "validate_packed12.constprop.0",
+    "bytes": 90,
+    "code_sha256": "66827f0674b550956b5fca33a3a6d78823b89c7d658a847e27ae1078df6f2240",
+    "lean_sha256": "5adf40db105877979d59fd809b584f5320cad65d3c6717d6bdc62ef34ceb84c7",
+    "checker_sha256": "02cc3bccc06184de4d030dace0d5b0423ef78b9c49f2ec4cbae84c2ef43eeeb4",
+    "loop_iterations": 43008,
+    "table_bytes": 129024,
+    "theorems": [
+      "VCB.QGame.Joint.V5.Loop.Binary.AMD64.decode_image",
+      "VCB.QGame.Joint.V5.Loop.Binary.AMD64.one_step",
+      "VCB.QGame.Joint.V5.Loop.Binary.AMD64.loop_all",
+      "VCB.QGame.Joint.V5.Loop.Binary.AMD64.full_scan",
+      "VCB.QGame.Joint.V5.Loop.Binary.AMD64.access_exact",
+      "VCB.QGame.Joint.V5.Loop.Binary.AMD64.addresses",
+      "VCB.QGame.Joint.V5.Loop.Binary.AMD64.region",
+      "VCB.QGame.Joint.V5.Loop.Binary.AMD64.returned",
+      "VCB.QGame.Joint.V5.Loop.Binary.AMD64.reader_equivalence"
+    ]
+  },
   "matrix_source": {
     "expressions": {
       "first": "(a.toNat ||| ((b.toNat &&& 15) <<< 8))",
@@ -235,7 +257,7 @@
     "block_size_round": 1607,
     "state_bits": 1600
   },
-  "v5_game_replay_sha256": "a3c9fa48d16485727445cdab53374d3d2af6d564a16e67d9c12f7ea58052ad1f",
+  "v5_game_replay_sha256": "139b2d3d114472f85c4f79cc7fb37d465b3161641c65cb171d064f0872eaf170",
   "constants": {
     "Q": 3329,
     "N": 256,
@@ -282,7 +304,7 @@
     },
     "implementation_contract": {
       "path": "analysis/implementation_contract.py",
-      "sha256": "5b7d26269369238ee2e0ea189639bffaa9cf878ffe8ac042ecda466ed1d98f08"
+      "sha256": "bf503f39a4a2b1808222656981feb83973365391a1741016f3a6f19fb6b37f53"
     },
     "xof_contract": {
       "path": "analysis/xof_contract.py",
@@ -576,6 +598,10 @@
       "path": "formal/V5KeySource.lean",
       "sha256": "b394c210144e358fca618402ca5799db78fbe8139704c3b8aa8cc442664de10a"
     },
+    "formal_V5AMD64": {
+      "path": "formal/V5AMD64.lean",
+      "sha256": "5adf40db105877979d59fd809b584f5320cad65d3c6717d6bdc62ef34ceb84c7"
+    },
     "lake": {
       "path": "formal/lakefile.toml",
       "sha256": "275a6e2914b769fc338f4e992af223d1d848171b0e74077b8802b5e9f67fbb7e"
@@ -606,7 +632,7 @@
     },
     "game_runner": {
       "path": "analysis/v5_game_contract.py",
-      "sha256": "a8b2efbfc163ed86ca34e9d7c24494ac01e73ee51a7ec4d5e3178db82eab44ab"
+      "sha256": "b84af2ed9e2913e6c4a3ede5fb7f3ff84d437f76825df55f023cf41ad809e0e1"
     },
     "key_codec_check": {
       "path": "analysis/v5_key_codec.py",
@@ -614,11 +640,11 @@
     },
     "contract": {
       "path": "analysis/pke_core_contract.py",
-      "sha256": "cb7c707f2ec7eb719323ae59a36a4ea40ce9d97f335e5ef7d139a1f164f86b90"
+      "sha256": "e778667e28bf1913bf5a040bb5ccb9b129b0d1a10b6ba3268e832e9ee0760810"
     },
     "lean_verifier": {
       "path": "scripts/verify_qrom.py",
-      "sha256": "cddecae875be21ca66ce7c835e5e42ec58c901b7f91a64176d6d669cc30f25f3"
+      "sha256": "2e7e88a01ab223c1a2465134c62baf0cb9c7b224cd4d99cc7d9e264bb621671b"
     },
     "timing_contract": {
       "path": "analysis/results/side-channel-contract.json",
@@ -1312,7 +1338,25 @@
     "QGame.Joint.V5.Loop.Binary.decoded_margin",
     "QGame.Joint.V5.Loop.Binary.decoded_conditional64",
     "QGame.Joint.V5.Loop.Binary.recognized_part",
-    "QGame.Joint.V5.Loop.Binary.extract_reader_sound"
+    "QGame.Joint.V5.Loop.Binary.extract_reader_sound",
+    "QGame.Joint.V5.Loop.Binary.AMD64.decode_image",
+    "QGame.Joint.V5.Loop.Binary.AMD64.low_write",
+    "QGame.Joint.V5.Loop.Binary.AMD64.zx_or",
+    "QGame.Joint.V5.Loop.Binary.AMD64.seta_eq",
+    "QGame.Joint.V5.Loop.Binary.AMD64.shifted",
+    "QGame.Joint.V5.Loop.Binary.AMD64.masked",
+    "QGame.Joint.V5.Loop.Binary.AMD64.flag_equiv",
+    "QGame.Joint.V5.Loop.Binary.AMD64.one_step",
+    "QGame.Joint.V5.Loop.Binary.AMD64.finish",
+    "QGame.Joint.V5.Loop.Binary.AMD64.loop_all",
+    "QGame.Joint.V5.Loop.Binary.AMD64.full_scan",
+    "QGame.Joint.V5.Loop.Binary.AMD64.access_exact",
+    "QGame.Joint.V5.Loop.Binary.AMD64.addresses",
+    "QGame.Joint.V5.Loop.Binary.AMD64.window",
+    "QGame.Joint.V5.Loop.Binary.AMD64.region",
+    "QGame.Joint.V5.Loop.Binary.AMD64.binary_flag",
+    "QGame.Joint.V5.Loop.Binary.AMD64.returned",
+    "QGame.Joint.V5.Loop.Binary.AMD64.reader_equivalence"
   ],
   "source_extraction": {
     "c_functions": [

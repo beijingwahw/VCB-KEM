@@ -2054,9 +2054,84 @@
           "Quot.sound",
           "propext"
         ]
+      },
+      "V5AMD64.lean": {
+        "QGame.Joint.V5.Loop.Binary.AMD64.decode_image": [],
+        "QGame.Joint.V5.Loop.Binary.AMD64.low_write": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.zx_or": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.seta_eq": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.shifted": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.masked": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.flag_equiv": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.one_step": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.finish": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.loop_all": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.full_scan": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.access_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.addresses": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.window": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.region": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.binary_flag": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.returned": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.AMD64.reader_equivalence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
       }
     },
-    "replay_sha256": "a3c9fa48d16485727445cdab53374d3d2af6d564a16e67d9c12f7ea58052ad1f",
+    "replay_sha256": "139b2d3d114472f85c4f79cc7fb37d465b3161641c65cb171d064f0872eaf170",
     "reference_mass": "VCB.QGame.Joint.V5.reduced_mass",
     "coin_row_loss": "8*q^2/2^256",
     "prefix_loss": "pre/2^256 + fixedError",
@@ -2412,6 +2487,28 @@
     "decoded_bound": "VCB.QGame.Joint.V5.Loop.Binary.decoded_bound",
     "decoded_margin": "VCB.QGame.Joint.V5.Loop.Binary.decoded_margin",
     "decoded_conditional64": "VCB.QGame.Joint.V5.Loop.Binary.decoded_conditional64",
+    "amd64_validator": {
+      "scope": "Validator only, Linux x86-64, GCC. Projected instruction semantics with read-only memory and normal RET.",
+      "full_native_equivalence": false,
+      "symbol": "validate_packed12.constprop.0",
+      "bytes": 90,
+      "code_sha256": "66827f0674b550956b5fca33a3a6d78823b89c7d658a847e27ae1078df6f2240",
+      "lean_sha256": "5adf40db105877979d59fd809b584f5320cad65d3c6717d6bdc62ef34ceb84c7",
+      "checker_sha256": "02cc3bccc06184de4d030dace0d5b0423ef78b9c49f2ec4cbae84c2ef43eeeb4",
+      "loop_iterations": 43008,
+      "table_bytes": 129024,
+      "theorems": [
+        "VCB.QGame.Joint.V5.Loop.Binary.AMD64.decode_image",
+        "VCB.QGame.Joint.V5.Loop.Binary.AMD64.one_step",
+        "VCB.QGame.Joint.V5.Loop.Binary.AMD64.loop_all",
+        "VCB.QGame.Joint.V5.Loop.Binary.AMD64.full_scan",
+        "VCB.QGame.Joint.V5.Loop.Binary.AMD64.access_exact",
+        "VCB.QGame.Joint.V5.Loop.Binary.AMD64.addresses",
+        "VCB.QGame.Joint.V5.Loop.Binary.AMD64.region",
+        "VCB.QGame.Joint.V5.Loop.Binary.AMD64.returned",
+        "VCB.QGame.Joint.V5.Loop.Binary.AMD64.reader_equivalence"
+      ]
+    },
     "conditional_scope": {
       "status": "sufficient-conditions-only",
       "numeric_premises_proved": false,

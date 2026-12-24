@@ -154,6 +154,10 @@ MODULES = {
         "column_budget prefix_budget query_budget decoded_margin decoded_conditional64"
     ).split()),
     "V5KeySource.lean": tuple("QGame.Joint.V5.Loop.Binary." + t for t in "recognized_part extract_reader_sound".split()),
+    "V5AMD64.lean": tuple("QGame.Joint.V5.Loop.Binary.AMD64." + t for t in (
+        "decode_image low_write zx_or seta_eq shifted masked flag_equiv one_step finish "
+        "loop_all full_scan access_exact addresses window region binary_flag returned reader_equivalence"
+    ).split()),
 }
 THEOREMS = tuple(t for group in MODULES.values() for t in group)
 INCLUDED_SOURCES = ("_pke_native.c", "_bch_native.c", "bch.py", "params.py",
