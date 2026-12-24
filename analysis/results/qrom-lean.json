@@ -70,7 +70,7 @@
     "V5KeyMemory.lean": "cbd852f7e374ac990c095e2fb0977403eedec81d3b6928157c05741d609931d6",
     "V5Accumulator.lean": "8b99405fff24ab4451ba855e7ed74604e3a7b9343cb96e2ce34bbf966c8e8c75",
     "V5Slices.lean": "a28737972a7a0487e00ce94b654ee7c59a08bb5f87c4e0e2c5f0d03187362ca9",
-    "V5DecodedGame.lean": "b623ce127dc7b21162cb79e5bb9e8b67bd1306597e508f1e045a84eb58adec41",
+    "V5DecodedGame.lean": "1c5aefdd3217ad3b81ea5b9485fe8a6a6d05c150843afdc015ef33fc0f7b2b5c",
     "V5KeySource.lean": "b394c210144e358fca618402ca5799db78fbe8139704c3b8aa8cc442664de10a",
     "lakefile.toml": "275a6e2914b769fc338f4e992af223d1d848171b0e74077b8802b5e9f67fbb7e",
     "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
@@ -3128,6 +3128,31 @@
       "Quot.sound",
       "propext"
     ],
+    "VCB.QGame.Joint.V5.Loop.Binary.column_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.QGame.Joint.V5.Loop.Binary.prefix_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.QGame.Joint.V5.Loop.Binary.query_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.QGame.Joint.V5.Loop.Binary.decoded_margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "VCB.QGame.Joint.V5.Loop.Binary.decoded_conditional64": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "VCB.QGame.Joint.V5.Loop.Binary.recognized_part": [
       "Quot.sound",
       "propext"
@@ -3348,7 +3373,7 @@
       "analysis/v5_sampler_lift.py": "6eb27a4b21ae8d82fac312f8e1a452524f01e32ba53eca4057d442573076ab93",
       "analysis/pke_trace.py": "693863c39c6dca77e2d10d17e8a3517ede7187a5d0eb011e0b455d08fbac4a9f",
       "tests/vectors/kem.json": "0cd729485abc2d6131989fa418c3ac322a2abd3fc1428050206402810bebdf55",
-      "scripts/verify_qrom.py": "3291a0a8a5e8d751bcd560da3736fc7fdf81bf64b7ade005b83a464a2a83cfd8",
+      "scripts/verify_qrom.py": "cddecae875be21ca66ce7c835e5e42ec58c901b7f91a64176d6d669cc30f25f3",
       "formal/V5Wire.lean": "c3db6267f7ec55ca599756287d61568760b59ac5ad974af8822f9466a61cb32f",
       "formal/V5Experiment.lean": "52b063a2c56072eecebb175cbd19953595a6345bab6c99f81447b816232ff1bf",
       "formal/V5Hybrids.lean": "d271ca3a6f57f548b818f2ab27db7ff3740436072320e9631784c310ced19577",
@@ -3384,7 +3409,7 @@
       "formal/V5KeyMemory.lean": "cbd852f7e374ac990c095e2fb0977403eedec81d3b6928157c05741d609931d6",
       "formal/V5Accumulator.lean": "8b99405fff24ab4451ba855e7ed74604e3a7b9343cb96e2ce34bbf966c8e8c75",
       "formal/V5Slices.lean": "a28737972a7a0487e00ce94b654ee7c59a08bb5f87c4e0e2c5f0d03187362ca9",
-      "formal/V5DecodedGame.lean": "b623ce127dc7b21162cb79e5bb9e8b67bd1306597e508f1e045a84eb58adec41",
+      "formal/V5DecodedGame.lean": "1c5aefdd3217ad3b81ea5b9485fe8a6a6d05c150843afdc015ef33fc0f7b2b5c",
       "formal/V5KeySource.lean": "b394c210144e358fca618402ca5799db78fbe8139704c3b8aa8cc442664de10a",
       "src/vcb_kem/pke.py": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0",
       "src/vcb_kem/_pke_native.c": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e",

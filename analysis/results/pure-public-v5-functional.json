@@ -2017,6 +2017,31 @@
           "Classical.choice",
           "Quot.sound",
           "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.column_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.prefix_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.query_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.decoded_margin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.decoded_conditional64": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
         ]
       },
       "V5KeySource.lean": {
@@ -2031,7 +2056,7 @@
         ]
       }
     },
-    "replay_sha256": "54895236979a35a66741f916939c7619df898438fdd384e91e59332596915e40",
+    "replay_sha256": "a3c9fa48d16485727445cdab53374d3d2af6d564a16e67d9c12f7ea58052ad1f",
     "reference_mass": "VCB.QGame.Joint.V5.reduced_mass",
     "coin_row_loss": "8*q^2/2^256",
     "prefix_loss": "pre/2^256 + fixedError",
@@ -2385,6 +2410,18 @@
     "reader_fragments": "VCB.QGame.Joint.V5.Loop.Binary.extract_reader_sound",
     "decoded_game": "VCB.QGame.Joint.V5.Loop.Binary.decoded_game",
     "decoded_bound": "VCB.QGame.Joint.V5.Loop.Binary.decoded_bound",
+    "decoded_margin": "VCB.QGame.Joint.V5.Loop.Binary.decoded_margin",
+    "decoded_conditional64": "VCB.QGame.Joint.V5.Loop.Binary.decoded_conditional64",
+    "conditional_scope": {
+      "status": "sufficient-conditions-only",
+      "numeric_premises_proved": false,
+      "pre_max": 4096,
+      "query_max": 67108864,
+      "column_and_terminal_max": "2^-256",
+      "each_prefix_change_max": "2^-67",
+      "ideal_error_max": "2^-342",
+      "conditional_advantage_lt": "2^-64"
+    },
     "program_bound": "VCB.QGame.Joint.V5.Loop.programs_bound",
     "functional_closure": "VCB.QGame.Joint.V5.Loop.concrete_functional_closure",
     "fixed_instance": "VCB.QGame.Joint.V5.fixed_bound",

@@ -235,7 +235,7 @@
     "block_size_round": 1607,
     "state_bits": 1600
   },
-  "v5_game_replay_sha256": "54895236979a35a66741f916939c7619df898438fdd384e91e59332596915e40",
+  "v5_game_replay_sha256": "a3c9fa48d16485727445cdab53374d3d2af6d564a16e67d9c12f7ea58052ad1f",
   "constants": {
     "Q": 3329,
     "N": 256,
@@ -282,7 +282,7 @@
     },
     "implementation_contract": {
       "path": "analysis/implementation_contract.py",
-      "sha256": "669ab00560564cf35fb40a74e6ae8e835008be9cc769c2df45007d7fe02bcfc5"
+      "sha256": "5b7d26269369238ee2e0ea189639bffaa9cf878ffe8ac042ecda466ed1d98f08"
     },
     "xof_contract": {
       "path": "analysis/xof_contract.py",
@@ -570,7 +570,7 @@
     },
     "formal_V5DecodedGame": {
       "path": "formal/V5DecodedGame.lean",
-      "sha256": "b623ce127dc7b21162cb79e5bb9e8b67bd1306597e508f1e045a84eb58adec41"
+      "sha256": "1c5aefdd3217ad3b81ea5b9485fe8a6a6d05c150843afdc015ef33fc0f7b2b5c"
     },
     "formal_V5KeySource": {
       "path": "formal/V5KeySource.lean",
@@ -618,7 +618,7 @@
     },
     "lean_verifier": {
       "path": "scripts/verify_qrom.py",
-      "sha256": "3291a0a8a5e8d751bcd560da3736fc7fdf81bf64b7ade005b83a464a2a83cfd8"
+      "sha256": "cddecae875be21ca66ce7c835e5e42ec58c901b7f91a64176d6d669cc30f25f3"
     },
     "timing_contract": {
       "path": "analysis/results/side-channel-contract.json",
@@ -1306,6 +1306,11 @@
     "QGame.Joint.V5.Loop.Binary.decoded_play",
     "QGame.Joint.V5.Loop.Binary.decoded_game",
     "QGame.Joint.V5.Loop.Binary.decoded_bound",
+    "QGame.Joint.V5.Loop.Binary.column_budget",
+    "QGame.Joint.V5.Loop.Binary.prefix_budget",
+    "QGame.Joint.V5.Loop.Binary.query_budget",
+    "QGame.Joint.V5.Loop.Binary.decoded_margin",
+    "QGame.Joint.V5.Loop.Binary.decoded_conditional64",
     "QGame.Joint.V5.Loop.Binary.recognized_part",
     "QGame.Joint.V5.Loop.Binary.extract_reader_sound"
   ],

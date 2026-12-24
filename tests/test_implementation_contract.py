@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from fractions import Fraction
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -68,9 +69,35 @@ class ImplementationContractTests(unittest.TestCase):
                               ("byte_row_bound", "V5RowFailure"), ("reader_extent", "V5Validation"),
                               ("reader_equivalence", "V5Accumulator"), ("decoder_equivalence", "V5Slices"),
                               ("reader_fragments", "V5KeySource"), ("decoded_game", "V5DecodedGame"),
-                              ("decoded_bound", "V5DecodedGame")):
+                              ("decoded_bound", "V5DecodedGame"), ("decoded_margin", "V5DecodedGame"),
+                              ("decoded_conditional64", "V5DecodedGame")):
             key = result["security_obligations"][field].removeprefix("VCB.")
             self.assertIn(key, result["games"]["checked_axioms"][module + ".lean"])
+
+    def test_decoded_conditional_margin(self):
+        report = json.loads(Path("analysis/results/pure-public-v5-functional.json").read_bytes())
+        scope = report["security_obligations"]["conditional_scope"]
+        self.assertIs(scope["numeric_premises_proved"], False)
+        self.assertEqual(scope["status"], "sufficient-conditions-only")
+        n, q = scope["pre_max"], scope["query_max"]
+        self.assertEqual((n, q), (2**12, 2**26))
+
+        def dyadic(field):
+            return Fraction(1, 2**int(scope[field].removeprefix("2^-")))
+
+        mu = Fraction(1, 2**256)
+        r = 85 * dyadic("column_and_terminal_max")
+        delta = 4 * dyadic("each_prefix_change_max")
+        table = 2**256 * dyadic("ideal_error_max")
+        self.assertEqual((r, delta, table), (85 * mu, Fraction(1, 2**65), Fraction(1, 2**86)))
+        # Check the aggregate theorem at its larger endpoint, without floating point.
+        radicand = 2 * (mu + 99 * mu) + 8 * q**2 * mu + mu**2
+        root = Fraction(1, 2**100)
+        self.assertLessEqual(radicand, root**2)
+        self.assertEqual(2 * q * root, Fraction(1, 2**73))
+        target = dyadic("conditional_advantage_lt")
+        self.assertEqual(target, Fraction(1, 2**64))
+        self.assertLess(delta + n * mu + table + 2 * q * root, target)
 
     def test_checked_in_contract(self):
         result = verify()

@@ -153,7 +153,9 @@ class BinaryContractTests(unittest.TestCase):
             "V5KeyMemory.lean": ("unpack_value", "validated_loads", "native_read"),
             "V5Accumulator.lean": ("walk_state", "walk_entry", "collect_eq", "independent_reads"),
             "V5Slices.lean": ("private_read", "decoder_equivalence"),
-            "V5DecodedGame.lean": ("decoded_play", "decoded_game", "decoded_bound"),
+            "V5DecodedGame.lean": ("decoded_play", "decoded_game", "decoded_bound",
+                                   "column_budget", "prefix_budget", "query_budget",
+                                   "decoded_margin", "decoded_conditional64"),
             "V5KeySource.lean": ("recognized_part", "extract_reader_sound"),
         }.items():
             self.assertIn(module, game.MODULES)

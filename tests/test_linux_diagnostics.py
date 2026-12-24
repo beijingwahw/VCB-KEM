@@ -930,6 +930,10 @@ class DiagnosticsOrchestrationTests(unittest.TestCase):
                 variables = environment(command)
                 self.assertEqual(variables["PYTHONDONTWRITEBYTECODE"], "1")
                 self.assertEqual(variables["HOME"], "/tmp")
+                if name.startswith("small-stack-"):
+                    self.assertEqual(command[command.index("--workdir") + 1], "/work")
+                    start = command.index(IMAGE_ID) + 1
+                    self.assertEqual(command[start:start + 3], ["python", "-m", "analysis.small_stack"])
         self.assertEqual(runner.calls[0][1][-1], IMAGE_REFERENCE)
         self.assertEqual(result["toolchain_image"]["id"], IMAGE_ID)
         commands_by_name = {name: command for name, command, _ in runner.calls}

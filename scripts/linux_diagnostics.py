@@ -898,7 +898,8 @@ def _run_functional_compiler(
         output_root,
         [
             "python",
-            "/work/analysis/small_stack.py",
+            "-m",
+            "analysis.small_stack",
             "--archive",
             archive,
             "--output",

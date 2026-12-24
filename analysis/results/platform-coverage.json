@@ -1,7 +1,7 @@
 {
   "schema": "vcb-platform-coverage-v1",
-  "discovered": 630,
-  "passed_on_at_least_one_target": 630,
+  "discovered": 631,
+  "passed_on_at_least_one_target": 631,
   "uncovered": [],
   "linux_required_passes": [
     "test_freethreaded.FreeThreadedIntegrationTests.test_cold_load_and_shared_inputs_without_gil_reenable",
@@ -19,14 +19,14 @@
       "machine": "AMD64",
       "gil_enabled": true,
       "built_without_gil": false,
-      "source_sha256": "81460f2ed1c2c9a0d075d1a8258d3b8c04aeb1cfc9a3fac4c3efb2bad5786776",
+      "source_sha256": "1410c2d071dc13784f7e40ab0e59ba8cba5cbbb80eea930b415eb3135d649b28",
       "interpreter_sha256": "434b361fe0c5960d404974feed493db47f2603a1ace2574312104fbed0182c6f",
       "binaries": {
         "bch": "273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064",
         "pke": "2cf0c516bbfb18849a1993da3659becbc9328126afc84d494e7cf6662d1707ca"
       },
       "real_sampler_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
-      "v5_game_replay_sha256": "54895236979a35a66741f916939c7619df898438fdd384e91e59332596915e40",
+      "v5_game_replay_sha256": "a3c9fa48d16485727445cdab53374d3d2af6d564a16e67d9c12f7ea58052ad1f",
       "dynamic_matrix_sha256": "ee2344d106a1d55ae9ed3c617f3959dc0107e874dcdb53313ce8f1241f48b79e",
       "fixed_sponge_sha256": "fc3a830a50e47fe03c28a7d83335b350d35eaa93a79f3312aa01c3a0388ad245",
       "lane_trace_sha256": "a0a1fc0a3b5e23f6f172ae69f324534bd18daf02859c392556e556c6db108680",
@@ -49,7 +49,7 @@
       },
       "byte_api_sha256": "33bf391c83dbf24e8b9f1ec4784daae2c32246b7844519e0698012b6edf570b1",
       "gil_enabled_after_tests": true,
-      "passed": 624,
+      "passed": 625,
       "skipped": {
         "test_freethreaded.FreeThreadedIntegrationTests.test_cold_load_and_shared_inputs_without_gil_reenable": "requires a real free-threaded CPython runtime",
         "test_native_audit.RealCompilerIntegrationTests.test_compiled_secret_and_public_divisions_are_distinguished": "set VCB_NATIVE_AUDIT_RUN_INTEGRATION=1 to run the real compiler/objdump integration",
@@ -59,7 +59,7 @@
         "test_trusted_directory.LinuxTrustedDirectoryTests.test_trusted_file_rejects_symlink": "Linux integration tests"
       },
       "skipped_count": 6,
-      "report_sha256": "9a5e43ae6ab5747366461722c379bd7ff226d331c6bc39117ba80f59d68f96da"
+      "report_sha256": "cdc349170b765a813602c5a34d7e6e547c0d16df77628efced16d1960e6e5fd3"
     },
     "linux-gcc": {
       "target": "linux-gcc",
@@ -68,7 +68,7 @@
       "machine": "x86_64",
       "gil_enabled": false,
       "built_without_gil": true,
-      "source_sha256": "81460f2ed1c2c9a0d075d1a8258d3b8c04aeb1cfc9a3fac4c3efb2bad5786776",
+      "source_sha256": "1410c2d071dc13784f7e40ab0e59ba8cba5cbbb80eea930b415eb3135d649b28",
       "interpreter_sha256": "9bcfc06e5c3b277ce2124d33d29fb2268381568b9792e01e72a1f6a40a6a7a3a",
       "compiler": "cc (Debian 14.2.0-19) 14.2.0",
       "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
@@ -78,7 +78,7 @@
         "pke": "6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7"
       },
       "real_sampler_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
-      "v5_game_replay_sha256": "54895236979a35a66741f916939c7619df898438fdd384e91e59332596915e40",
+      "v5_game_replay_sha256": "a3c9fa48d16485727445cdab53374d3d2af6d564a16e67d9c12f7ea58052ad1f",
       "dynamic_matrix_sha256": "ee2344d106a1d55ae9ed3c617f3959dc0107e874dcdb53313ce8f1241f48b79e",
       "fixed_sponge_sha256": "fc3a830a50e47fe03c28a7d83335b350d35eaa93a79f3312aa01c3a0388ad245",
       "lane_trace_sha256": "a0a1fc0a3b5e23f6f172ae69f324534bd18daf02859c392556e556c6db108680",
@@ -101,7 +101,7 @@
       },
       "byte_api_sha256": "33bf391c83dbf24e8b9f1ec4784daae2c32246b7844519e0698012b6edf570b1",
       "gil_enabled_after_tests": false,
-      "passed": 602,
+      "passed": 603,
       "skipped": {
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_and_inline_cannot_backfill_incomplete_source_lengths": "requires the Windows machine audit path",
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_zero_rejects_wrong_or_missing_machine_arguments": "requires the Windows machine audit path",
@@ -133,7 +133,7 @@
         "test_trusted_directory.WindowsTrustedDirectoryTests.test_verify_trusted_file": "Windows security API tests"
       },
       "skipped_count": 28,
-      "report_sha256": "f21b6270fd4b2f7b32c247bed3f9c4cfb154c852ea4142425903ce8bbf2f6df3"
+      "report_sha256": "724505447b50363b60c1bcfe71084ecf216801c275438d0e5b331c51aaed0b47"
     },
     "linux-clang": {
       "target": "linux-clang",
@@ -142,7 +142,7 @@
       "machine": "x86_64",
       "gil_enabled": false,
       "built_without_gil": true,
-      "source_sha256": "81460f2ed1c2c9a0d075d1a8258d3b8c04aeb1cfc9a3fac4c3efb2bad5786776",
+      "source_sha256": "1410c2d071dc13784f7e40ab0e59ba8cba5cbbb80eea930b415eb3135d649b28",
       "interpreter_sha256": "9bcfc06e5c3b277ce2124d33d29fb2268381568b9792e01e72a1f6a40a6a7a3a",
       "compiler": "Debian clang version 19.1.7 (3+b1)",
       "objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
@@ -152,7 +152,7 @@
         "pke": "a52325072c995b1e31ebd006aed6059f8f58408b9c47a314276225f40219742a"
       },
       "real_sampler_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
-      "v5_game_replay_sha256": "54895236979a35a66741f916939c7619df898438fdd384e91e59332596915e40",
+      "v5_game_replay_sha256": "a3c9fa48d16485727445cdab53374d3d2af6d564a16e67d9c12f7ea58052ad1f",
       "dynamic_matrix_sha256": "ee2344d106a1d55ae9ed3c617f3959dc0107e874dcdb53313ce8f1241f48b79e",
       "fixed_sponge_sha256": "fc3a830a50e47fe03c28a7d83335b350d35eaa93a79f3312aa01c3a0388ad245",
       "lane_trace_sha256": "a0a1fc0a3b5e23f6f172ae69f324534bd18daf02859c392556e556c6db108680",
@@ -175,7 +175,7 @@
       },
       "byte_api_sha256": "33bf391c83dbf24e8b9f1ec4784daae2c32246b7844519e0698012b6edf570b1",
       "gil_enabled_after_tests": false,
-      "passed": 602,
+      "passed": 603,
       "skipped": {
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_and_inline_cannot_backfill_incomplete_source_lengths": "requires the Windows machine audit path",
         "test_native_audit.WindowsMachineCleanupLengthTests.test_direct_zero_rejects_wrong_or_missing_machine_arguments": "requires the Windows machine audit path",
@@ -207,7 +207,7 @@
         "test_trusted_directory.WindowsTrustedDirectoryTests.test_verify_trusted_file": "Windows security API tests"
       },
       "skipped_count": 28,
-      "report_sha256": "f554553e8c951236a79b93aa00d8562d6d1044c61c4b7e4347b88111a618a0ef"
+      "report_sha256": "0a94f2f28d53d7d41ca4615b830a83993d5d738141844020f6afbe0adf6ef065"
     }
   },
   "test_ids": [
@@ -338,6 +338,7 @@
     "test_freethreaded.FreeThreadedIntegrationTests.test_cold_load_and_shared_inputs_without_gil_reenable",
     "test_implementation_contract.ImplementationContractTests.test_checked_in_contract",
     "test_implementation_contract.ImplementationContractTests.test_contract_matches_source",
+    "test_implementation_contract.ImplementationContractTests.test_decoded_conditional_margin",
     "test_implementation_contract.ImplementationContractTests.test_functional_replay_without_numeric_scenarios",
     "test_implementation_contract.ImplementationContractTests.test_wrapper_proof_cannot_be_stale_or_missing",
     "test_ind_cca_bound.INDCCABoundTests.test_conditional_dfr_square_root",
@@ -842,6 +843,6 @@
     "test_xof_contract.XOFContractTests.test_fixed_source_and_runtime_contract",
     "test_xof_contract.XOFContractTests.test_fixed_xof_distance_is_composed_into_qrom_bound"
   ],
-  "v5_game_replay_sha256": "54895236979a35a66741f916939c7619df898438fdd384e91e59332596915e40",
+  "v5_game_replay_sha256": "a3c9fa48d16485727445cdab53374d3d2af6d564a16e67d9c12f7ea58052ad1f",
   "v5_path_contract_sha256": "6a6860a7ee237647b07b8d658c9a5ee154237e9b34ed24f7b6af85cc2eae042f"
 }

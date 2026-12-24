@@ -149,7 +149,10 @@ MODULES = {
     "V5KeyMemory.lean": tuple("QGame.Joint.V5.Loop.Binary." + t for t in "series_prefix pair_position pair_values unpack_value load_table native_read validated_loads".split()),
     "V5Accumulator.lean": tuple("QGame.Joint.V5.Loop.Binary." + t for t in "register12 pop_first pop_second walk_step walk_short walk_state py_valid walk_entry collect_eq collect_start table_indices c_decision independent_reads python_read".split()),
     "V5Slices.lean": tuple("QGame.Joint.V5.Loop.Binary." + t for t in "read_slice reader_eq vector_read public_read private_fields byte_cache private_read send_via receive_via seed_via decoder_equivalence".split()),
-    "V5DecodedGame.lean": tuple("QGame.Joint.V5.Loop.Binary." + t for t in "challenge_same reply_same decoded_total decoded_play decoded_game decoded_bound".split()),
+    "V5DecodedGame.lean": tuple("QGame.Joint.V5.Loop.Binary." + t for t in (
+        "challenge_same reply_same decoded_total decoded_play decoded_game decoded_bound "
+        "column_budget prefix_budget query_budget decoded_margin decoded_conditional64"
+    ).split()),
     "V5KeySource.lean": tuple("QGame.Joint.V5.Loop.Binary." + t for t in "recognized_part extract_reader_sound".split()),
 }
 THEOREMS = tuple(t for group in MODULES.values() for t in group)
