@@ -1,0 +1,891 @@
+{
+  "schema": "vcb-kem-v0.4-bch-native-timing-v1",
+  "metadata": {
+    "status": "native fixed-work BCH local retest; not a constant-time certification",
+    "python": "3.14.8 free-threading build (main, Dec 24 2026, 11:22:44) [GCC 14.2.0]",
+    "gil_enabled": false,
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "timer": {
+      "name": "time.perf_counter_ns",
+      "clock_info": {
+        "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+        "monotonic": true,
+        "adjustable": false,
+        "resolution": 1e-09
+      }
+    },
+    "iterations": 128,
+    "warmup": 16,
+    "permutations": 4000,
+    "schedule_seed": 1456144900,
+    "permutation_seed": 1456144901,
+    "reduction_reason": "",
+    "wall_seconds_including_fixture_setup_and_statistics": 4.101537919999998,
+    "source_sha256": {
+      "src/vcb_kem/_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
+      "src/vcb_kem/bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
+      "src/vcb_kem/_bch_native.c": "5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b",
+      "scripts/build_native.py": "73a257e45d4b35f8342ae18b9264cfff6703f4ef070c921be348be943046b348",
+      "scripts/build.py": "f8091c995925b550131a30a0df85284b08b6f68090819f97e3e15bfccaafa514",
+      "analysis/bch_native_timing.py": "af1b04f9d8dbf81ea181227065d472ed7776c9ab5486bc01e38db3272290a1f0",
+      "analysis/side_channel.py": "245092493de8c52c641dc1b9ff0e2755340c77c4dd81ee108de73b441b2ec9c4",
+      "analysis/platform_metadata.py": "d9c571a244362c2278d8c7fad80f3f0fe2d5d56f4078c67acb5e65c092de63ce",
+      "tests/vectors/kem.json": "0cd729485abc2d6131989fa418c3ac322a2abd3fc1428050206402810bebdf55",
+      "src/vcb_kem/params.py": "361d149453191ef99cd9eb601c5234836d49a07bd8ebf5af5ed850b438a0ec79",
+      "analysis/cpu_cycles.py": "c555365b2efae74750508f77dd6a94bc6b92c0658d657761c914b960eb23eeae",
+      "analysis/release_timing.py": "2f00ce8940416fea6ec97890dc5f7d2f3fa9a3fbe8ec51b384578fb60b4d0b7b"
+    },
+    "native_binary": {
+      "path": "/root/.cache/vcb-kem/native-v1/_bch_native-90b87b59476ef401-382f9dc7f5ec843b92e88c4c22022f4952a77317b4533b7f5950db3c7d5ac83d/_bch_native.cpython-314t-x86_64-linux-gnu.so",
+      "sha256": "382f9dc7f5ec843b92e88c4c22022f4952a77317b4533b7f5950db3c7d5ac83d",
+      "build": {
+        "schema": "vcb-native-build-v1",
+        "module": "_bch_native",
+        "created_utc": "2026-12-24T03:23:25.297462+00:00",
+        "target": {
+          "implementation": "cpython",
+          "python_version": [
+            3,
+            14,
+            8
+          ],
+          "cache_tag": "cpython-314",
+          "soabi": "cpython-314t-x86_64-linux-gnu",
+          "ext_suffix": ".cpython-314t-x86_64-linux-gnu.so",
+          "platform": "linux-x86_64",
+          "machine": "x86_64",
+          "pointer_bits": 64,
+          "byteorder": "little",
+          "debug": false,
+          "gil_disabled": true
+        },
+        "target_id": "cpython-314t-linux-x86_64",
+        "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+        "python_sources": {
+          "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
+          "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
+          "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+          "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
+          "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
+          "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
+          "kem.py": "9897757b5aa77f469fce1ed3e08ec3b3d7867d0922c7e42beef86dac1f1e8f9c",
+          "modulation.py": "510f41204dd527f1aa5b34203396dc0e2bc8af27eda8d1c8669610b414737ead",
+          "params.py": "361d149453191ef99cd9eb601c5234836d49a07bd8ebf5af5ed850b438a0ec79",
+          "pke.py": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0",
+          "psk.py": "cb3a1bde5f746f0a6feadb4c883b97cb546a3dcbb5c63528786142ec2cbb5144",
+          "pure_public_v5.py": "6cebcbde820a16b609750069a0853f9fff34102a94135bf69b7672c55a701cec",
+          "randomness.py": "dba503843ed0164d0c16657aca1796c5a7a75c304b876e83e5a9c59e9247727b",
+          "ring.py": "c427e0aa76b104e98867bd865ac24db057d9baeaa01d0d8c33cfdc5dfcef336b"
+        },
+        "source": {
+          "path": "src/vcb_kem/_bch_native.c",
+          "name": "_bch_native.c",
+          "sha256": "5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b"
+        },
+        "binary": {
+          "filename": "_bch_native.cpython-314t-x86_64-linux-gnu.so",
+          "sha256": "382f9dc7f5ec843b92e88c4c22022f4952a77317b4533b7f5950db3c7d5ac83d",
+          "format": "ELF",
+          "machine": 62,
+          "type": 3
+        },
+        "debug_symbols": [],
+        "compiler": {
+          "family": "clang",
+          "path": "/usr/bin/clang",
+          "prefix": [
+            "/usr/bin/clang"
+          ],
+          "version": {
+            "argv": [
+              "/usr/bin/clang",
+              "--version"
+            ],
+            "returncode": 0,
+            "stdout": "Debian clang version 19.1.7 (3+b1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-19/bin\n",
+            "stderr": ""
+          },
+          "config_probe": {
+            "argv": [
+              "/usr/bin/clang",
+              "--no-default-config",
+              "--version"
+            ],
+            "returncode": 0,
+            "stdout": "Debian clang version 19.1.7 (3+b1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-19/bin\n",
+            "stderr": ""
+          },
+          "macros_probe": {
+            "argv": [
+              "/usr/bin/clang",
+              "-dM",
+              "-E",
+              "-"
+            ],
+            "returncode": 0,
+            "stdout": "#define _LP64 1\n#define __ATOMIC_ACQUIRE 2\n#define __ATOMIC_ACQ_REL 4\n#define __ATOMIC_CONSUME 1\n#define __ATOMIC_RELAXED 0\n#define __ATOMIC_RELEASE 3\n#define __ATOMIC_SEQ_CST 5\n#define __BIGGEST_ALIGNMENT__ 16\n#define __BITINT_MAXWIDTH__ 8388608\n#define __BOOL_WIDTH__ 8\n#define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__\n#define __CHAR16_TYPE__ unsigned short\n#define __CHAR32_TYPE__ unsigned int\n#define __CHAR_BIT__ 8\n#define __CLANG_ATOMIC_BOOL_LOCK_FREE 2\n#define __CLANG_ATOMIC_CHAR16_T_LOCK_FREE 2\n#define __CLANG_ATOMIC_CHAR32_T_LOCK_FREE 2\n#define __CLANG_ATOMIC_CHAR_LOCK_FREE 2\n#define __CLANG_ATOMIC_INT_LOCK_FREE 2\n#define __CLANG_ATOMIC_LLONG_LOCK_FREE 2\n#define __CLANG_ATOMIC_LONG_LOCK_FREE 2\n#define __CLANG_ATOMIC_POINTER_LOCK_FREE 2\n#define __CLANG_ATOMIC_SHORT_LOCK_FREE 2\n#define __CLANG_ATOMIC_WCHAR_T_LOCK_FREE 2\n#define __CONSTANT_CFSTRINGS__ 1\n#define __DBL_DECIMAL_DIG__ 17\n#define __DBL_DENORM_MIN__ 4.9406564584124654e-324\n#define __DBL_DIG__ 15\n#define __DBL_EPSILON__ 2.2204460492503131e-16\n#define __DBL_HAS_DENORM__ 1\n#define __DBL_HAS_INFINITY__ 1\n#define __DBL_HAS_QUIET_NAN__ 1\n#define __DBL_MANT_DIG__ 53\n#define __DBL_MAX_10_EXP__ 308\n#define __DBL_MAX_EXP__ 1024\n#define __DBL_MAX__ 1.7976931348623157e+308\n#define __DBL_MIN_10_EXP__ (-307)\n#define __DBL_MIN_EXP__ (-1021)\n#define __DBL_MIN__ 2.2250738585072014e-308\n#define __DBL_NORM_MAX__ 1.7976931348623157e+308\n#define __DECIMAL_DIG__ __LDBL_DECIMAL_DIG__\n#define __ELF__ 1\n#define __FINITE_MATH_ONLY__ 0\n#define __FLOAT128__ 1\n#define __FLT16_DECIMAL_DIG__ 5\n#define __FLT16_DENORM_MIN__ 5.9604644775390625e-8F16\n#define __FLT16_DIG__ 3\n#define __FLT16_EPSILON__ 9.765625e-4F16\n#define __FLT16_HAS_DENORM__ 1\n#define __FLT16_HAS_INFINITY__ 1\n#define __FLT16_HAS_QUIET_NAN__ 1\n#define __FLT16_MANT_DIG__ 11\n#define __FLT16_MAX_10_EXP__ 4\n#define __FLT16_MAX_EXP__ 16\n#define __FLT16_MAX__ 6.5504e+4F16\n#define __FLT16_MIN_10_EXP__ (-4)\n#define __FLT16_MIN_EXP__ (-13)\n#define __FLT16_MIN__ 6.103515625e-5F16\n#define __FLT16_NORM_MAX__ 6.5504e+4F16\n#define __FLT_DECIMAL_DIG__ 9\n#define __FLT_DENORM_MIN__ 1.40129846e-45F\n#define __FLT_DIG__ 6\n#define __FLT_EPSILON__ 1.19209290e-7F\n#define __FLT_HAS_DENORM__ 1\n#define __FLT_HAS_INFINITY__ 1\n#define __FLT_HAS_QUIET_NAN__ 1\n#define __FLT_MANT_DIG__ 24\n#define __FLT_MAX_10_EXP__ 38\n#define __FLT_MAX_EXP__ 128\n#define __FLT_MAX__ 3.40282347e+38F\n#define __FLT_MIN_10_EXP__ (-37)\n#define __FLT_MIN_EXP__ (-125)\n#define __FLT_MIN__ 1.17549435e-38F\n#define __FLT_NORM_MAX__ 3.40282347e+38F\n#define __FLT_RADIX__ 2\n#define __FPCLASS_NEGINF 0x0004\n#define __FPCLASS_NEGNORMAL 0x0008\n#define __FPCLASS_NEGSUBNORMAL 0x0010\n#define __FPCLASS_NEGZERO 0x0020\n#define __FPCLASS_POSINF 0x0200\n#define __FPCLASS_POSNORMAL 0x0100\n#define __FPCLASS_POSSUBNORMAL 0x0080\n#define __FPCLASS_POSZERO 0x0040\n#define __FPCLASS_QNAN 0x0002\n#define __FPCLASS_SNAN 0x0001\n#define __FXSR__ 1\n#define __GCC_ASM_FLAG_OUTPUTS__ 1\n#define __GCC_ATOMIC_BOOL_LOCK_FREE 2\n#define __GCC_ATOMIC_CHAR16_T_LOCK_FREE 2\n#define __GCC_ATOMIC_CHAR32_T_LOCK_FREE 2\n#define __GCC_ATOMIC_CHAR_LOCK_FREE 2\n#define __GCC_ATOMIC_INT_LOCK_FREE 2\n#define __GCC_ATOMIC_LLONG_LOCK_FREE 2\n#define __GCC_ATOMIC_LONG_LOCK_FREE 2\n#define __GCC_ATOMIC_POINTER_LOCK_FREE 2\n#define __GCC_ATOMIC_SHORT_LOCK_FREE 2\n#define __GCC_ATOMIC_TEST_AND_SET_TRUEVAL 1\n#define __GCC_ATOMIC_WCHAR_T_LOCK_FREE 2\n#define __GCC_CONSTRUCTIVE_SIZE 64\n#define __GCC_DESTRUCTIVE_SIZE 64\n#define __GCC_HAVE_DWARF2_CFI_ASM 1\n#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_1 1\n#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_2 1\n#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_4 1\n#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_8 1\n#define __GNUC_MINOR__ 2\n#define __GNUC_PATCHLEVEL__ 1\n#define __GNUC_STDC_INLINE__ 1\n#define __GNUC__ 4\n#define __GXX_ABI_VERSION 1002\n#define __INT16_C_SUFFIX__ \n#define __INT16_FMTd__ \"hd\"\n#define __INT16_FMTi__ \"hi\"\n#define __INT16_MAX__ 32767\n#define __INT16_TYPE__ short\n#define __INT32_C_SUFFIX__ \n#define __INT32_FMTd__ \"d\"\n#define __INT32_FMTi__ \"i\"\n#define __INT32_MAX__ 2147483647\n#define __INT32_TYPE__ int\n#define __INT64_C_SUFFIX__ L\n#define __INT64_FMTd__ \"ld\"\n#define __INT64_FMTi__ \"li\"\n#define __INT64_MAX__ 9223372036854775807L\n#define __INT64_TYPE__ long int\n#define __INT8_C_SUFFIX__ \n#define __INT8_FMTd__ \"hhd\"\n#define __INT8_FMTi__ \"hhi\"\n#define __INT8_MAX__ 127\n#define __INT8_TYPE__ signed char\n#define __INTMAX_C_SUFFIX__ L\n#define __INTMAX_FMTd__ \"ld\"\n#define __INTMAX_FMTi__ \"li\"\n#define __INTMAX_MAX__ 9223372036854775807L\n#define __INTMAX_TYPE__ long int\n#define __INTMAX_WIDTH__ 64\n#define __INTPTR_FMTd__ \"ld\"\n#define __INTPTR_FMTi__ \"li\"\n#define __INTPTR_MAX__ 9223372036854775807L\n#define __INTPTR_TYPE__ long int\n#define __INTPTR_WIDTH__ 64\n#define __INT_FAST16_FMTd__ \"hd\"\n#define __INT_FAST16_FMTi__ \"hi\"\n#define __INT_FAST16_MAX__ 32767\n#define __INT_FAST16_TYPE__ short\n#define __INT_FAST16_WIDTH__ 16\n#define __INT_FAST32_FMTd__ \"d\"\n#define __INT_FAST32_FMTi__ \"i\"\n#define __INT_FAST32_MAX__ 2147483647\n#define __INT_FAST32_TYPE__ int\n#define __INT_FAST32_WIDTH__ 32\n#define __INT_FAST64_FMTd__ \"ld\"\n#define __INT_FAST64_FMTi__ \"li\"\n#define __INT_FAST64_MAX__ 9223372036854775807L\n#define __INT_FAST64_TYPE__ long int\n#define __INT_FAST64_WIDTH__ 64\n#define __INT_FAST8_FMTd__ \"hhd\"\n#define __INT_FAST8_FMTi__ \"hhi\"\n#define __INT_FAST8_MAX__ 127\n#define __INT_FAST8_TYPE__ signed char\n#define __INT_FAST8_WIDTH__ 8\n#define __INT_LEAST16_FMTd__ \"hd\"\n#define __INT_LEAST16_FMTi__ \"hi\"\n#define __INT_LEAST16_MAX__ 32767\n#define __INT_LEAST16_TYPE__ short\n#define __INT_LEAST16_WIDTH__ 16\n#define __INT_LEAST32_FMTd__ \"d\"\n#define __INT_LEAST32_FMTi__ \"i\"\n#define __INT_LEAST32_MAX__ 2147483647\n#define __INT_LEAST32_TYPE__ int\n#define __INT_LEAST32_WIDTH__ 32\n#define __INT_LEAST64_FMTd__ \"ld\"\n#define __INT_LEAST64_FMTi__ \"li\"\n#define __INT_LEAST64_MAX__ 9223372036854775807L\n#define __INT_LEAST64_TYPE__ long int\n#define __INT_LEAST64_WIDTH__ 64\n#define __INT_LEAST8_FMTd__ \"hhd\"\n#define __INT_LEAST8_FMTi__ \"hhi\"\n#define __INT_LEAST8_MAX__ 127\n#define __INT_LEAST8_TYPE__ signed char\n#define __INT_LEAST8_WIDTH__ 8\n#define __INT_MAX__ 2147483647\n#define __INT_WIDTH__ 32\n#define __LDBL_DECIMAL_DIG__ 21\n#define __LDBL_DENORM_MIN__ 3.64519953188247460253e-4951L\n#define __LDBL_DIG__ 18\n#define __LDBL_EPSILON__ 1.08420217248550443401e-19L\n#define __LDBL_HAS_DENORM__ 1\n#define __LDBL_HAS_INFINITY__ 1\n#define __LDBL_HAS_QUIET_NAN__ 1\n#define __LDBL_MANT_DIG__ 64\n#define __LDBL_MAX_10_EXP__ 4932\n#define __LDBL_MAX_EXP__ 16384\n#define __LDBL_MAX__ 1.18973149535723176502e+4932L\n#define __LDBL_MIN_10_EXP__ (-4931)\n#define __LDBL_MIN_EXP__ (-16381)\n#define __LDBL_MIN__ 3.36210314311209350626e-4932L\n#define __LDBL_NORM_MAX__ 1.18973149535723176502e+4932L\n#define __LITTLE_ENDIAN__ 1\n#define __LLONG_WIDTH__ 64\n#define __LONG_LONG_MAX__ 9223372036854775807LL\n#define __LONG_MAX__ 9223372036854775807L\n#define __LONG_WIDTH__ 64\n#define __LP64__ 1\n#define __MEMORY_SCOPE_DEVICE 1\n#define __MEMORY_SCOPE_SINGLE 4\n#define __MEMORY_SCOPE_SYSTEM 0\n#define __MEMORY_SCOPE_WRKGRP 2\n#define __MEMORY_SCOPE_WVFRNT 3\n#define __MMX__ 1\n#define __NO_INLINE__ 1\n#define __NO_MATH_INLINES 1\n#define __OBJC_BOOL_IS_BOOL 0\n#define __OPENCL_MEMORY_SCOPE_ALL_SVM_DEVICES 3\n#define __OPENCL_MEMORY_SCOPE_DEVICE 2\n#define __OPENCL_MEMORY_SCOPE_SUB_GROUP 4\n#define __OPENCL_MEMORY_SCOPE_WORK_GROUP 1\n#define __OPENCL_MEMORY_SCOPE_WORK_ITEM 0\n#define __ORDER_BIG_ENDIAN__ 4321\n#define __ORDER_LITTLE_ENDIAN__ 1234\n#define __ORDER_PDP_ENDIAN__ 3412\n#define __PIC__ 2\n#define __PIE__ 2\n#define __POINTER_WIDTH__ 64\n#define __PRAGMA_REDEFINE_EXTNAME 1\n#define __PTRDIFF_FMTd__ \"ld\"\n#define __PTRDIFF_FMTi__ \"li\"\n#define __PTRDIFF_MAX__ 9223372036854775807L\n#define __PTRDIFF_TYPE__ long int\n#define __PTRDIFF_WIDTH__ 64\n#define __REGISTER_PREFIX__ \n#define __SCHAR_MAX__ 127\n#define __SEG_FS 1\n#define __SEG_GS 1\n#define __SHRT_MAX__ 32767\n#define __SHRT_WIDTH__ 16\n#define __SIG_ATOMIC_MAX__ 2147483647\n#define __SIG_ATOMIC_WIDTH__ 32\n#define __SIZEOF_DOUBLE__ 8\n#define __SIZEOF_FLOAT128__ 16\n#define __SIZEOF_FLOAT__ 4\n#define __SIZEOF_INT128__ 16\n#define __SIZEOF_INT__ 4\n#define __SIZEOF_LONG_DOUBLE__ 16\n#define __SIZEOF_LONG_LONG__ 8\n#define __SIZEOF_LONG__ 8\n#define __SIZEOF_POINTER__ 8\n#define __SIZEOF_PTRDIFF_T__ 8\n#define __SIZEOF_SHORT__ 2\n#define __SIZEOF_SIZE_T__ 8\n#define __SIZEOF_WCHAR_T__ 4\n#define __SIZEOF_WINT_T__ 4\n#define __SIZE_FMTX__ \"lX\"\n#define __SIZE_FMTo__ \"lo\"\n#define __SIZE_FMTu__ \"lu\"\n#define __SIZE_FMTx__ \"lx\"\n#define __SIZE_MAX__ 18446744073709551615UL\n#define __SIZE_TYPE__ long unsigned int\n#define __SIZE_WIDTH__ 64\n#define __SSE2_MATH__ 1\n#define __SSE2__ 1\n#define __SSE_MATH__ 1\n#define __SSE__ 1\n#define __STDC_EMBED_EMPTY__ 2\n#define __STDC_EMBED_FOUND__ 1\n#define __STDC_EMBED_NOT_FOUND__ 0\n#define __STDC_HOSTED__ 1\n#define __STDC_UTF_16__ 1\n#define __STDC_UTF_32__ 1\n#define __STDC_VERSION__ 201710L\n#define __STDC__ 1\n#define __UINT16_C_SUFFIX__ \n#define __UINT16_FMTX__ \"hX\"\n#define __UINT16_FMTo__ \"ho\"\n#define __UINT16_FMTu__ \"hu\"\n#define __UINT16_FMTx__ \"hx\"\n#define __UINT16_MAX__ 65535\n#define __UINT16_TYPE__ unsigned short\n#define __UINT32_C_SUFFIX__ U\n#define __UINT32_FMTX__ \"X\"\n#define __UINT32_FMTo__ \"o\"\n#define __UINT32_FMTu__ \"u\"\n#define __UINT32_FMTx__ \"x\"\n#define __UINT32_MAX__ 4294967295U\n#define __UINT32_TYPE__ unsigned int\n#define __UINT64_C_SUFFIX__ UL\n#define __UINT64_FMTX__ \"lX\"\n#define __UINT64_FMTo__ \"lo\"\n#define __UINT64_FMTu__ \"lu\"\n#define __UINT64_FMTx__ \"lx\"\n#define __UINT64_MAX__ 18446744073709551615UL\n#define __UINT64_TYPE__ long unsigned int\n#define __UINT8_C_SUFFIX__ \n#define __UINT8_FMTX__ \"hhX\"\n#define __UINT8_FMTo__ \"hho\"\n#define __UINT8_FMTu__ \"hhu\"\n#define __UINT8_FMTx__ \"hhx\"\n#define __UINT8_MAX__ 255\n#define __UINT8_TYPE__ unsigned char\n#define __UINTMAX_C_SUFFIX__ UL\n#define __UINTMAX_FMTX__ \"lX\"\n#define __UINTMAX_FMTo__ \"lo\"\n#define __UINTMAX_FMTu__ \"lu\"\n#define __UINTMAX_FMTx__ \"lx\"\n#define __UINTMAX_MAX__ 18446744073709551615UL\n#define __UINTMAX_TYPE__ long unsigned int\n#define __UINTMAX_WIDTH__ 64\n#define __UINTPTR_FMTX__ \"lX\"\n#define __UINTPTR_FMTo__ \"lo\"\n#define __UINTPTR_FMTu__ \"lu\"\n#define __UINTPTR_FMTx__ \"lx\"\n#define __UINTPTR_MAX__ 18446744073709551615UL\n#define __UINTPTR_TYPE__ long unsigned int\n#define __UINTPTR_WIDTH__ 64\n#define __UINT_FAST16_FMTX__ \"hX\"\n#define __UINT_FAST16_FMTo__ \"ho\"\n#define __UINT_FAST16_FMTu__ \"hu\"\n#define __UINT_FAST16_FMTx__ \"hx\"\n#define __UINT_FAST16_MAX__ 65535\n#define __UINT_FAST16_TYPE__ unsigned short\n#define __UINT_FAST32_FMTX__ \"X\"\n#define __UINT_FAST32_FMTo__ \"o\"\n#define __UINT_FAST32_FMTu__ \"u\"\n#define __UINT_FAST32_FMTx__ \"x\"\n#define __UINT_FAST32_MAX__ 4294967295U\n#define __UINT_FAST32_TYPE__ unsigned int\n#define __UINT_FAST64_FMTX__ \"lX\"\n#define __UINT_FAST64_FMTo__ \"lo\"\n#define __UINT_FAST64_FMTu__ \"lu\"\n#define __UINT_FAST64_FMTx__ \"lx\"\n#define __UINT_FAST64_MAX__ 18446744073709551615UL\n#define __UINT_FAST64_TYPE__ long unsigned int\n#define __UINT_FAST8_FMTX__ \"hhX\"\n#define __UINT_FAST8_FMTo__ \"hho\"\n#define __UINT_FAST8_FMTu__ \"hhu\"\n#define __UINT_FAST8_FMTx__ \"hhx\"\n#define __UINT_FAST8_MAX__ 255\n#define __UINT_FAST8_TYPE__ unsigned char\n#define __UINT_LEAST16_FMTX__ \"hX\"\n#define __UINT_LEAST16_FMTo__ \"ho\"\n#define __UINT_LEAST16_FMTu__ \"hu\"\n#define __UINT_LEAST16_FMTx__ \"hx\"\n#define __UINT_LEAST16_MAX__ 65535\n#define __UINT_LEAST16_TYPE__ unsigned short\n#define __UINT_LEAST32_FMTX__ \"X\"\n#define __UINT_LEAST32_FMTo__ \"o\"\n#define __UINT_LEAST32_FMTu__ \"u\"\n#define __UINT_LEAST32_FMTx__ \"x\"\n#define __UINT_LEAST32_MAX__ 4294967295U\n#define __UINT_LEAST32_TYPE__ unsigned int\n#define __UINT_LEAST64_FMTX__ \"lX\"\n#define __UINT_LEAST64_FMTo__ \"lo\"\n#define __UINT_LEAST64_FMTu__ \"lu\"\n#define __UINT_LEAST64_FMTx__ \"lx\"\n#define __UINT_LEAST64_MAX__ 18446744073709551615UL\n#define __UINT_LEAST64_TYPE__ long unsigned int\n#define __UINT_LEAST8_FMTX__ \"hhX\"\n#define __UINT_LEAST8_FMTo__ \"hho\"\n#define __UINT_LEAST8_FMTu__ \"hhu\"\n#define __UINT_LEAST8_FMTx__ \"hhx\"\n#define __UINT_LEAST8_MAX__ 255\n#define __UINT_LEAST8_TYPE__ unsigned char\n#define __USER_LABEL_PREFIX__ \n#define __VERSION__ \"Debian Clang 19.1.7 (3+b1)\"\n#define __WCHAR_MAX__ 2147483647\n#define __WCHAR_TYPE__ int\n#define __WCHAR_WIDTH__ 32\n#define __WINT_MAX__ 4294967295U\n#define __WINT_TYPE__ unsigned int\n#define __WINT_UNSIGNED__ 1\n#define __WINT_WIDTH__ 32\n#define __amd64 1\n#define __amd64__ 1\n#define __clang__ 1\n#define __clang_literal_encoding__ \"UTF-8\"\n#define __clang_major__ 19\n#define __clang_minor__ 1\n#define __clang_patchlevel__ 7\n#define __clang_version__ \"19.1.7 (3+b1)\"\n#define __clang_wide_literal_encoding__ \"UTF-32\"\n#define __code_model_small__ 1\n#define __gnu_linux__ 1\n#define __k8 1\n#define __k8__ 1\n#define __linux 1\n#define __linux__ 1\n#define __llvm__ 1\n#define __pic__ 2\n#define __pie__ 2\n#define __seg_fs __attribute__((address_space(257)))\n#define __seg_gs __attribute__((address_space(256)))\n#define __tune_k8__ 1\n#define __unix 1\n#define __unix__ 1\n#define __x86_64 1\n#define __x86_64__ 1\n#define linux 1\n#define unix 1\n",
+            "stderr": ""
+          },
+          "versions": {
+            "__GNUC__": "4",
+            "__GNUC_MINOR__": "2",
+            "__GNUC_PATCHLEVEL__": "1",
+            "__clang_major__": "19",
+            "__clang_minor__": "1",
+            "__clang_patchlevel__": "7"
+          },
+          "target_probe": {
+            "argv": [
+              "/usr/bin/clang",
+              "-dumpmachine"
+            ],
+            "returncode": 0,
+            "stdout": "x86_64-pc-linux-gnu\n",
+            "stderr": ""
+          },
+          "target_triple": "x86_64-pc-linux-gnu",
+          "environment": {},
+          "argv": [
+            "/usr/bin/clang",
+            "--no-default-config",
+            "-std=c11",
+            "-O2",
+            "-g",
+            "-fno-omit-frame-pointer",
+            "-fno-strict-aliasing",
+            "-fPIC",
+            "-fvisibility=hidden",
+            "-fstack-protector-strong",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-DVCB_SOURCE_SHA256=\"5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b\"",
+            "-DVCB_PYTHON_SHA256=\"90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029\"",
+            "-DVCB_BUILD_ABI=\"cpython-314t-x86_64-linux-gnu\"",
+            "-DVCB_POINTER_BITS=64",
+            "-DVCB_LITTLE_ENDIAN=1",
+            "-DPy_GIL_DISABLED=1",
+            "-I/opt/vcb-3148/free/include/python3.14t",
+            "-I/opt/vcb-3148/free/include/python3.14t",
+            "/root/vcb-check.aE7Q0PWt/clang/src/vcb_kem/_bch_native.c",
+            "-shared",
+            "-o",
+            "/root/vcb-check.aE7Q0PWt/clang/src/vcb_kem/._bch_native-4c23_84_/_bch_native.cpython-314t-x86_64-linux-gnu.so"
+          ],
+          "cwd": "/root/vcb-check.aE7Q0PWt/clang/src/vcb_kem/._bch_native-4c23_84_",
+          "stdout": "",
+          "stderr": "",
+          "returncode": 0
+        },
+        "manifest_sha256": "1fd01af586037b535ad72022b6949fd91ebcd0e8a38737a028bd33da1622a29e",
+        "loaded_binary": {
+          "path": "/root/.cache/vcb-kem/native-v1/_bch_native-90b87b59476ef401-382f9dc7f5ec843b92e88c4c22022f4952a77317b4533b7f5950db3c7d5ac83d/_bch_native.cpython-314t-x86_64-linux-gnu.so",
+          "sha256": "382f9dc7f5ec843b92e88c4c22022f4952a77317b4533b7f5950db3c7d5ac83d",
+          "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+          "suffixes": [
+            ".cpython-314t-x86_64-linux-gnu.so",
+            ".abi3.so",
+            ".so"
+          ],
+          "source": "verified-per-user-copy",
+          "trust_boundary": "CPython extension loaders accept paths rather than verified open handles. The per-user native directory and its access controls are the trust boundary; same-user or administrative attackers who can modify that directory or its parents are not defeated. Copying changes dependent-DLL search locations; companion native dependencies are not authenticated and require a separate trusted search policy. Platforms without trusted-directory support fail closed."
+        },
+        "verified_python_sources": {
+          "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
+          "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
+          "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+          "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
+          "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
+          "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
+          "kem.py": "9897757b5aa77f469fce1ed3e08ec3b3d7867d0922c7e42beef86dac1f1e8f9c",
+          "modulation.py": "510f41204dd527f1aa5b34203396dc0e2bc8af27eda8d1c8669610b414737ead",
+          "params.py": "361d149453191ef99cd9eb601c5234836d49a07bd8ebf5af5ed850b438a0ec79",
+          "pke.py": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0",
+          "psk.py": "cb3a1bde5f746f0a6feadb4c883b97cb546a3dcbb5c63528786142ec2cbb5144",
+          "pure_public_v5.py": "6cebcbde820a16b609750069a0853f9fff34102a94135bf69b7672c55a701cec",
+          "randomness.py": "dba503843ed0164d0c16657aca1796c5a7a75c304b876e83e5a9c59e9247727b",
+          "ring.py": "c427e0aa76b104e98867bd865ac24db057d9baeaa01d0d8c33cfdc5dfcef336b"
+        },
+        "os_name": "posix"
+      }
+    },
+    "limitations": [
+      "The native core uses fixed-width integers, public loop bounds, fixed-size stack arrays and masks rather than secret-dependent branches or table indices.",
+      "The measured public API still includes Python sequence validation, bytes conversion, extension dispatch and output allocation; malformed-input rejection is outside the valid-input timing contract.",
+      "Source review and equal work shape do not prove constant-time machine code on every compiler, CPU or microarchitecture.",
+      "Randomized interleaving and permutation tests can detect residual differences in this setup; nonsignificance alone is not an acceptance proof.",
+      "One deterministic fixture family and one CPython machine do not cover keys, devices, compilers, power, electromagnetic or remote attacks.",
+      "PKE/FO/sampling/hash/ring paths are outside this BCH-scoped measurement and require their own native-path review and timing evidence."
+    ],
+    "acceptance": "Require exact independent-reference differential behavior, native-only public entry points, successful packaged self-test and review of fixed public loop bounds. Timing results are diagnostic and nonsignificance is not a constant-time proof.",
+    "residual_production_blockers": "Compiler/microarchitecture review and separate non-BCH PKE/FO measurements remain necessary; no whole-system production or constant-time claim is made."
+  },
+  "fixtures": {
+    "schema": "vcb-kem-timing-fixtures-v1",
+    "message_sha256": "69c55c9002eb8c7a4e75d0b49629c4cf83d12cfb56670a8cd6e2db1491a996c4",
+    "ciphertext_sha256": "76dce5fc1ed96a25ac782aed9c3f47398152ce3b3f3a331c84fffd6aa8e865a2",
+    "categories": [
+      "valid",
+      "random-invalid",
+      "tampered-u",
+      "tampered-v",
+      "valid-zero",
+      "valid-ones",
+      "valid-pattern"
+    ],
+    "decaps_inputs": {
+      "valid": "68ab22810d44bafd8e3200c0ffefddbde7a93b58b9c6df051d2d6fb62adebf20",
+      "random-invalid": "6a008db0d217dfe080f1486bdaeedac1a2a85b4a4728bd2960ee7ee321349e28",
+      "tampered-u": "4c584f8c00d4a2ec2ab99425dd500a2b23c16747c57c120ca594debcb612dff2",
+      "tampered-v": "cda4b33399aa292c5578fa2db687a462681718af4f90db95a6c9bd69db099653",
+      "valid-zero": "8f346f676d4821c1fe9c3f3013eab46fd4fe8db504bb9a461c12d9976cdba94b",
+      "valid-ones": "3d1d45a3d3fc22a8e7d788424de3784c2f991f3fae45b67e2197f03925c0fbb9",
+      "valid-pattern": "cb92dbe8c5c941af43ff49831b348e5fc1a8a53b638670a3b5d27edd264acf8f"
+    },
+    "bch_inputs": {
+      "base:bch-0-0": [
+        "f28d42ee1d2d8c993c02668263bbd2fcb646eb516f4e03423cd31041710e7220",
+        "d9bce941477457e7563a93d5fb5bc0d8ea2eb7444009185c828f1dd7f09d818c"
+      ],
+      "base:bch-1-1": [
+        "eda609a0a299f392cace349bfc70c414522bea0ab52591e7d6f3132d7dcd1f1d",
+        "fccd6dc6e0b55f3e8a950faa67044b3144d1b8002aa1555d6e82db310032cb29"
+      ],
+      "base:bch-15-15": [
+        "43a742ef008cfeb36ce0514ff68a856f4082f3cc2421ad0da9e8a7e7a29229c7",
+        "6cfab3b73867701bf73ff05a41155226de467825859ba40b1990b110f0f6793e"
+      ],
+      "base:bch-16-16": [
+        "56c2f907502560160b3fe3982eea3508339dc0d4bdf9e7814fa34dacd511014b",
+        "58d5cc3e6bc957efdd4d5278a02164c27ee9991c56d3d06dbf6d23ee9195af50"
+      ],
+      "base:bch-17-17": [
+        "0ace83521ff082236813767ae00b87c6db7f5231a5ad795980d97e58bff25167",
+        "54933f3ed1d298aa1838f8944dd57d289bf2c81e839a3712712270ccfb907395"
+      ],
+      "base:bch-1-15": [
+        "eda609a0a299f392cace349bfc70c414522bea0ab52591e7d6f3132d7dcd1f1d",
+        "6cfab3b73867701bf73ff05a41155226de467825859ba40b1990b110f0f6793e"
+      ],
+      "base:bch-1-16": [
+        "eda609a0a299f392cace349bfc70c414522bea0ab52591e7d6f3132d7dcd1f1d",
+        "58d5cc3e6bc957efdd4d5278a02164c27ee9991c56d3d06dbf6d23ee9195af50"
+      ]
+    },
+    "reference_outputs": {
+      "decode:BCH0:0": "be693afc2052e3dc2394c8b36fbb66a85f2cf4e98d2985d2884a73c134de0709",
+      "decode:BCH0:1": "874921511dff4876969f34777e32cc6fef9850b31ad2c94a74deb6ab2866be4b",
+      "decode:BCH1:0": "be693afc2052e3dc2394c8b36fbb66a85f2cf4e98d2985d2884a73c134de0709",
+      "decode:BCH1:1": "874921511dff4876969f34777e32cc6fef9850b31ad2c94a74deb6ab2866be4b",
+      "decode:BCH16:0": "be693afc2052e3dc2394c8b36fbb66a85f2cf4e98d2985d2884a73c134de0709",
+      "decode:BCH16:1": "874921511dff4876969f34777e32cc6fef9850b31ad2c94a74deb6ab2866be4b",
+      "decode:BCH17:0": "2e5058d951093bd3452ea3d8c61395965e6149587fe36059d4939e1e791aef76",
+      "decode:BCH17:1": "2e5058d951093bd3452ea3d8c61395965e6149587fe36059d4939e1e791aef76",
+      "decaps:base:valid": "aecac5325d5f9b6ce79a286fa664e1410d781684d6f6c4f32d3183b61c9f9436",
+      "decaps:base:random-invalid-0": "d840bdec5379d14c7273866157bec10e97543855329b3a82ecb9c541eb664def",
+      "decaps:base:tampered-u-1": "b249defce330e0bd823ae71a8ba19cbe651a6f29f89836ec305d9d5daa0c4577",
+      "decaps:base:tampered-v-2": "861a9a14a03154f7d7b6a424a4cc5e1f01559f90755fc3852428fdbc1313a826",
+      "decaps:base:valid-zero": "cd7a68bb7eccac8d70fa48f5b4c238294b7ca42fba40fb3880059171d4b45808",
+      "decaps:base:valid-ones": "d53429eb5d46c184793b2ad57d57f5e6da663b33759c516ec51a074c7ff8a685",
+      "decaps:base:valid-pattern": "b0eec4ad2585cd0f6fb118006d669aa30534419950f49b66ba29ec720649e164"
+    },
+    "micro_categories": [
+      "BCH0",
+      "BCH1",
+      "BCH16",
+      "BCH17"
+    ],
+    "setup_seconds": 0.36578104800003075
+  },
+  "previous_after_descriptive": {
+    "note": "Historical Python after-stage report is absent in this checkout; no cross-stage comparison is claimed.",
+    "previous_document": "analysis/results/side-channel-after.json",
+    "available": false,
+    "decode_block": {}
+  },
+  "raw_data": {
+    "path": "analysis/results/bch-native-timing.csv",
+    "sha256": "3d81b1dee5870aaec21f7734af9e03fc6004fd5f534af4d829331859aaceb3c8",
+    "records": 1024,
+    "all_output_semantics_passed": true
+  },
+  "statistics": {
+    "units": "ns",
+    "decode_block": {
+      "BCH0": {
+        "count": 256,
+        "mean": 1567059,
+        "median": 1515328.0,
+        "stdev": 104925.24676022505,
+        "min": 1467582,
+        "max": 1968714,
+        "p05": 1484868.0,
+        "p95": 1788175.75
+      },
+      "BCH1": {
+        "count": 256,
+        "mean": 1562073.21484375,
+        "median": 1513001.5,
+        "stdev": 95585.2807706534,
+        "min": 1447497,
+        "max": 1922009,
+        "p05": 1486041.25,
+        "p95": 1761537.0
+      },
+      "BCH16": {
+        "count": 256,
+        "mean": 1566875.3515625,
+        "median": 1514119.0,
+        "stdev": 125514.75289546346,
+        "min": 1465632,
+        "max": 2579539,
+        "p05": 1489165.5,
+        "p95": 1826966.75
+      },
+      "BCH17": {
+        "count": 256,
+        "mean": 1561133.421875,
+        "median": 1514153.5,
+        "stdev": 104609.74220680531,
+        "min": 1468207,
+        "max": 2110330,
+        "p05": 1486081.25,
+        "p95": 1770081.75
+      }
+    },
+    "decode_block_by_block": {
+      "BCH0": {
+        "0": {
+          "count": 128,
+          "mean": 1571691.578125,
+          "median": 1527458.5,
+          "stdev": 104908.27889353297,
+          "min": 1469971,
+          "max": 1968714,
+          "p05": 1487212.75,
+          "p95": 1762531.25
+        },
+        "1": {
+          "count": 128,
+          "mean": 1562426.421875,
+          "median": 1506269.0,
+          "stdev": 105148.92186645989,
+          "min": 1467582,
+          "max": 1938155,
+          "p05": 1479831.25,
+          "p95": 1794650.5999999999
+        }
+      },
+      "BCH1": {
+        "0": {
+          "count": 128,
+          "mean": 1563376.9609375,
+          "median": 1513001.5,
+          "stdev": 99451.08223988063,
+          "min": 1475176,
+          "max": 1922009,
+          "p05": 1487215.0,
+          "p95": 1781308.0499999996
+        },
+        "1": {
+          "count": 128,
+          "mean": 1560769.46875,
+          "median": 1512881.0,
+          "stdev": 91929.80513464338,
+          "min": 1447497,
+          "max": 1843082,
+          "p05": 1483611.8,
+          "p95": 1759090.05
+        }
+      },
+      "BCH16": {
+        "0": {
+          "count": 128,
+          "mean": 1561064.859375,
+          "median": 1509931.0,
+          "stdev": 109206.95069531539,
+          "min": 1484709,
+          "max": 2046720,
+          "p05": 1490624.55,
+          "p95": 1851429.9
+        },
+        "1": {
+          "count": 128,
+          "mean": 1572685.84375,
+          "median": 1517488.5,
+          "stdev": 140134.72040532195,
+          "min": 1465632,
+          "max": 2579539,
+          "p05": 1487798.25,
+          "p95": 1755828.2
+        }
+      },
+      "BCH17": {
+        "0": {
+          "count": 128,
+          "mean": 1562813.53125,
+          "median": 1511205.5,
+          "stdev": 109515.59445551076,
+          "min": 1473278,
+          "max": 2110330,
+          "p05": 1485262.8,
+          "p95": 1756134.1499999997
+        },
+        "1": {
+          "count": 128,
+          "mean": 1559453.3125,
+          "median": 1516255.0,
+          "stdev": 99865.94928618417,
+          "min": 1468207,
+          "max": 2023684,
+          "p05": 1486717.05,
+          "p95": 1758847.3999999997
+        }
+      }
+    },
+    "decode_block_bch0_vs": {
+      "BCH1": {
+        "baseline": "BCH0",
+        "other": "BCH1",
+        "metric": "elapsed_ns",
+        "direction": {
+          "elapsed_ns": "other-minus-baseline"
+        },
+        "difference": -4985.78515625,
+        "baseline_mean": 1567059,
+        "other_mean": 1562073.21484375,
+        "label_permutation": {
+          "p_value": 0.5668582854286428,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "welch": {
+          "difference": -4985.78515625,
+          "t": -0.562031567635835,
+          "tail": "normal approximation",
+          "p_value": 0.5740945114273129
+        },
+        "rank_biserial_correlation": 0.012847900390625,
+        "paired_round_cluster_count": 128,
+        "round_label_permutation": {
+          "method": "paired round sign flips",
+          "extreme": 1964,
+          "p_value": 0.49112721819545113,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "cluster_bootstrap": {
+          "resamples": 2000,
+          "mean_difference": -4985.78515625,
+          "method": "paired round means, nearest-rank percentiles",
+          "ci95": [
+            -18782.03125,
+            8679.78125
+          ]
+        },
+        "holm": {
+          "rank": 2,
+          "adjusted_p_value": 1.0,
+          "family": "bch:elapsed_ns:pooled-v1"
+        }
+      },
+      "BCH16": {
+        "baseline": "BCH0",
+        "other": "BCH16",
+        "metric": "elapsed_ns",
+        "direction": {
+          "elapsed_ns": "other-minus-baseline"
+        },
+        "difference": -183.6484375,
+        "baseline_mean": 1567059,
+        "other_mean": 1566875.3515625,
+        "label_permutation": {
+          "p_value": 0.9875031242189453,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "welch": {
+          "difference": -183.6484375,
+          "t": -0.017961297604702078,
+          "tail": "normal approximation",
+          "p_value": 0.9856697284639107
+        },
+        "rank_biserial_correlation": 0.012939453125,
+        "paired_round_cluster_count": 128,
+        "round_label_permutation": {
+          "method": "paired round sign flips",
+          "extreme": 3951,
+          "p_value": 0.9877530617345663,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "cluster_bootstrap": {
+          "resamples": 2000,
+          "mean_difference": -183.6484375,
+          "method": "paired round means, nearest-rank percentiles",
+          "ci95": [
+            -19322.10546875,
+            19207.234375
+          ]
+        },
+        "holm": {
+          "rank": 3,
+          "adjusted_p_value": 1.0,
+          "family": "bch:elapsed_ns:pooled-v1"
+        }
+      },
+      "BCH17": {
+        "baseline": "BCH0",
+        "other": "BCH17",
+        "metric": "elapsed_ns",
+        "direction": {
+          "elapsed_ns": "other-minus-baseline"
+        },
+        "difference": -5925.578125,
+        "baseline_mean": 1567059,
+        "other_mean": 1561133.421875,
+        "label_permutation": {
+          "p_value": 0.5121219695076231,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "welch": {
+          "difference": -5925.578125,
+          "t": -0.639894920905923,
+          "tail": "normal approximation",
+          "p_value": 0.5222409161792022
+        },
+        "rank_biserial_correlation": -0.011138916015625,
+        "paired_round_cluster_count": 128,
+        "round_label_permutation": {
+          "method": "paired round sign flips",
+          "extreme": 1527,
+          "p_value": 0.38190452386903273,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "cluster_bootstrap": {
+          "resamples": 2000,
+          "mean_difference": -5925.578125,
+          "method": "paired round means, nearest-rank percentiles",
+          "ci95": [
+            -18986.54296875,
+            6429.14453125
+          ]
+        },
+        "holm": {
+          "rank": 1,
+          "adjusted_p_value": 1.0,
+          "family": "bch:elapsed_ns:pooled-v1"
+        }
+      }
+    },
+    "decode_block_stratified_bch0_vs": {
+      "0": {
+        "BCH1": {
+          "baseline": "BCH0",
+          "other": "BCH1",
+          "metric": "elapsed_ns",
+          "direction": {
+            "elapsed_ns": "other-minus-baseline"
+          },
+          "difference": -8314.6171875,
+          "baseline_mean": 1571691.578125,
+          "other_mean": 1563376.9609375,
+          "label_permutation": {
+            "p_value": 0.5253686578355411,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "welch": {
+            "difference": -8314.6171875,
+            "t": -0.6507481057903577,
+            "tail": "normal approximation",
+            "p_value": 0.5152091041439992
+          },
+          "rank_biserial_correlation": -0.0281982421875,
+          "paired_round_cluster_count": 128,
+          "round_label_permutation": {
+            "method": "paired round sign flips",
+            "extreme": 1625,
+            "p_value": 0.40639840039990005,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "cluster_bootstrap": {
+            "resamples": 2000,
+            "mean_difference": -8314.6171875,
+            "method": "paired round means, nearest-rank percentiles",
+            "ci95": [
+              -28898.6796875,
+              11016.9140625
+            ]
+          },
+          "holm": {
+            "rank": 3,
+            "adjusted_p_value": 1.0,
+            "family": "bch:elapsed_ns:weight-block-strata-v1"
+          }
+        },
+        "BCH16": {
+          "baseline": "BCH0",
+          "other": "BCH16",
+          "metric": "elapsed_ns",
+          "direction": {
+            "elapsed_ns": "other-minus-baseline"
+          },
+          "difference": -10626.71875,
+          "baseline_mean": 1571691.578125,
+          "other_mean": 1561064.859375,
+          "label_permutation": {
+            "p_value": 0.43514121469632594,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "welch": {
+            "difference": -10626.71875,
+            "t": -0.7939334569653039,
+            "tail": "normal approximation",
+            "p_value": 0.4272341710885442
+          },
+          "rank_biserial_correlation": -0.045654296875,
+          "paired_round_cluster_count": 128,
+          "round_label_permutation": {
+            "method": "paired round sign flips",
+            "extreme": 1414,
+            "p_value": 0.35366158460384906,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "cluster_bootstrap": {
+            "resamples": 2000,
+            "mean_difference": -10626.71875,
+            "method": "paired round means, nearest-rank percentiles",
+            "ci95": [
+              -33216.59375,
+              11093.4453125
+            ]
+          },
+          "holm": {
+            "rank": 1,
+            "adjusted_p_value": 1.0,
+            "family": "bch:elapsed_ns:weight-block-strata-v1"
+          }
+        },
+        "BCH17": {
+          "baseline": "BCH0",
+          "other": "BCH17",
+          "metric": "elapsed_ns",
+          "direction": {
+            "elapsed_ns": "other-minus-baseline"
+          },
+          "difference": -8878.046875,
+          "baseline_mean": 1571691.578125,
+          "other_mean": 1562813.53125,
+          "label_permutation": {
+            "p_value": 0.5221194701324668,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "welch": {
+            "difference": -8878.046875,
+            "t": -0.6623141721607266,
+            "tail": "normal approximation",
+            "p_value": 0.5077698960374766
+          },
+          "rank_biserial_correlation": -0.070068359375,
+          "paired_round_cluster_count": 128,
+          "round_label_permutation": {
+            "method": "paired round sign flips",
+            "extreme": 1583,
+            "p_value": 0.39590102474381406,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "cluster_bootstrap": {
+            "resamples": 2000,
+            "mean_difference": -8878.046875,
+            "method": "paired round means, nearest-rank percentiles",
+            "ci95": [
+              -28903.125,
+              11452.15625
+            ]
+          },
+          "holm": {
+            "rank": 2,
+            "adjusted_p_value": 1.0,
+            "family": "bch:elapsed_ns:weight-block-strata-v1"
+          }
+        }
+      },
+      "1": {
+        "BCH1": {
+          "baseline": "BCH0",
+          "other": "BCH1",
+          "metric": "elapsed_ns",
+          "direction": {
+            "elapsed_ns": "other-minus-baseline"
+          },
+          "difference": -1656.953125,
+          "baseline_mean": 1562426.421875,
+          "other_mean": 1560769.46875,
+          "label_permutation": {
+            "p_value": 0.889277680579855,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "welch": {
+            "difference": -1656.953125,
+            "t": -0.13421952000766516,
+            "tail": "normal approximation",
+            "p_value": 0.8932289908379994
+          },
+          "rank_biserial_correlation": 0.0479736328125,
+          "paired_round_cluster_count": 128,
+          "round_label_permutation": {
+            "method": "paired round sign flips",
+            "extreme": 3527,
+            "p_value": 0.8817795551112222,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "cluster_bootstrap": {
+            "resamples": 2000,
+            "mean_difference": -1656.953125,
+            "method": "paired round means, nearest-rank percentiles",
+            "ci95": [
+              -22805.6640625,
+              18138.9765625
+            ]
+          },
+          "holm": {
+            "rank": 6,
+            "adjusted_p_value": 1.0,
+            "family": "bch:elapsed_ns:weight-block-strata-v1"
+          }
+        },
+        "BCH16": {
+          "baseline": "BCH0",
+          "other": "BCH16",
+          "metric": "elapsed_ns",
+          "direction": {
+            "elapsed_ns": "other-minus-baseline"
+          },
+          "difference": 10259.421875,
+          "baseline_mean": 1562426.421875,
+          "other_mean": 1572685.84375,
+          "label_permutation": {
+            "p_value": 0.5161209697575606,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "welch": {
+            "difference": 10259.421875,
+            "t": 0.6625228738380976,
+            "tail": "normal approximation",
+            "p_value": 0.5076361804118857
+          },
+          "rank_biserial_correlation": 0.0662841796875,
+          "paired_round_cluster_count": 128,
+          "round_label_permutation": {
+            "method": "paired round sign flips",
+            "extreme": 1975,
+            "p_value": 0.49387653086728317,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "cluster_bootstrap": {
+            "resamples": 2000,
+            "mean_difference": 10259.421875,
+            "method": "paired round means, nearest-rank percentiles",
+            "ci95": [
+              -17695.734375,
+              40950.1171875
+            ]
+          },
+          "holm": {
+            "rank": 4,
+            "adjusted_p_value": 1.0,
+            "family": "bch:elapsed_ns:weight-block-strata-v1"
+          }
+        },
+        "BCH17": {
+          "baseline": "BCH0",
+          "other": "BCH17",
+          "metric": "elapsed_ns",
+          "direction": {
+            "elapsed_ns": "other-minus-baseline"
+          },
+          "difference": -2973.109375,
+          "baseline_mean": 1562426.421875,
+          "other_mean": 1559453.3125,
+          "label_permutation": {
+            "p_value": 0.8270432391902024,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "welch": {
+            "difference": -2973.109375,
+            "t": -0.2319537299212112,
+            "tail": "normal approximation",
+            "p_value": 0.8165739518841856
+          },
+          "rank_biserial_correlation": 0.0538330078125,
+          "paired_round_cluster_count": 128,
+          "round_label_permutation": {
+            "method": "paired round sign flips",
+            "extreme": 3152,
+            "p_value": 0.7880529867533117,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "cluster_bootstrap": {
+            "resamples": 2000,
+            "mean_difference": -2973.109375,
+            "method": "paired round means, nearest-rank percentiles",
+            "ci95": [
+              -25006.15625,
+              17310.5859375
+            ]
+          },
+          "holm": {
+            "rank": 5,
+            "adjusted_p_value": 1.0,
+            "family": "bch:elapsed_ns:weight-block-strata-v1"
+          }
+        }
+      }
+    },
+    "multiple_comparison": {
+      "preregistered": true,
+      "family": "bch:elapsed_ns:pooled-v1",
+      "family_size": 3,
+      "method": "Holm step-down"
+    },
+    "stratified_multiple_comparison": {
+      "preregistered": true,
+      "family": "bch:elapsed_ns:weight-block-strata-v1",
+      "family_size": 6,
+      "method": "Holm step-down"
+    },
+    "positive_control": {
+      "synthetic": true,
+      "recovered_offset": 1000.0,
+      "included_in_measured_records": false,
+      "offset": 1000,
+      "offset_recovered": true,
+      "baseline": "BCH0",
+      "other": "BCH1",
+      "metric": "elapsed_ns"
+    },
+    "input_accounting": {
+      "distinct_key_count": 0,
+      "distinct_fixture_count": 4,
+      "distinct_input_count": 8,
+      "repeated_measurement_count": 1016,
+      "total_records": 1024,
+      "repeated_measurements_are_independent_inputs": false
+    },
+    "bch_stratification": "Comparisons are preregistered separately for each BCH weight and block; pooled results remain descriptive and retain their own Holm family."
+  }
+}

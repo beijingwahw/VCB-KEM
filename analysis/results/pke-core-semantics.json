@@ -1,0 +1,1557 @@
+{
+  "schema": "vcb-pke-core-semantics-v3",
+  "matrix_source": {
+    "expressions": {
+      "first": "(a.toNat ||| ((b.toNat &&& 15) <<< 8))",
+      "second": "((b.toNat >>> 4) ||| (c.toNat <<< 4))"
+    },
+    "lift_sha256": "6eb27a4b21ae8d82fac312f8e1a452524f01e32ba53eca4057d442573076ab93",
+    "scope": "Two fixed sampler templates, 8-bit input bytes and 12-bit candidates. Trusted source matching."
+  },
+  "keccak_round": {
+    "round_expression_sha256": "bcdbae8697f3ec631d59e34f53fca8aa5464529e7daed4291dc5fecd489b555d",
+    "checker_sha256": "14b4e92290942a57b8eecbafe4533c272b4c680f3cb1e123412562079230a98c",
+    "lanes": 25,
+    "rounds": 24,
+    "scope": "Symbolic 64-bit lane expressions on pinned C templates. Source matcher trusted."
+  },
+  "fixed_sponge": {
+    "algorithm": "SHA3-256 + SHAKE256",
+    "lean_input_sha256": "7cfdf2ebbc6e555cbc7e101a4f4db2713eeb999c3db0fe83e615da5e01da1f36",
+    "kernel_sha256": "5f6661e7d4c4dfd33303a87861379e217e90cb0586cea18967ddaaa5e62dfca5",
+    "output_sha256": "fc3a830a50e47fe03c28a7d83335b350d35eaa93a79f3312aa01c3a0388ad245",
+    "game_frames": 883,
+    "boundary_frames": 55,
+    "output_bytes": 75267,
+    "scope": "Public frames only. No digest bytes supplied to Lean. No security-distance claim."
+  },
+  "lane_trace": {
+    "states": 4,
+    "rounds": 24,
+    "instructions": 159,
+    "written_words": 15264,
+    "tape_sha256": "b9830e30894999eecde206d5616748a2af6f21e647c48ad5cd98b0f7cebd225e",
+    "output_sha256": "a0a1fc0a3b5e23f6f172ae69f324534bd18daf02859c392556e556c6db108680",
+    "runner_sha256": "bb997ab80c85e25c420da30481449eb2884f01b1e723a903e68d7b034f077b72",
+    "input_sha256": "1d69adcd6094e2483dc2c8349161364101ac96398daf3bfed3da2fa6026c93a1",
+    "scope": "Pinned C round and typed Lean operations"
+  },
+  "real_sampler": {
+    "schema": "vcb-real-fixed-shake-sampler-crosscheck-v1",
+    "checker_sha256": "cd728f63988e56a1644d5815978a049ea89b7d34b308575995f26cf8a916bf0f",
+    "targets": {
+      "windows-msvc": {
+        "schema": "vcb-real-fixed-shake-sampler-crosscheck-v1",
+        "checker_sha256": "cd728f63988e56a1644d5815978a049ea89b7d34b308575995f26cf8a916bf0f",
+        "target": "windows-msvc",
+        "seed_count": 4,
+        "matrix_positions": 64,
+        "coefficients": 16384,
+        "record_bytes": 32896,
+        "count_min": 147,
+        "count_max": 167,
+        "count_sum": 10113,
+        "input_sha256": "6b23a71bc3d064a8970affbd766f623e5efd556ae81a857cfd701e5215074816",
+        "record_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
+        "checks": [
+          "native C output",
+          "Python hashlib SHAKE256",
+          "stopping group",
+          "all coefficients"
+        ]
+      },
+      "linux-gcc": {
+        "schema": "vcb-real-fixed-shake-sampler-crosscheck-v1",
+        "checker_sha256": "cd728f63988e56a1644d5815978a049ea89b7d34b308575995f26cf8a916bf0f",
+        "target": "linux-gcc",
+        "seed_count": 4,
+        "matrix_positions": 64,
+        "coefficients": 16384,
+        "record_bytes": 32896,
+        "count_min": 147,
+        "count_max": 167,
+        "count_sum": 10113,
+        "input_sha256": "6b23a71bc3d064a8970affbd766f623e5efd556ae81a857cfd701e5215074816",
+        "record_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
+        "checks": [
+          "native C output",
+          "Python hashlib SHAKE256",
+          "stopping group",
+          "all coefficients"
+        ]
+      },
+      "linux-clang": {
+        "schema": "vcb-real-fixed-shake-sampler-crosscheck-v1",
+        "checker_sha256": "cd728f63988e56a1644d5815978a049ea89b7d34b308575995f26cf8a916bf0f",
+        "target": "linux-clang",
+        "seed_count": 4,
+        "matrix_positions": 64,
+        "coefficients": 16384,
+        "record_bytes": 32896,
+        "count_min": 147,
+        "count_max": 167,
+        "count_sum": 10113,
+        "input_sha256": "6b23a71bc3d064a8970affbd766f623e5efd556ae81a857cfd701e5215074816",
+        "record_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
+        "checks": [
+          "native C output",
+          "Python hashlib SHAKE256",
+          "stopping group",
+          "all coefficients"
+        ]
+      }
+    },
+    "common_record_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
+    "all_targets_equal": true
+  },
+  "key_codec": {
+    "schema": "vcb-v5-key-codec-v1",
+    "driver_sha256": "131595985b41759e5f1264bd169cf4728d476492160c25ac7af7a70630b1a5ee",
+    "matcher_sha256": "4ed45dbc6e51673867cd291882bb258287d4afbaa3c3f305bf3ad697bf5665a2",
+    "model_sha256": "74ddb8fe29cc954383d69007abfe39f88890caa2f94df6d3423f58f86c8a209a",
+    "python_sha256": {
+      "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
+      "pke.py": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0"
+    },
+    "python_triples": 16777216,
+    "distinct_vector_pairs": 43008,
+    "triples": 16777216,
+    "canonical": 11082241,
+    "noncanonical": 5694975,
+    "full_vector_invalid_slots": 672,
+    "scope": "All triples in batches through Python and native codecs, isolated native validity checks. Distinct Python pair indices and native rejection at each polynomial end. Compiler, source matcher and runtime trusted."
+  },
+  "byte_api": {
+    "schema": "vcb-v5-byte-api-v2",
+    "record_bytes": 388936,
+    "record_sha256": "33bf391c83dbf24e8b9f1ec4784daae2c32246b7844519e0698012b6edf570b1",
+    "fields": {
+      "public": {
+        "bytes": 129056,
+        "sha256": "5806b8d021509720a4645f61b5fdfb31c8bd44f89f00efc9838973f68dd153b0"
+      },
+      "private": {
+        "bytes": 258176,
+        "sha256": "444e5b5439dfe777ce9bb33acd07d9c4c0d2400eafc90b2914eb976d91ff51d4"
+      },
+      "ciphertext": {
+        "bytes": 1576,
+        "sha256": "3ee554998e8c39d61aa034afcea03b776e6c8b43a1757ac3dc8da068ab9f615c"
+      },
+      "encapsulated": {
+        "bytes": 32,
+        "sha256": "86ea0786b97be2ec46b08bcbbc91270cb286a55b3223e42e5b6ad48ae91c2557"
+      },
+      "honest": {
+        "bytes": 32,
+        "sha256": "86ea0786b97be2ec46b08bcbbc91270cb286a55b3223e42e5b6ad48ae91c2557"
+      },
+      "changed": {
+        "bytes": 32,
+        "sha256": "3c38a2a79f793f52fcc9177608f5111e904efd5236feb3875657e344d4f6d69e"
+      },
+      "zero": {
+        "bytes": 32,
+        "sha256": "431abd98670ea62e43f9eaa1b93f02db594de45712a30230993c07e7627766ec"
+      }
+    },
+    "invalid": [
+      "noncanonical_public",
+      "noncanonical_secret",
+      "cached_hash",
+      "trailing_private",
+      "short_seed",
+      "trailing_ciphertext"
+    ],
+    "table_readers": {
+      "models": [
+        "C.validate+unpack",
+        "Python.accumulator"
+      ],
+      "coefficients_per_table": 86016,
+      "reencoded": [
+        "public",
+        "private"
+      ],
+      "invalid": [
+        "first_pair",
+        "last_high_q",
+        "short_vector",
+        "secret_pair"
+      ]
+    },
+    "scope": "Input validation as success or failure. No exception, compiler or timing equivalence."
+  },
+  "uniform_sampler": {
+    "checked_axioms": {
+      "QGame.Joint.V5.Loop.period_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QGame.Joint.V5.Loop.aligned_triple": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QGame.Joint.V5.Loop.accepted_by_period": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QGame.Joint.V5.Loop.sufficient_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QGame.Joint.V5.Loop.key_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QGame.Joint.V5.Loop.firstRound_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QGame.Joint.V5.Loop.count_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QGame.Joint.V5.Loop.refills_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QGame.Joint.V5.Loop.uniform_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "theorem": "VCB.QGame.Joint.V5.Loop.uniform_bound",
+    "period_theorem": "VCB.QGame.Joint.V5.Loop.period_bound",
+    "block_size_round": 1607,
+    "state_bits": 1600
+  },
+  "v5_game_replay_sha256": "54895236979a35a66741f916939c7619df898438fdd384e91e59332596915e40",
+  "constants": {
+    "Q": 3329,
+    "N": 256,
+    "barrett_mu": 1290167,
+    "DU": 11,
+    "DV": 8
+  },
+  "sources": {
+    "python_pke": {
+      "path": "src/vcb_kem/pke.py",
+      "sha256": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0"
+    },
+    "python_ring": {
+      "path": "src/vcb_kem/ring.py",
+      "sha256": "c427e0aa76b104e98867bd865ac24db057d9baeaa01d0d8c33cfdc5dfcef336b"
+    },
+    "python_codec": {
+      "path": "src/vcb_kem/codec.py",
+      "sha256": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57"
+    },
+    "native_c": {
+      "path": "src/vcb_kem/_pke_native.c",
+      "sha256": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e"
+    },
+    "lean": {
+      "path": "formal/PKE.lean",
+      "sha256": "7c4f7b39dacef43b542274779806deb95a9d970e1e504c645c57314f50d86df3"
+    },
+    "trace": {
+      "path": "analysis/pke_trace.py",
+      "sha256": "693863c39c6dca77e2d10d17e8a3517ede7187a5d0eb011e0b455d08fbac4a9f"
+    },
+    "arithmetic_extractor": {
+      "path": "analysis/pke_lift.py",
+      "sha256": "4c6522a492aedc185b6a85144041f95849670b44d77a9beb2a88463760d5b8dc"
+    },
+    "loop_extractor": {
+      "path": "analysis/loop_lift.py",
+      "sha256": "6897be7fce9061e5b8d5409f95a7cf3a3333e01065ebe90caf81fc7de785a4fb"
+    },
+    "bch_trace": {
+      "path": "analysis/bch_trace.py",
+      "sha256": "cc48b831aabfd2a39249eb0d98313d38829cb4bb45678c4e40335be1a1088d88"
+    },
+    "implementation_contract": {
+      "path": "analysis/implementation_contract.py",
+      "sha256": "669ab00560564cf35fb40a74e6ae8e835008be9cc769c2df45007d7fe02bcfc5"
+    },
+    "xof_contract": {
+      "path": "analysis/xof_contract.py",
+      "sha256": "8ca32586664d7cea9ec61229712d0dd7706dd085c953e5f61d6d41386b8e5b9c"
+    },
+    "xof_bridge": {
+      "path": "analysis/xof_bridge.py",
+      "sha256": "0a24d9c3bbb0bc31bb7d487d05791eae383ce2d88df6ffd16cafc3e54f034753"
+    },
+    "mlwe_bound_certificate": {
+      "path": "analysis/mlwe_bound_certificate.py",
+      "sha256": "2bef4c948a7bbc68bfcba65d47dc4bee0bfd7b65378bad89640e5ce621fec35e"
+    },
+    "pke_qrom_interface": {
+      "path": "analysis/pke_qrom_interface.py",
+      "sha256": "2286f04f7080b7bda309730006e17190cfc50117fd07401cd8c3a1870d906ca7"
+    },
+    "bch_native": {
+      "path": "src/vcb_kem/_bch_native.c",
+      "sha256": "5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b"
+    },
+    "bch_python": {
+      "path": "src/vcb_kem/bch.py",
+      "sha256": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25"
+    },
+    "ntt_lean": {
+      "path": "formal/NTT.lean",
+      "sha256": "cce9fa94e4be1a723d181389b3474f93301f62ea8d688132527b72c620efc1bf"
+    },
+    "bch_lean": {
+      "path": "formal/BCH.lean",
+      "sha256": "8d3dcf52345396727f51b72400d27919df81c5fe2ca4f39455164d713fdd20af"
+    },
+    "formal_BCHField": {
+      "path": "formal/BCHField.lean",
+      "sha256": "207e12912226e544dad86ee9adbe9522146b3a90852badeb4dfb2ada567722d2"
+    },
+    "formal_BCHMoments": {
+      "path": "formal/BCHMoments.lean",
+      "sha256": "1be5d82b629d755b05c373ceeaae720a2305315ea1a1b88b6c6dfedbfc5acbe2"
+    },
+    "formal_BCHUpdate": {
+      "path": "formal/BCHUpdate.lean",
+      "sha256": "e8edfd54120575623fbb2c37cc00fd01baf448bda1e3903e94ca645b5db6f510"
+    },
+    "formal_BCHLocator": {
+      "path": "formal/BCHLocator.lean",
+      "sha256": "97e726193d57ea81ce19803e9fc811e6332038c46c6bdc105cb4e52a5822308d"
+    },
+    "formal_BCHGenerator": {
+      "path": "formal/BCHGenerator.lean",
+      "sha256": "2c976c15cc363de0c7ce1b17fb3e9de09b760f66fb3348681db5ed6a0841c373"
+    },
+    "formal_BCHCode": {
+      "path": "formal/BCHCode.lean",
+      "sha256": "22edbcf17f25200c9965252d6f33a863931547cc1729e7a29dfcfa60c592e042"
+    },
+    "formal_BCHWord": {
+      "path": "formal/BCHWord.lean",
+      "sha256": "31d635e3a7c8486e6494c4f5258ce808e7b7d22beb0fbb3706b95f0472da283f"
+    },
+    "formal_BCHRecovery": {
+      "path": "formal/BCHRecovery.lean",
+      "sha256": "ea82c65f5748f4b8675caed953d1a52655c622cf30a09834a1423dbbab5f3e96"
+    },
+    "formal_BCHMemory": {
+      "path": "formal/BCHMemory.lean",
+      "sha256": "7a9955e5632ed0c62c1e84c085e3638a43d8e7d3dfeeb567d50cbe28096b7856"
+    },
+    "formal_BCHSource": {
+      "path": "formal/BCHSource.lean",
+      "sha256": "a09e799e47abac78a3ac84df8ba9c4e2be304d8b7a08bea51f5886867c832d28"
+    },
+    "formal_CMemory": {
+      "path": "formal/CMemory.lean",
+      "sha256": "04146dcc0788d2c3413d308e318c55c9a9517b72fff0f9aa7e44403426f3e925"
+    },
+    "formal_PKEInterface": {
+      "path": "formal/PKEInterface.lean",
+      "sha256": "66468bb21c057f7b5be42027d176b24ade850b81f17cf696459e5be61383ff3b"
+    },
+    "formal_XOFContract": {
+      "path": "formal/XOFContract.lean",
+      "sha256": "d423eb43d82727259830eb4a4a632d3372cf380368ac183c878ae78933073f39"
+    },
+    "formal_MLWENumeric": {
+      "path": "formal/MLWENumeric.lean",
+      "sha256": "ae8cef24b2500a93d2991546258f02b1d8e67bbdcc0ce9bc3f06409e8bfbb5da"
+    },
+    "formal_SideChannel": {
+      "path": "formal/SideChannel.lean",
+      "sha256": "7b3fe37f0d08e2bc3d9045e510f6abfeaafc3e87fe2f355578cebcd0ba170dc4"
+    },
+    "formal_PKECompiler": {
+      "path": "formal/PKECompiler.lean",
+      "sha256": "ce3b68649bab31b4132b7c3703e675def06b1f793db2967a353bc426c30991f3"
+    },
+    "formal_PKEWitness": {
+      "path": "formal/PKEWitness.lean",
+      "sha256": "55fe223da4f2a4efd47f4c80733b6b8bd4b16f5931a65d0256f4eed7c1706382"
+    },
+    "formal_QROMState": {
+      "path": "formal/QROMState.lean",
+      "sha256": "0f16fd0a01d17e816607c60de5913d22633daee33b36aea6eb556501dfecf8ee"
+    },
+    "formal_QROMGame": {
+      "path": "formal/QROMGame.lean",
+      "sha256": "52a3086b5bea2bd05bc8545e35f0b80617de65f3aa6a9fc9983fb510f83a0814"
+    },
+    "formal_QROMMean": {
+      "path": "formal/QROMMean.lean",
+      "sha256": "5a722d50bce8b08b54bada8350bbbef940e6f95e7603c2734f268a61864006a4"
+    },
+    "formal_QROMDraw": {
+      "path": "formal/QROMDraw.lean",
+      "sha256": "461cee41b3618998a3152d79e39af10eaff7b12ba408e51a4ce79cdba468740b"
+    },
+    "formal_QROMOracle": {
+      "path": "formal/QROMOracle.lean",
+      "sha256": "a258e4d4f783f4ca4ec50d3c5c5cfe73cf58b5a80fdc9d6111d4a825c451abb5"
+    },
+    "formal_QROMMass": {
+      "path": "formal/QROMMass.lean",
+      "sha256": "6f4cbcccf65bbb89e06c73c1664ac821ee58fb5d63ab5503e378270bb7e55351"
+    },
+    "formal_QROMReduction": {
+      "path": "formal/QROMReduction.lean",
+      "sha256": "bcf075aa8738a64a42c0a58d3752e087653db81e72db28ed41c0b3facfc89e09"
+    },
+    "formal_QROMFailure": {
+      "path": "formal/QROMFailure.lean",
+      "sha256": "7beca23bb06f86fa739bf0f861c26cef481c5b7e30349d773547b3d4bc6d28cd"
+    },
+    "formal_QROMFamily": {
+      "path": "formal/QROMFamily.lean",
+      "sha256": "2d20d0bc121acf56e10075db298acf1bbf7111d8ca3717335e319d08b4c03f3e"
+    },
+    "formal_V5Paths": {
+      "path": "formal/V5Paths.lean",
+      "sha256": "8876a80e814d057ca9b3276e6f2dac002b992b01b805d2ac10a3debd87c7338f"
+    },
+    "formal_V5Composition": {
+      "path": "formal/V5Composition.lean",
+      "sha256": "b73960001dfb8ca0a38167aa2d0d418c0c1ef91d0ff0e3c6936ecc31725fc22b"
+    },
+    "formal_V5Wire": {
+      "path": "formal/V5Wire.lean",
+      "sha256": "c3db6267f7ec55ca599756287d61568760b59ac5ad974af8822f9466a61cb32f"
+    },
+    "formal_V5Experiment": {
+      "path": "formal/V5Experiment.lean",
+      "sha256": "52b063a2c56072eecebb175cbd19953595a6345bab6c99f81447b816232ff1bf"
+    },
+    "formal_V5Hybrids": {
+      "path": "formal/V5Hybrids.lean",
+      "sha256": "d271ca3a6f57f548b818f2ab27db7ff3740436072320e9631784c310ced19577"
+    },
+    "formal_V5Codec": {
+      "path": "formal/V5Codec.lean",
+      "sha256": "d09848077f3efb325798ebb7bfe71558505f28b67989b8bd7b1550b90187bbff"
+    },
+    "formal_V5Concrete": {
+      "path": "formal/V5Concrete.lean",
+      "sha256": "492ca3cd0b52c685c5115a7bc69e68b1164fc73d824c757014810d75bb4023ce"
+    },
+    "formal_V5Replay": {
+      "path": "formal/V5Replay.lean",
+      "sha256": "1c94101bf2c1e874fca1ab58cd9442bad22a823f042e15efbd7f38a881f868e4"
+    },
+    "formal_V5History": {
+      "path": "formal/V5History.lean",
+      "sha256": "70eb636472087d01ca6b18da40ccf1f2fe25296950b90b6e255241dc756bea1d"
+    },
+    "formal_V5Dynamic": {
+      "path": "formal/V5Dynamic.lean",
+      "sha256": "291a2fa53e7861ff3c2af0ee467dc805a38d136d0f0bed5448ba22c7d5b34fde"
+    },
+    "formal_V5Refresh": {
+      "path": "formal/V5Refresh.lean",
+      "sha256": "219eccc8579ecb4a5fbd23e8ce7dabccde4898b88eecc9b786cd1bcbfb50fc94"
+    },
+    "formal_V5Universal": {
+      "path": "formal/V5Universal.lean",
+      "sha256": "eeb084acd0c793bc90b220b0d6c23a05584cb9c55e8e888504ebd74df15c9533"
+    },
+    "formal_V5Rejection": {
+      "path": "formal/V5Rejection.lean",
+      "sha256": "6abeb0698e2dd7ed2ced3cf363f06ef4933aa51305c1a1fd2ad8179ac50abe1f"
+    },
+    "formal_V5Seeded": {
+      "path": "formal/V5Seeded.lean",
+      "sha256": "cd3eaf9dd93038bc57cf218a06d726a41c118e75b9cd3d76e51686d49d46463d"
+    },
+    "formal_V5End": {
+      "path": "formal/V5End.lean",
+      "sha256": "dcb7c757bbdb743a88425274ad4167e6e6bb862585cbd477e16355928c70439e"
+    },
+    "formal_V5Keccak": {
+      "path": "formal/V5Keccak.lean",
+      "sha256": "432cd3c480758612800cb667bee445c97f0203af27447740b4c6ffebcbe2cfac"
+    },
+    "formal_V5Sponge": {
+      "path": "formal/V5Sponge.lean",
+      "sha256": "e6f68d842e1838097ae8b2f8374673cd1b4bfac13fd3c709cbb9ada56fc97bf6"
+    },
+    "formal_V5Termination": {
+      "path": "formal/V5Termination.lean",
+      "sha256": "f508a82f4b43dcd4e5fef7b974bf60310c2915920e80a2b212d4f9310ed6c85c"
+    },
+    "formal_V5Fixed": {
+      "path": "formal/V5Fixed.lean",
+      "sha256": "3c430026535a0de9a150844347b03862cdeba3df05adb8d04b215abf7fbe5d0e"
+    },
+    "formal_V5Cursor": {
+      "path": "formal/V5Cursor.lean",
+      "sha256": "7f6ade07fb2717d009093378acf528fcfe32482493d0f8925baef85832000ed6"
+    },
+    "formal_V5CLanes": {
+      "path": "formal/V5CLanes.lean",
+      "sha256": "fa2203e7ee7b59bcd4964a52ae89761feaa71d5e323f1f92d745a4f1ad130f08"
+    },
+    "formal_V5CBlock": {
+      "path": "formal/V5CBlock.lean",
+      "sha256": "470110a2777bb6d543a85f20d31b101c151e0a419eb2ac2da40f8e6f0a01a91b"
+    },
+    "formal_V5ScanLoop": {
+      "path": "formal/V5ScanLoop.lean",
+      "sha256": "a83bf4139219f6a88fbebf9f9902f1d2fca697730b0e3e20aaa19a5b278b87e4"
+    },
+    "formal_V5PythonLoop": {
+      "path": "formal/V5PythonLoop.lean",
+      "sha256": "4d675d11fbcf5ecb5c09836d9d960c8c04848e50dabc006bce80e42cd92aa8f9"
+    },
+    "formal_V5LoopGame": {
+      "path": "formal/V5LoopGame.lean",
+      "sha256": "68d0d89e2a317763b7b8e69ff9cffb34496214bfbd999c1ab516dba63dab8d32"
+    },
+    "formal_V5Uniform": {
+      "path": "formal/V5Uniform.lean",
+      "sha256": "0b5b2fecc8d20f9fbefb5af5b09a0a8cd3ea64aed8356bc5ccceb8398e898e89"
+    },
+    "formal_V5Packed": {
+      "path": "formal/V5Packed.lean",
+      "sha256": "163560818f7d5d8b3675231bd6938b73b2f6187a45f3c61c21d80c410c8d58fe"
+    },
+    "formal_V5Adaptive": {
+      "path": "formal/V5Adaptive.lean",
+      "sha256": "3ed5bb718a270c06461f5316399af631d073e7a63fc7f445266057f72fd3ccfe"
+    },
+    "formal_V5ConcreteClosure": {
+      "path": "formal/V5ConcreteClosure.lean",
+      "sha256": "1a96deffdf8cf208ddb6bd40eb506a9aaf2ee84311ffbeb03db7a08595e8a7eb"
+    },
+    "formal_V5Binary": {
+      "path": "formal/V5Binary.lean",
+      "sha256": "74ddb8fe29cc954383d69007abfe39f88890caa2f94df6d3423f58f86c8a209a"
+    },
+    "formal_V5ByteAPI": {
+      "path": "formal/V5ByteAPI.lean",
+      "sha256": "8204267d60611f98aab050b539f7ec4811691334b2f852f8f1770f81e231f3b6"
+    },
+    "formal_V5ByteGame": {
+      "path": "formal/V5ByteGame.lean",
+      "sha256": "e63bd4f7a08dab6bbe1be637009eae0ca99e88a1e2134b8f1ba4d89bfc6f1515"
+    },
+    "formal_V5RowFailure": {
+      "path": "formal/V5RowFailure.lean",
+      "sha256": "1867bc07ca369583686ab62f0861f4793f14e7a5d897bcc260dd6571c5db2539"
+    },
+    "formal_V5Validation": {
+      "path": "formal/V5Validation.lean",
+      "sha256": "8f1aeff39bdd46880aaadfbcde9fa18a7e39db46800ff4fb9f9a9ee359b279e2"
+    },
+    "formal_V5KeyMemory": {
+      "path": "formal/V5KeyMemory.lean",
+      "sha256": "cbd852f7e374ac990c095e2fb0977403eedec81d3b6928157c05741d609931d6"
+    },
+    "formal_V5Accumulator": {
+      "path": "formal/V5Accumulator.lean",
+      "sha256": "8b99405fff24ab4451ba855e7ed74604e3a7b9343cb96e2ce34bbf966c8e8c75"
+    },
+    "formal_V5Slices": {
+      "path": "formal/V5Slices.lean",
+      "sha256": "a28737972a7a0487e00ce94b654ee7c59a08bb5f87c4e0e2c5f0d03187362ca9"
+    },
+    "formal_V5DecodedGame": {
+      "path": "formal/V5DecodedGame.lean",
+      "sha256": "b623ce127dc7b21162cb79e5bb9e8b67bd1306597e508f1e045a84eb58adec41"
+    },
+    "formal_V5KeySource": {
+      "path": "formal/V5KeySource.lean",
+      "sha256": "b394c210144e358fca618402ca5799db78fbe8139704c3b8aa8cc442664de10a"
+    },
+    "lake": {
+      "path": "formal/lakefile.toml",
+      "sha256": "275a6e2914b769fc338f4e992af223d1d848171b0e74077b8802b5e9f67fbb7e"
+    },
+    "toolchain": {
+      "path": "formal/lean-toolchain",
+      "sha256": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+    },
+    "matrix_lift": {
+      "path": "analysis/v5_sampler_lift.py",
+      "sha256": "6eb27a4b21ae8d82fac312f8e1a452524f01e32ba53eca4057d442573076ab93"
+    },
+    "fixed_sponge": {
+      "path": "analysis/v5_sponge_contract.py",
+      "sha256": "a9b6306ff7da648750a6a221316cac480e34c470fdb245ec3184ac76384cbf96"
+    },
+    "round_lift": {
+      "path": "analysis/v5_round_lift.py",
+      "sha256": "14b4e92290942a57b8eecbafe4533c272b4c680f3cb1e123412562079230a98c"
+    },
+    "lane_extractor": {
+      "path": "analysis/v5_c_ops.py",
+      "sha256": "3960ccd18bb007f39289fb4d8a55f50b366848c1d66fa6f2478f4ff94a15d2b8"
+    },
+    "dynamic_matrix": {
+      "path": "analysis/v5_dynamic_contract.py",
+      "sha256": "d6f2e70a0ada278d7f9b43916b82c5849f199f6ed28c9dd85a300c502e71b3b5"
+    },
+    "game_runner": {
+      "path": "analysis/v5_game_contract.py",
+      "sha256": "a8b2efbfc163ed86ca34e9d7c24494ac01e73ee51a7ec4d5e3178db82eab44ab"
+    },
+    "key_codec_check": {
+      "path": "analysis/v5_key_codec.py",
+      "sha256": "4ed45dbc6e51673867cd291882bb258287d4afbaa3c3f305bf3ad697bf5665a2"
+    },
+    "contract": {
+      "path": "analysis/pke_core_contract.py",
+      "sha256": "cb7c707f2ec7eb719323ae59a36a4ea40ce9d97f335e5ef7d139a1f164f86b90"
+    },
+    "lean_verifier": {
+      "path": "scripts/verify_qrom.py",
+      "sha256": "3291a0a8a5e8d751bcd560da3736fc7fdf81bf64b7ade005b83a464a2a83cfd8"
+    },
+    "timing_contract": {
+      "path": "analysis/results/side-channel-contract.json",
+      "sha256": "54c92df4e54bcd4f9d741c92cbe01c6d25b77385f7c26cca47c555bdd5d785ac"
+    },
+    "v5_path_contract": {
+      "path": "analysis/results/pure-public-v5-path-contract.json",
+      "sha256": "6a6860a7ee237647b07b8d658c9a5ee154237e9b34ed24f7b6af85cc2eae042f"
+    },
+    "params": {
+      "path": "src/vcb_kem/params.py",
+      "sha256": "361d149453191ef99cd9eb601c5234836d49a07bd8ebf5af5ed850b438a0ec79"
+    },
+    "input": {
+      "path": "tests/vectors/kem.json",
+      "sha256": "0cd729485abc2d6131989fa418c3ac322a2abd3fc1428050206402810bebdf55"
+    }
+  },
+  "lean_theorems": [
+    "relabel_bijective",
+    "dec_swap",
+    "public_swap",
+    "challenge_column",
+    "outside_row",
+    "oracle_agreement",
+    "tagged_seed_mass",
+    "Seeds.toHop",
+    "blind_guess",
+    "masked_guess",
+    "Terminal.upper",
+    "marked_mass",
+    "certificate_rounding",
+    "GoodCoins.toHop",
+    "direct_ow",
+    "MLWEHybrid.gap",
+    "MLWEResourceProfile.hybrid_gap",
+    "Hop.distance",
+    "Hop.amplitude",
+    "Hop.probability",
+    "conditional_ind_cca",
+    "conditional_ind_cca_512",
+    "public_margin_10k",
+    "pure_public_10k_64",
+    "v5_honest_roundtrip",
+    "v5_failure_subset",
+    "v5_reject_branch",
+    "v5_contract_lengths",
+    "resource_adaptive_v5",
+    "ResourceSchedule.capacity_le_10k",
+    "resource_pure_public_10k_64",
+    "early_count",
+    "Early.loss",
+    "adaptive_ind_cca_512",
+    "public_adaptive_10k_64",
+    "adaptive_ind_cca",
+    "mask_fair",
+    "Mask.fair",
+    "Mask.toHop",
+    "secret_ind_cca",
+    "secret_adaptive",
+    "both_routes",
+    "Schedule.upper",
+    "ten_thousand",
+    "pkeCReduceOnce_mod",
+    "pkeCModAdd_matches_python",
+    "pkeCModSub_matches_python",
+    "pkeCModAdd_sound",
+    "pkeCModSub_sound",
+    "pkeAddCoeff_val",
+    "pkeSubCoeff_val",
+    "pkeMulCoeff_val",
+    "pkeAddPoly_apply",
+    "pkeCompress11_bound",
+    "pkeCompress8_bound",
+    "pkeDecompress11_bound",
+    "pkeDecompress8_bound",
+    "pkeButterfly_left",
+    "pkeButterfly_right",
+    "pkeInvButterfly_left",
+    "pkeInvButterfly_right",
+    "pkeNttPair_left",
+    "pkeNttPair_right",
+    "pkeUnpack12Raw_pack12",
+    "pkePack12_bounds",
+    "pkeBarrett_bounds",
+    "pkeBarrett_divmod",
+    "pkeBarrett_mul",
+    "pkeCompress_sound",
+    "pkeDot_accumulator",
+    "pkeMaskSub_sound",
+    "pkeEstimate32_sound",
+    "pkeDiv32_sound",
+    "pkeMask_ops",
+    "pkeCMul_sound",
+    "pkeBaseMul_sound",
+    "pkeStep_sound",
+    "pkeStep_frame",
+    "pkeEveryPrefix",
+    "pkeIndices",
+    "pkeSchedule_length",
+    "pkeTransform_sound",
+    "pkeScale_inverse",
+    "pkeDot_row",
+    "pkeDot_prefix",
+    "pkePack11_step",
+    "pkeWritePair_sound",
+    "pkeBuffer_refines",
+    "pkeFeed_sound",
+    "pkeDrain_sound",
+    "pkeDigits_unique",
+    "pkePack11_stream",
+    "pkeUnpack11_stream",
+    "pkePack11_roundtrip",
+    "pkeSource_divmod",
+    "pkeSource_add_sub",
+    "NTT.source_zetas",
+    "NTT.inverse_tables",
+    "NTT.square_tables",
+    "NTT.observe",
+    "NTT.layer_pair",
+    "NTT.cancel_layer",
+    "NTT.layer_shift",
+    "NTT.roundtrip",
+    "NTT.forward_shift",
+    "NTT.base_machine",
+    "NTT.rotate_index",
+    "NTT.ntt_convolution",
+    "NTT.stored_word",
+    "NTT.buffer_convolution",
+    "BCH.source_round",
+    "BCH.select_eq",
+    "BCH.gf_prefix",
+    "BCH.gf_eight",
+    "BCH.alpha_mul",
+    "BCH.cycle",
+    "BCH.table_horner",
+    "BCH.syndromes_eq",
+    "BCH.prev_index",
+    "BCH.scatter_prefix",
+    "BCH.discrepancy_eq",
+    "BCH.step_eq",
+    "BCH.step_safe",
+    "BCH.locator_safe",
+    "BCH.locator_prefix",
+    "BCH.root_prefix",
+    "BCH.roots_eq",
+    "BCH.correction_prefix",
+    "BCH.encode_prefix_size",
+    "BCH.decode_eq",
+    "BCH.rejected_zero",
+    "BCH.source_prefix",
+    "BCH.source_product",
+    "BCH.encoder_row",
+    "BCH.accepted_checks",
+    "BCH.Radius.primitive",
+    "BCH.Radius.X_pow",
+    "BCH.Radius.divide_ok",
+    "BCH.Radius.moments",
+    "BCH.Radius.root_bound",
+    "BCH.Radius.moment_zeros",
+    "BCH.Radius.root_card",
+    "BCH.Radius.poly_adjust",
+    "BCH.Radius.moment_adjust",
+    "BCH.Radius.discrepancy_moment",
+    "BCH.Radius.next_cap",
+    "BCH.Radius.preserve",
+    "BCH.Radius.locator_inv",
+    "BCH.Radius.exact_roots",
+    "BCH.Radius.generator_zeros",
+    "BCH.Radius.step_sum",
+    "BCH.Radius.encoded_zero",
+    "BCH.Radius.actual_input",
+    "BCH.Radius.root_poly",
+    "BCH.Radius.flags_spec",
+    "BCH.Radius.count_spec",
+    "BCH.Radius.detection",
+    "BCH.Radius.corrected",
+    "BCH.Radius.wire_weight",
+    "BCH.Radius.residual_zero",
+    "BCH.Radius.recover16",
+    "BCH.Radius.pack_bits",
+    "BCH.Radius.recover_bytes",
+    "BCH.Radius.Memory.write_bit",
+    "BCH.Radius.Memory.copy_ok",
+    "BCH.Radius.Memory.loop_ok",
+    "BCH.Radius.Memory.buffers",
+    "BCH.Radius.Memory.restored",
+    "BCH.Radius.Memory.fill_ok",
+    "BCH.Radius.Memory.from_received",
+    "BCH.Source.parse_iff",
+    "BCH.Source.lower",
+    "BCH.Source.extraction_sound",
+    "BCH.Source.scan_sound",
+    "CMemory.load_invalid",
+    "CMemory.load_store_same",
+    "CMemory.load_store_other",
+    "CMemory.frame_put",
+    "CMemory.store_ok",
+    "CMemory.copy_ok",
+    "CMemory.copy_frame",
+    "CMemory.loop_frame",
+    "CMemory.copy_id",
+    "Interface.wrapper_encaps",
+    "Interface.wrapper_decaps",
+    "Interface.wrapper_roundtrip",
+    "Interface.wrapper_failure_subset",
+    "Interface.wrapper_reject",
+    "Interface.byte_contract",
+    "XOF.domains_distinct",
+    "XOF.output_contract",
+    "XOF.fixed_bridge_bound",
+    "XOF.fixed_bridge_ind_cca",
+    "MLWE.alphaWitness_nonneg",
+    "MLWE.joint_gap",
+    "MLWE.joint_margin",
+    "MLWE.public_margin_numeric",
+    "MLWE.public_adaptive_numeric",
+    "SideChannel.record_counts",
+    "SideChannel.total_records",
+    "SideChannel.p_value_resolution",
+    "SideChannel.semantic_outputs_ok",
+    "SideChannel.sample_bounds",
+    "SideChannel.holm_consistent",
+    "SideChannel.status_is_diagnostic",
+    "Lift.emit_correct",
+    "Lift.lower_correct",
+    "Lift.exact_result",
+    "Lift.locate_sound",
+    "Lift.validate_sound",
+    "Lift.helpers",
+    "QGame.triangle",
+    "QGame.norm_mass",
+    "QGame.iso",
+    "QGame.split_norm",
+    "QGame.unit_walk",
+    "QGame.localized",
+    "QGame.game_bound",
+    "QGame.xor_twice",
+    "QGame.decaps_eq",
+    "QGame.decaps_sim",
+    "QGame.real_sim",
+    "QGame.planted_bound",
+    "QGame.local_swap",
+    "QGame.imperfect_bound",
+    "QGame.Joint.avg_perm",
+    "QGame.Joint.avg_le_root",
+    "QGame.Joint.avg_joint",
+    "QGame.Joint.refresh",
+    "QGame.Joint.avg_gap",
+    "QGame.Joint.fair",
+    "QGame.Joint.plant_twice",
+    "QGame.Joint.coins_twice",
+    "QGame.Joint.cell_twice",
+    "QGame.Joint.columns_twice",
+    "QGame.Joint.rejection_twice",
+    "QGame.Joint.joint_law",
+    "QGame.Joint.access_twice",
+    "QGame.Joint.shape",
+    "QGame.Joint.view_eq",
+    "QGame.Joint.oracle_eq",
+    "QGame.Joint.proj_mass",
+    "QGame.Joint.tags",
+    "QGame.Joint.tag_cost",
+    "QGame.Joint.union_cost",
+    "QGame.Joint.total_eq",
+    "QGame.Joint.rejection_bound",
+    "QGame.Joint.extract_budget",
+    "QGame.Joint.extraction_law",
+    "QGame.Joint.ref_fair",
+    "QGame.Joint.one_draw",
+    "QGame.Joint.joint_gap",
+    "QGame.Joint.marked_bound",
+    "QGame.Joint.ind_cca",
+    "QGame.Joint.hybrid_bound",
+    "QGame.Joint.exchange_twice",
+    "QGame.Joint.charge_avg",
+    "QGame.Joint.clean",
+    "QGame.Joint.point_charge",
+    "QGame.Joint.narrow_mass",
+    "QGame.Joint.additive",
+    "QGame.Joint.word_count",
+    "QGame.Joint.loss_rate",
+    "QGame.Joint.family",
+    "QGame.Joint.last_bound",
+    "QGame.Joint.adaptive",
+    "V5Paths.path_counts",
+    "V5Paths.call_count",
+    "V5Paths.timer_bounds",
+    "V5Paths.sample_sums",
+    "V5Paths.reference_matches",
+    "Interface.selectBits_correct",
+    "Interface.masked_equation",
+    "Interface.constructed_roundtrip",
+    "XOF.framed_injective",
+    "XOF.domains_disjoint",
+    "XOF.staged_distance",
+    "XOF.staged_ind_cca",
+    "QGame.Joint.chain",
+    "QGame.Joint.transitions_bound",
+    "QGame.Joint.uniform_specialization",
+    "QGame.Joint.adaptive_staged",
+    "V5Wire.packed_length",
+    "V5Wire.shift_first",
+    "V5Wire.shift_second",
+    "V5Wire.compression_refines",
+    "QGame.Joint.V5.dot_buffers",
+    "QGame.Joint.V5.valid_step",
+    "QGame.Joint.V5.reject_step",
+    "QGame.Joint.V5.masked_view",
+    "QGame.Joint.V5.ideal_eq",
+    "QGame.Joint.V5.xof_games",
+    "QGame.Joint.V5.start_columns",
+    "QGame.Joint.V5.end_columns",
+    "QGame.Joint.V5.one_column",
+    "QGame.Joint.V5.honest_star",
+    "QGame.Joint.V5.atStar_budget",
+    "QGame.Joint.V5.uniform_bound",
+    "QGame.Joint.V5.cbd_bits",
+    "QGame.Joint.V5.key_sample_eq",
+    "QGame.Joint.V5.joint_sample_eq",
+    "QGame.Joint.V5.column_zero",
+    "QGame.Joint.V5.adjacent",
+    "QGame.Joint.V5.before_joint",
+    "QGame.Joint.V5.after_joint",
+    "QGame.Joint.V5.bound_game_zero",
+    "QGame.Joint.V5.challenge_first",
+    "QGame.Joint.V5.adaptive_fixed",
+    "QGame.Joint.V5.adaptive_seeded",
+    "QGame.Joint.V5.store_eq",
+    "QGame.Joint.V5.runNTT_eq",
+    "QGame.Joint.V5.bufferedDot_eq",
+    "QGame.Joint.V5.readArray",
+    "QGame.Joint.V5.readTable_eq",
+    "QGame.Joint.V5.noisyDot_eq",
+    "QGame.Joint.V5.makeKeys_eq",
+    "QGame.Joint.V5.makeRows_eq",
+    "QGame.Joint.V5.recover_eq",
+    "QGame.Joint.V5.sealWire_eq",
+    "QGame.Joint.V5.stable_prefix",
+    "QGame.Joint.V5.build_eq",
+    "QGame.Joint.V5.private_eq",
+    "QGame.Joint.V5.api_coins",
+    "QGame.Joint.V5.api_view",
+    "QGame.Joint.V5.concrete_bound",
+    "QGame.Joint.V5.api_adaptive",
+    "QGame.Joint.V5.observedBytes_eq",
+    "QGame.Joint.V5.record_size",
+    "QGame.Joint.V5.record_same",
+    "QGame.Joint.V5.mean_gap",
+    "QGame.Joint.V5.hit_rate",
+    "QGame.Joint.V5.win_range",
+    "QGame.Joint.V5.until_hit",
+    "QGame.Joint.V5.coupled_prefix",
+    "QGame.Joint.V5.pre_coupling",
+    "QGame.Joint.V5.pre_bound",
+    "QGame.Joint.V5.split12",
+    "QGame.Joint.V5.offer_take",
+    "QGame.Joint.V5.scan_eq",
+    "QGame.Joint.V5.scan_cap",
+    "QGame.Joint.V5.triples_append",
+    "QGame.Joint.V5.accepted_extends",
+    "QGame.Joint.V5.enough_iff",
+    "QGame.Joint.V5.matrix_at",
+    "QGame.Joint.V5.stable_matrix",
+    "QGame.Joint.V5.aligned",
+    "QGame.Joint.V5.grow_eq",
+    "QGame.Joint.V5.grow_terminates",
+    "QGame.Joint.V5.grow_c_output",
+    "QGame.Joint.V5.work_mean",
+    "QGame.Joint.V5.only_coin",
+    "QGame.Joint.V5.path_change",
+    "QGame.Joint.V5.fresh_change",
+    "QGame.Joint.V5.trade_twice",
+    "QGame.Joint.V5.selected_row",
+    "QGame.Joint.V5.refresh_identity",
+    "QGame.Joint.V5.seed_refresh",
+    "QGame.Joint.V5.amp_bound",
+    "QGame.Joint.V5.path_energy",
+    "QGame.Joint.V5.lift_mean",
+    "QGame.Joint.V5.refreshed_upper",
+    "QGame.Joint.V5.sample_coherent",
+    "QGame.Joint.V5.grow_later",
+    "QGame.Joint.V5.grow_unique",
+    "QGame.Joint.V5.common_round",
+    "QGame.Joint.V5.generated_prefix",
+    "QGame.Joint.V5.key_unique",
+    "QGame.Joint.V5.generated_exists",
+    "QGame.Joint.V5.universal_api",
+    "QGame.Joint.V5.grow_total",
+    "QGame.Joint.V5.uncons_mean",
+    "QGame.Joint.V5.candidate_mean",
+    "QGame.Joint.V5.uniform_step",
+    "QGame.Joint.V5.prefix_step",
+    "QGame.Joint.V5.rejection_law",
+    "QGame.Joint.V5.completion_exact",
+    "QGame.Joint.V5.conditional_poly",
+    "QGame.Joint.V5.label_law",
+    "QGame.Joint.V5.build_fixed",
+    "QGame.Joint.V5.realized_key",
+    "QGame.Joint.V5.realized_program",
+    "QGame.Joint.V5.label_success",
+    "QGame.Joint.V5.sampled_success",
+    "QGame.Joint.V5.stage_zero",
+    "QGame.Joint.V5.stage_change",
+    "QGame.Joint.V5.stage_joint",
+    "QGame.Joint.V5.last5_bound",
+    "QGame.Joint.V5.split_mean",
+    "QGame.Joint.V5.mass_step",
+    "QGame.Joint.V5.mass_zero",
+    "QGame.Joint.V5.reduced_mass",
+    "QGame.Joint.V5.seeded_bound",
+    "QGame.Joint.V5.api_game",
+    "QGame.Joint.V5.dynamic_bound",
+    "QGame.Joint.V5.productive_bound",
+    "Keccak.bits_ext",
+    "Keccak.rot_bit",
+    "Keccak.rotate_injective",
+    "Keccak.theta_at",
+    "Keccak.theta_parity",
+    "Keccak.twice",
+    "Keccak.trivial_relation",
+    "Keccak.theta_injective",
+    "Keccak.rhoPi_injective",
+    "Keccak.chi_bits",
+    "Keccak.chi_injective",
+    "Keccak.iota_injective",
+    "Keccak.save_eq",
+    "Keccak.round_injective",
+    "Keccak.grid_freeze",
+    "Keccak.step_eq",
+    "Keccak.steps_eq",
+    "Keccak.rounds_injective",
+    "Keccak.permute_injective",
+    "Keccak.returns",
+    "Keccak.byte_shift",
+    "Keccak.short_block",
+    "Keccak.squeeze_eq",
+    "Keccak.output_eq",
+    "Keccak.output_length",
+    "Keccak.output_take",
+    "Keccak.padding_zero",
+    "Keccak.zero_bytes",
+    "QGame.Joint.V5.coherent_shake",
+    "QGame.Joint.V5.aligned_return",
+    "QGame.Joint.V5.good_mono",
+    "QGame.Joint.V5.pair_growth",
+    "QGame.Joint.V5.unbounded_accepted",
+    "QGame.Joint.V5.matrix_frame_size",
+    "QGame.Joint.V5.all_seeds",
+    "QGame.Joint.V5.matrix_total",
+    "QGame.Joint.V5.success",
+    "QGame.Joint.V5.key_success",
+    "QGame.Joint.V5.least_success",
+    "QGame.Joint.V5.same_key",
+    "QGame.Joint.V5.fixed_program",
+    "QGame.Joint.V5.fixed_api",
+    "QGame.Joint.V5.fixed_bound",
+    "Keccak.drain_short",
+    "Keccak.drain_append",
+    "Keccak.updates",
+    "Keccak.finalized",
+    "Keccak.next_correct",
+    "Keccak.read_correct",
+    "Keccak.requests_eq",
+    "Keccak.incremental_eq",
+    "QGame.Joint.V5.matrix_chunks",
+    "Keccak.C.address",
+    "Keccak.C.start_view",
+    "Keccak.C.safe_turn",
+    "Keccak.C.turn_eq",
+    "Keccak.C.put_eq",
+    "Keccak.C.split_run",
+    "Keccak.C.theta_exec",
+    "Keccak.C.rho_exec",
+    "Keccak.C.chi_exec",
+    "Keccak.C.iota_exec",
+    "Keccak.C.instruction_count",
+    "Keccak.C.cRound_eq",
+    "Keccak.C.resume_round",
+    "Keccak.C.cRounds_eq",
+    "Keccak.C.machine_eq",
+    "Keccak.C.machine_returns",
+    "Keccak.C.octet_sum",
+    "Keccak.C.shifted",
+    "Keccak.C.little_cons",
+    "Keccak.C.mix_run",
+    "Keccak.C.mix_lane",
+    "Keccak.C.addresses",
+    "Keccak.C.lane_prefix",
+    "Keccak.C.zero_load",
+    "Keccak.C.cInject_eq",
+    "Keccak.C.freeze_grid",
+    "Keccak.C.permGrid_eq",
+    "Keccak.C.cFull_eq",
+    "Keccak.C.cDrain_eq",
+    "Keccak.C.cFinal_eq",
+    "Keccak.C.cByte_eq",
+    "Keccak.C.read_bounds",
+    "Keccak.C.cNext_eq",
+    "Keccak.C.cRead_eq",
+    "Keccak.C.cRequests_eq",
+    "Keccak.C.cIncremental_eq",
+    "Keccak.C.stream_eq",
+    "QGame.Joint.V5.Loop.push_take",
+    "QGame.Joint.V5.Loop.next_values",
+    "QGame.Joint.V5.Loop.before",
+    "QGame.Joint.V5.Loop.complete",
+    "QGame.Joint.V5.Loop.store16_eq",
+    "QGame.Joint.V5.Loop.begin_eq",
+    "QGame.Joint.V5.Loop.c_step",
+    "QGame.Joint.V5.Loop.c_prefix",
+    "QGame.Joint.V5.Loop.byte_get",
+    "QGame.Joint.V5.Loop.python_read",
+    "QGame.Joint.V5.Loop.double_size",
+    "QGame.Joint.V5.Loop.python_refill",
+    "QGame.Joint.V5.Loop.python_prefix",
+    "QGame.Joint.V5.Loop.first_exists",
+    "QGame.Joint.V5.Loop.stopped",
+    "QGame.Joint.V5.Loop.earlier",
+    "QGame.Joint.V5.Loop.frame",
+    "QGame.Joint.V5.Loop.frame_short",
+    "QGame.Joint.V5.Loop.count_first",
+    "QGame.Joint.V5.Loop.readback",
+    "QGame.Joint.V5.Loop.row_eq",
+    "QGame.Joint.V5.Loop.refill_exists",
+    "QGame.Joint.V5.Loop.loops_agree",
+    "QGame.Joint.V5.Loop.matrix_agree",
+    "QGame.Joint.V5.Loop.enough_prefix",
+    "QGame.Joint.V5.Loop.matrix_prefix",
+    "QGame.Joint.V5.Loop.matrix_grow",
+    "QGame.Joint.V5.Loop.cHash_eq",
+    "QGame.Joint.V5.Loop.xof_eq",
+    "QGame.Joint.V5.Loop.keys_eq",
+    "QGame.Joint.V5.Loop.programs_eq",
+    "QGame.Joint.V5.Loop.loop_bound",
+    "QGame.Joint.V5.Loop.period_bound",
+    "QGame.Joint.V5.Loop.aligned_triple",
+    "QGame.Joint.V5.Loop.accepted_by_period",
+    "QGame.Joint.V5.Loop.sufficient_limit",
+    "QGame.Joint.V5.Loop.key_limit",
+    "QGame.Joint.V5.Loop.firstRound_le",
+    "QGame.Joint.V5.Loop.count_le",
+    "QGame.Joint.V5.Loop.refills_le",
+    "QGame.Joint.V5.Loop.uniform_bound",
+    "QGame.Joint.V5.Loop.packed_next",
+    "QGame.Joint.V5.Loop.packed_read",
+    "QGame.Joint.V5.Loop.packed_step",
+    "QGame.Joint.V5.Loop.packed_prefix",
+    "QGame.Joint.V5.Loop.prior_bound",
+    "QGame.Joint.V5.Loop.decoded",
+    "QGame.Joint.V5.Loop.clean_coupled",
+    "QGame.Joint.V5.Loop.prefix_point",
+    "QGame.Joint.V5.Loop.prefix_additive",
+    "QGame.Joint.V5.Loop.table_cost_le",
+    "QGame.Joint.V5.Loop.excess_le",
+    "QGame.Joint.V5.Loop.mass_excess",
+    "QGame.Joint.V5.Loop.ideal_pre_bound",
+    "QGame.Joint.V5.Loop.prefix_sampled",
+    "QGame.Joint.V5.Loop.joint_gap_le",
+    "QGame.Joint.V5.Loop.adaptive_bound",
+    "QGame.Joint.V5.Loop.combined_bound",
+    "QGame.Joint.V5.Loop.program_reply",
+    "QGame.Joint.V5.Loop.program_view",
+    "QGame.Joint.V5.Loop.program_win",
+    "QGame.Joint.V5.Loop.wire_install",
+    "QGame.Joint.V5.Loop.program_install",
+    "QGame.Joint.V5.Loop.concrete_functional_closure",
+    "QGame.Joint.V5.Loop.program_game",
+    "QGame.Joint.V5.Loop.programs_bound",
+    "QGame.Joint.V5.Loop.Binary.exact_read",
+    "QGame.Joint.V5.Loop.Binary.wrong_length",
+    "QGame.Joint.V5.Loop.Binary.series_write",
+    "QGame.Joint.V5.Loop.Binary.series_width",
+    "QGame.Joint.V5.Loop.Binary.bytes_succ",
+    "QGame.Joint.V5.Loop.Binary.nat_cons",
+    "QGame.Joint.V5.Loop.Binary.uint_mod",
+    "QGame.Joint.V5.Loop.Binary.read_write_nat",
+    "QGame.Joint.V5.Loop.Binary.write_read_nat",
+    "QGame.Joint.V5.Loop.Binary.nat_fits",
+    "QGame.Joint.V5.Loop.Binary.octets_exact",
+    "QGame.Joint.V5.Loop.Binary.pair_consume",
+    "QGame.Joint.V5.Loop.Binary.pair_exact",
+    "QGame.Joint.V5.Loop.Binary.indexed_push",
+    "QGame.Joint.V5.Loop.Binary.batch_eq",
+    "QGame.Joint.V5.Loop.Binary.columns_write",
+    "QGame.Joint.V5.Loop.Binary.columns_width",
+    "QGame.Joint.V5.Loop.Binary.columns_read",
+    "QGame.Joint.V5.Loop.Binary.field_widths",
+    "QGame.Joint.V5.Loop.Binary.read_put",
+    "QGame.Joint.V5.Loop.Binary.public_layout",
+    "QGame.Joint.V5.Loop.Binary.private_layout",
+    "QGame.Joint.V5.Loop.Binary.hash_layout",
+    "QGame.Joint.V5.Loop.Binary.checked_iff",
+    "QGame.Joint.V5.Loop.Binary.checked_layout",
+    "QGame.Joint.V5.Loop.Binary.expand_eq",
+    "QGame.Joint.V5.Loop.Binary.compare_bytes",
+    "QGame.Joint.V5.Loop.Binary.send_api",
+    "QGame.Joint.V5.Loop.Binary.selected",
+    "QGame.Joint.V5.Loop.Binary.installed_api",
+    "QGame.Joint.V5.Loop.Binary.receive_api",
+    "QGame.Joint.V5.Loop.Binary.receive_native",
+    "QGame.Joint.V5.Loop.Binary.all_inputs",
+    "QGame.Joint.V5.Loop.Binary.loaded_key",
+    "QGame.Joint.V5.Loop.Binary.compact_api",
+    "QGame.Joint.V5.Loop.Binary.cache_matrix",
+    "QGame.Joint.V5.Loop.Binary.full_octets",
+    "QGame.Joint.V5.Loop.Binary.seed_bijection",
+    "QGame.Joint.V5.Loop.Binary.message_bijection",
+    "QGame.Joint.V5.Loop.Binary.transmit_eq",
+    "QGame.Joint.V5.Loop.Binary.challenge_ok",
+    "QGame.Joint.V5.Loop.Binary.reply_ok",
+    "QGame.Joint.V5.Loop.Binary.challenge_total",
+    "QGame.Joint.V5.Loop.Binary.reply_total",
+    "QGame.Joint.V5.Loop.Binary.oracle_eq",
+    "QGame.Joint.V5.Loop.Binary.get_success",
+    "QGame.Joint.V5.Loop.Binary.play_eq",
+    "QGame.Joint.V5.Loop.Binary.reindex",
+    "QGame.Joint.V5.Loop.Binary.insert_tapes",
+    "QGame.Joint.V5.Loop.Binary.byte_game_eq",
+    "QGame.Joint.V5.Loop.Binary.byte_bound",
+    "QGame.Joint.V5.Loop.Binary.fresh_row",
+    "QGame.Joint.V5.Loop.Binary.average_rows",
+    "QGame.Joint.V5.Loop.Binary.cap_product",
+    "QGame.Joint.V5.Loop.Binary.average_cap",
+    "QGame.Joint.V5.Loop.Binary.table_exact",
+    "QGame.Joint.V5.Loop.Binary.row_bound",
+    "QGame.Joint.V5.Loop.Binary.at_list",
+    "QGame.Joint.V5.Loop.Binary.widen_nat",
+    "QGame.Joint.V5.Loop.Binary.words_exact",
+    "QGame.Joint.V5.Loop.Binary.both_fit",
+    "QGame.Joint.V5.Loop.Binary.mark_zero",
+    "QGame.Joint.V5.Loop.Binary.loads_iff",
+    "QGame.Joint.V5.Loop.Binary.sticky",
+    "QGame.Joint.V5.Loop.Binary.run_add",
+    "QGame.Joint.V5.Loop.Binary.fetch_move",
+    "QGame.Joint.V5.Loop.Binary.run_move",
+    "QGame.Joint.V5.Loop.Binary.mem_drop",
+    "QGame.Joint.V5.Loop.Binary.valid_add",
+    "QGame.Joint.V5.Loop.Binary.pair_shape",
+    "QGame.Joint.V5.Loop.Binary.drop_read",
+    "QGame.Joint.V5.Loop.Binary.prod_shape",
+    "QGame.Joint.V5.Loop.Binary.via_shape",
+    "QGame.Joint.V5.Loop.Binary.series_shape",
+    "QGame.Joint.V5.Loop.Binary.buffered_shape",
+    "QGame.Joint.V5.Loop.Binary.native_shape",
+    "QGame.Joint.V5.Loop.Binary.valid_columns",
+    "QGame.Joint.V5.Loop.Binary.read_extent",
+    "QGame.Joint.V5.Loop.Binary.checked_extent",
+    "QGame.Joint.V5.Loop.Binary.index_bounds",
+    "QGame.Joint.V5.Loop.Binary.series_prefix",
+    "QGame.Joint.V5.Loop.Binary.pair_position",
+    "QGame.Joint.V5.Loop.Binary.pair_values",
+    "QGame.Joint.V5.Loop.Binary.unpack_value",
+    "QGame.Joint.V5.Loop.Binary.load_table",
+    "QGame.Joint.V5.Loop.Binary.native_read",
+    "QGame.Joint.V5.Loop.Binary.validated_loads",
+    "QGame.Joint.V5.Loop.Binary.register12",
+    "QGame.Joint.V5.Loop.Binary.pop_first",
+    "QGame.Joint.V5.Loop.Binary.pop_second",
+    "QGame.Joint.V5.Loop.Binary.walk_step",
+    "QGame.Joint.V5.Loop.Binary.walk_short",
+    "QGame.Joint.V5.Loop.Binary.walk_state",
+    "QGame.Joint.V5.Loop.Binary.py_valid",
+    "QGame.Joint.V5.Loop.Binary.walk_entry",
+    "QGame.Joint.V5.Loop.Binary.collect_eq",
+    "QGame.Joint.V5.Loop.Binary.collect_start",
+    "QGame.Joint.V5.Loop.Binary.table_indices",
+    "QGame.Joint.V5.Loop.Binary.c_decision",
+    "QGame.Joint.V5.Loop.Binary.independent_reads",
+    "QGame.Joint.V5.Loop.Binary.python_read",
+    "QGame.Joint.V5.Loop.Binary.read_slice",
+    "QGame.Joint.V5.Loop.Binary.reader_eq",
+    "QGame.Joint.V5.Loop.Binary.vector_read",
+    "QGame.Joint.V5.Loop.Binary.public_read",
+    "QGame.Joint.V5.Loop.Binary.private_fields",
+    "QGame.Joint.V5.Loop.Binary.byte_cache",
+    "QGame.Joint.V5.Loop.Binary.private_read",
+    "QGame.Joint.V5.Loop.Binary.send_via",
+    "QGame.Joint.V5.Loop.Binary.receive_via",
+    "QGame.Joint.V5.Loop.Binary.seed_via",
+    "QGame.Joint.V5.Loop.Binary.decoder_equivalence",
+    "QGame.Joint.V5.Loop.Binary.challenge_same",
+    "QGame.Joint.V5.Loop.Binary.reply_same",
+    "QGame.Joint.V5.Loop.Binary.decoded_total",
+    "QGame.Joint.V5.Loop.Binary.decoded_play",
+    "QGame.Joint.V5.Loop.Binary.decoded_game",
+    "QGame.Joint.V5.Loop.Binary.decoded_bound",
+    "QGame.Joint.V5.Loop.Binary.recognized_part",
+    "QGame.Joint.V5.Loop.Binary.extract_reader_sound"
+  ],
+  "source_extraction": {
+    "c_functions": [
+      "ct_lte",
+      "ct_mask",
+      "reduce_once_q",
+      "reduce_q",
+      "quotient_q",
+      "modular_add",
+      "modular_subtract"
+    ],
+    "python_coefficient_expressions": [
+      "add",
+      "subtract"
+    ],
+    "ntt_twiddles": 128,
+    "gf_multiply_rounds": 8,
+    "gf_sources": [
+      "_pke_native.c",
+      "_bch_native.c",
+      "bch.py"
+    ]
+  },
+  "c_source_call_subsequence": {
+    "generate_key_core": [
+      "hash_h",
+      "hash_h",
+      "sample_matrix",
+      "matrix_ntt",
+      "sample_poly",
+      "sample_poly",
+      "vector_ntt",
+      "matrix_vector",
+      "poly_add",
+      "pack_poly12",
+      "pack_poly12",
+      "secure_zero"
+    ],
+    "encrypt_core": [
+      "message_levels",
+      "sample_matrix",
+      "matrix_ntt",
+      "sample_poly",
+      "sample_poly",
+      "vector_ntt",
+      "matrix_vector",
+      "poly_add",
+      "compress",
+      "pack11",
+      "unpack_poly12",
+      "dot_prefix",
+      "sample_poly",
+      "modular_add",
+      "compress"
+    ],
+    "decrypt_core": [
+      "unpack11",
+      "decompress",
+      "unpack_poly12",
+      "dot_prefix",
+      "decompress",
+      "modular_subtract",
+      "demodulate_block",
+      "decode_validated",
+      "ct_select8"
+    ]
+  },
+  "python_source_calls": {
+    "_generate_key_reference": [
+      "_validate_seed",
+      "hash_h",
+      "hash_h",
+      "ntt",
+      "sample_matrix",
+      "range",
+      "sample_poly",
+      "range",
+      "sample_poly",
+      "range",
+      "_matrix_vector",
+      "_ntt_vector",
+      "append",
+      "add",
+      "range",
+      "append",
+      "_pack_vector",
+      "_pack_vector"
+    ],
+    "_encrypt_reference": [
+      "_validate_seed",
+      "parse_encapsulation_key",
+      "_message_levels",
+      "ntt",
+      "sample_matrix",
+      "sample_poly",
+      "range",
+      "_ntt_vector",
+      "sample_poly",
+      "range",
+      "_matrix_vector",
+      "range",
+      "compress_poly",
+      "add",
+      "range",
+      "_ntt_vector",
+      "_dot_ntt",
+      "sample_poly",
+      "range",
+      "compress",
+      "pack_coefficients",
+      "pack_coefficients",
+      "len",
+      "AssertionError"
+    ],
+    "_decrypt_reference": [
+      "isinstance",
+      "TypeError",
+      "len",
+      "ValueError",
+      "_unpack_vector",
+      "unpack_coefficients",
+      "decompress_poly",
+      "range",
+      "_ntt_vector",
+      "unpack_coefficients",
+      "range",
+      "range",
+      "_ntt_vector",
+      "_dot_ntt",
+      "range",
+      "decompress",
+      "range",
+      "symbols_to_bits",
+      "demodulate",
+      "decode_block",
+      "append",
+      "bytes",
+      "join"
+    ]
+  },
+  "native_trace": {
+    "keygen": "native == Python reference",
+    "encrypt": "native == Python reference",
+    "decrypt": "native == Python reference",
+    "ciphertext_sha256": "2cbae2c38991d65228248b14fa18f050f89da5499cd99dfc127b5305706a8dd0",
+    "message_sha256": "69c55c9002eb8c7a4e75d0b49629c4cf83d12cfb56670a8cd6e2db1491a996c4"
+  },
+  "scope": {
+    "key_decoding": "The native sticky word and Python bit accumulator refine the same canonical parser on all byte lists. Alignment, individual table values, unconsumed bytes and the exact read extent are checked. Source guards match fixed fragments and do not model preprocessing or interpreter semantics.",
+    "binary": "The typed models agree on arbitrary byte lists with validation reported as success or failure. Uniform compact seeds and message tapes induce the program game. The ideal failure term factors conditionally on the complete ideal key. The compiled and Python codecs are checked in batches, not formally extracted.",
+    "formal": "Scheduled NTT buffer product equals negacyclic convolution, pack11 roundtrip, both BCH decoder models recover any 128-bit payload at distance <= 16 on 252 bits, finite joint QROM table law and reference query quality, GF template and generic stack extraction, byte-addressed object-provenance memory and correction-buffer semantics, typed PKE wrapper with a finite native/Python/Lean key and ciphertext replay, 84+1 reference games, three XOF changes, separate SHA3 coins, ideal seed refresh, adaptive classical prefix, fixed Keccak sponge with all-seed matrix termination, arbitrary byte chunks, typed C Keccak stores and Python/C sampler loop semantics in the fixed conditional game",
+    "remaining": "bounds for actual fixed sampling, MLWE, fixed hashes, practical resource limits and decryption errors, general C preprocessing, complete Python runtime semantics, compiler and whole-program equivalence"
+  },
+  "runtime_trace": {
+    "cases": 4,
+    "input_sha256": "0c24e01534b5d383bcc0630e6dbf88bedfd25138b3a5c75501e1197de1a1eac5",
+    "events": 24576,
+    "codec_events_c_python_lean": 11394,
+    "events_sha256": "c3f43d4a3fe9ebfd4a53abc7190fc6b7642a56ad9b2c572f1dd373ad0b74daa3",
+    "counts": {
+      "F": 7168,
+      "f": 7168,
+      "I": 3584,
+      "i": 3584,
+      "S": 1024,
+      "M": 512,
+      "m": 512,
+      "D": 1020,
+      "R": 4
+    },
+    "c_barrett_interval_endpoints": 2580336,
+    "c_modular_pairs_per_operation": 11082241,
+    "c_pack11_roundtrips": 2048,
+    "c_pack12_pairs": 11082241,
+    "c_packed12_validation_values": 4096
+  },
+  "bch_trace": {
+    "cases": 5,
+    "accepted": [
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    "gf_products": 65536,
+    "input_sha256": "12581abeb10c18bebb8b5e7c8bbf0f560ca3e6339bac1a9c1072192146fafb19",
+    "events": 57776,
+    "counts": {
+      "G": 256,
+      "S": 320,
+      "D": 5120,
+      "T": 5280,
+      "L": 160,
+      "R": 42075,
+      "H": 1275,
+      "C": 1275,
+      "E": 655,
+      "F": 1275,
+      "O": 80,
+      "V": 5
+    },
+    "events_sha256": "df4d37c55800a3ac59e07e8afdcb9e6b047cfc5ef4b93d9c751adff3fc6ed53d"
+  },
+  "python_formula_enumeration": {
+    "reduce_once": {
+      "inputs": 6658,
+      "digest": "405f78a133450d3a378afc7a857a9011f66e37e3ae3624e371068d03ab13b6f8"
+    },
+    "modular_add": {
+      "inputs": 11082241,
+      "digest": "a100a252e3134385281ec21624aac579fcb23b1c20ae634a3b45826aa5bf7d37"
+    },
+    "modular_subtract": {
+      "inputs": 11082241,
+      "digest": "5a2979053a705aefd77003e8f3b55bf12632d0173c812601e9bc4d12e001bf49"
+    },
+    "compress": {
+      "8": {
+        "inputs": 3329,
+        "digest": "3e9b49faf0319a674da91095511f22ebed6f11c1496009c64744bac3345772b0"
+      },
+      "11": {
+        "inputs": 3329,
+        "digest": "3a48a52c256c43db909f35331be09195037fc82bfadb2f67f9d30bfe005ab35b"
+      }
+    },
+    "decompress": {
+      "8": {
+        "inputs": 256,
+        "digest": "38824c3d52c87d27da4531752e3080b45ef5fa000a7ac8f124d5db66b208713b"
+      },
+      "11": {
+        "inputs": 2048,
+        "digest": "d7afe8be3649cabe018b7d9f18a5aa18e6ec9a44e54f78980711d348ce944bb0"
+      }
+    },
+    "pack12_roundtrip": {
+      "pairs": 11082241,
+      "digest": "0223abe5d5f0b4105f40465720abb72ee72fe83aa709e00e764b6a07a250292d"
+    },
+    "barrett_reduce": {
+      "inputs": 11075585,
+      "digest": "6135014e4ff799012e68132deb700ec176353992cffd8d5bb15f58ebed758baa"
+    }
+  }
+}

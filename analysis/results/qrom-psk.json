@@ -1,0 +1,27 @@
+{
+  "profile": "VCB-KEM v0.4 + independent PSK512/v1 only",
+  "conditions": [
+    "One key pair and one challenge. Uniform independent secret of 512 bits, no exposure.",
+    "Separate ideal quantum random oracle for the mask. Classical decapsulation.",
+    "Each simultaneous quantum call uses at least one distinct logical qubit.",
+    "Adaptive case uses the ideal sampling correctness certificate."
+  ],
+  "exclusions": "No hardware, fixed SHAKE, deployment, entropy source or public-key-only guarantee.",
+  "budgets": {
+    "logical_width": 10000,
+    "quantum_query_layers": 79228162514264337593543950336,
+    "classical_mask_calls": 79228162514264337593543950336,
+    "pre_challenge_decaps": 79228162514264337593543950336
+  },
+  "external_mask_slots_upper": 792360853305157640273033047310336,
+  "mask_loss": "10001/730750818665451459101842416358141509827966271488",
+  "early_loss": "6129982163463555433433388108601236734474956488734408705/8958978968711216842229769122273777112486581988938598139599956403855167484720643781523509973086428463104",
+  "advantage_upper": "122618033215761499334968062336350538399702554644154377306113/8958978968711216842229769122273777112486581988938598139599956403855167484720643781523509973086428463104",
+  "within_lean_ten_thousand_schedule": true,
+  "strictly_under_2^-145_in_model": true,
+  "certificate_replayed": {
+    "numerator": 14354996873342744723274,
+    "denominator_bits": 416,
+    "strict_bound": "2^-342"
+  }
+}

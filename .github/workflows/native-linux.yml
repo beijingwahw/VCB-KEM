@@ -1,0 +1,640 @@
+name: native-linux
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpython-314-build-baseline:
+    name: CPython 3.14 build-only baseline and diagnostics
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Run pinned Linux baseline
+        run: python3 scripts/linux_baseline.py --output-root "$RUNNER_TEMP/native-linux-baseline" --base-image public.ecr.aws/docker/library/python:3.14-trixie
+      - name: Run extended Linux diagnostics
+        run: python3 scripts/linux_diagnostics.py --baseline-root "$RUNNER_TEMP/native-linux-baseline" --output-root "$RUNNER_TEMP/native-linux-diagnostics"
+      - name: Bind diagnostic evidence to this workflow run
+        shell: bash
+        env:
+          CI_RUN_ID: ${{ github.run_id }}
+          CI_RUN_ATTEMPT: ${{ github.run_attempt }}
+          CI_REPOSITORY: ${{ github.repository }}
+          CI_COMMIT: ${{ github.sha }}
+          CI_WORKFLOW: ${{ github.workflow }}
+          CI_JOB: ${{ github.job }}
+          CI_RUNNER_OS: ${{ runner.os }}
+          CI_RUNNER_ARCH: ${{ runner.arch }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "native-linux-diagnostics"
+          summary_path = root / "summary.json"
+          if not summary_path.is_file():
+              raise SystemExit(f"required current-run diagnostic evidence is missing: {summary_path}")
+          summary = json.loads(summary_path.read_text(encoding="utf-8"))
+          if summary.get("schema") != "vcb-kem-linux-extended-diagnostics-v1" or summary.get("status") != "completed":
+              raise SystemExit("refusing to bind incomplete diagnostic evidence to acceptance")
+          context = {
+              "schema": "vcb-kem-ci-run-context-v1",
+              "run_id": os.environ["CI_RUN_ID"],
+              "run_attempt": os.environ["CI_RUN_ATTEMPT"],
+              "repository": os.environ["CI_REPOSITORY"],
+              "commit": os.environ["CI_COMMIT"],
+              "workflow": os.environ["CI_WORKFLOW"],
+              "job": os.environ["CI_JOB"],
+              "runner_os": os.environ["CI_RUNNER_OS"],
+              "runner_arch": os.environ["CI_RUNNER_ARCH"],
+              "artifact": "native-linux-extended-diagnostics",
+              "evidence": "summary.json",
+              "evidence_sha256": hashlib.sha256(summary_path.read_bytes()).hexdigest(),
+          }
+          (root / "acceptance-run.json").write_text(
+              json.dumps(context, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+          )
+          PY
+      - name: Upload extended diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: native-linux-extended-diagnostics
+          path: ${{ runner.temp }}/native-linux-diagnostics/
+          if-no-files-found: error
+      - name: Upload baseline logs and summary
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: native-linux-build-baseline
+          path: |
+            ${{ runner.temp }}/native-linux-baseline/summary.json
+            ${{ runner.temp }}/native-linux-baseline/commands.jsonl
+            ${{ runner.temp }}/native-linux-baseline/logs/
+            ${{ runner.temp }}/native-linux-baseline/gcc/build-summary.json
+            ${{ runner.temp }}/native-linux-baseline/clang/build-summary.json
+            ${{ runner.temp }}/native-linux-baseline/gcc/baselines/
+            ${{ runner.temp }}/native-linux-baseline/clang/baselines/
+          if-no-files-found: error
+  cpython-314-arm64-build-baseline:
+    name: CPython 3.14 Arm64 build-only functional baseline
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Run Arm64 build-only baseline
+        run: python3 scripts/linux_baseline.py --output-root "$RUNNER_TEMP/native-linux-arm64-baseline" --platform linux/arm64 --base-image public.ecr.aws/docker/library/python:3.14-trixie
+      - name: Upload Arm64 baseline evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: native-linux-arm64-build-baseline
+          path: |
+            ${{ runner.temp }}/native-linux-arm64-baseline/summary.json
+            ${{ runner.temp }}/native-linux-arm64-baseline/commands.jsonl
+            ${{ runner.temp }}/native-linux-arm64-baseline/logs/
+            ${{ runner.temp }}/native-linux-arm64-baseline/gcc/build-summary.json
+            ${{ runner.temp }}/native-linux-arm64-baseline/clang/build-summary.json
+            ${{ runner.temp }}/native-linux-arm64-baseline/gcc/baselines/
+            ${{ runner.temp }}/native-linux-arm64-baseline/clang/baselines/
+          if-no-files-found: error
+  cpython-314-free-threaded-source-build-baseline:
+    name: CPython 3.14.8 free-threaded source build-only
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Fetch and verify CPython 3.14.8 source
+        shell: bash
+        run: |
+          python3 -c 'import hashlib,json,os,socket,sys,urllib.request; from pathlib import Path; socket.setdefaulttimeout(120); url="https://www.python.org/ftp/python/3.14.8/Python-3.14.8.tgz"; expected="a65b20a728f169f4e66ae143f40b1bd3d33c38d770251663f627c9767b79b210"; target=Path(os.environ["RUNNER_TEMP"])/"cpython-3.14.8"/"Python-3.14.8.tgz"; target.parent.mkdir(parents=True,exist_ok=True); urllib.request.urlretrieve(url,target); actual=hashlib.sha256(target.read_bytes()).hexdigest(); print(json.dumps({"url":url,"actual_sha256":actual,"expected_sha256":expected,"bytes":target.stat().st_size},sort_keys=True)); sys.exit(actual != expected)'
+      - name: Run free-threaded source baseline
+        run: python3 scripts/linux_baseline.py --output-root "$RUNNER_TEMP/native-linux-free-threaded-baseline" --source-tarball "$RUNNER_TEMP/cpython-3.14.8/Python-3.14.8.tgz" --source-sha256 a65b20a728f169f4e66ae143f40b1bd3d33c38d770251663f627c9767b79b210 --source-base-image public.ecr.aws/docker/library/debian:trixie --source-base-digest sha256:4c25275446ca371766b8b093c696782eabce06263fccacb8d5d813b3dc44b308 --free-threaded
+      - name: Upload free-threaded baseline evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: native-linux-free-threaded-build-baseline
+          path: |
+            ${{ runner.temp }}/native-linux-free-threaded-baseline/summary.json
+            ${{ runner.temp }}/native-linux-free-threaded-baseline/commands.jsonl
+            ${{ runner.temp }}/native-linux-free-threaded-baseline/logs/
+            ${{ runner.temp }}/native-linux-free-threaded-baseline/gcc/build-summary.json
+            ${{ runner.temp }}/native-linux-free-threaded-baseline/clang/build-summary.json
+            ${{ runner.temp }}/native-linux-free-threaded-baseline/gcc/baselines/
+            ${{ runner.temp }}/native-linux-free-threaded-baseline/clang/baselines/
+          if-no-files-found: error
+  release-acceptance-linux-x86_64:
+    name: Local technical release acceptance (Linux x86_64, current run)
+    needs: cpython-314-build-baseline
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out current-run source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+      - name: Set up CPython 3.14
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.14'
+      - name: Download current-run complementary diagnostics
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: native-linux-extended-diagnostics
+          path: ${{ runner.temp }}/native-linux-acceptance/diagnostics
+      - name: Verify complementary current-run diagnostics
+        shell: bash
+        env:
+          EXPECTED_RUN_ID: ${{ github.run_id }}
+          EXPECTED_RUN_ATTEMPT: ${{ github.run_attempt }}
+          EXPECTED_REPOSITORY: ${{ github.repository }}
+          EXPECTED_COMMIT: ${{ github.sha }}
+          EXPECTED_WORKFLOW: ${{ github.workflow }}
+          EXPECTED_JOB: cpython-314-build-baseline
+          EXPECTED_RUNNER_OS: ${{ runner.os }}
+          EXPECTED_RUNNER_ARCH: ${{ runner.arch }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path, PurePosixPath
+
+          def require(condition, message):
+              if not condition:
+                  raise RuntimeError(message)
+
+          def load(path):
+              require(path.is_file(), f"required acceptance evidence is missing: {path}")
+              return json.loads(path.read_text(encoding="utf-8"))
+
+          def sha256(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "native-linux-acceptance" / "diagnostics"
+          context = load(root / "acceptance-run.json")
+          summary_path = root / "summary.json"
+          summary = load(summary_path)
+          expected_context = {
+              "schema": "vcb-kem-ci-run-context-v1",
+              "run_id": os.environ["EXPECTED_RUN_ID"],
+              "run_attempt": os.environ["EXPECTED_RUN_ATTEMPT"],
+              "repository": os.environ["EXPECTED_REPOSITORY"],
+              "commit": os.environ["EXPECTED_COMMIT"],
+              "workflow": os.environ["EXPECTED_WORKFLOW"],
+              "job": os.environ["EXPECTED_JOB"],
+              "runner_os": os.environ["EXPECTED_RUNNER_OS"],
+              "runner_arch": os.environ["EXPECTED_RUNNER_ARCH"],
+              "artifact": "native-linux-extended-diagnostics",
+              "evidence": "summary.json",
+          }
+          for key, value in expected_context.items():
+              require(context.get(key) == value, f"artifact is not bound to the current run: {key}")
+          require(
+              context.get("evidence_sha256") == sha256(summary_path),
+              "diagnostic summary differs from the current-run context binding",
+          )
+          scope = summary.get("scope", {})
+          require(
+              summary.get("schema") == "vcb-kem-linux-extended-diagnostics-v1"
+              and summary.get("kind") == "diagnostic-not-a-release"
+              and summary.get("status") == "completed"
+              and summary.get("release_published") is False
+              and summary.get("release_eligible") is False
+              and scope.get("platform") == "linux-x86_64"
+              and scope.get("libc") == "glibc"
+              and scope.get("free_threaded") is False
+              and scope.get("selected_extended_diagnostics") is True
+              and scope.get("build_only") is True,
+              "complementary build-only diagnostics are incomplete",
+          )
+          records = summary.get("output_files")
+          require(isinstance(records, dict) and records, "diagnostic output hash manifest is missing")
+          required_files = {
+              "commands.jsonl",
+              "pmu-probe.json",
+              "sanitizer-gcc.json",
+              "gcc/native-audit.json",
+              "gcc/small-stack.json",
+              "clang/native-audit.json",
+              "clang/small-stack.json",
+          }
+          require(required_files.issubset(records), "required acceptance evidence is absent from the hash manifest")
+          for name, record in records.items():
+              relative = PurePosixPath(name)
+              require(
+                  name == relative.as_posix() and not relative.is_absolute() and ".." not in relative.parts,
+                  f"unsafe acceptance evidence path: {name!r}",
+              )
+              path = root.joinpath(*relative.parts)
+              require(path.is_file() and not path.is_symlink(), f"required acceptance evidence is missing: {path}")
+              require(isinstance(record, dict), f"invalid evidence hash record: {name}")
+              require(record.get("sha256") == sha256(path), f"acceptance evidence hash mismatch: {name}")
+              require(
+                  type(record.get("size_bytes")) is int and record["size_bytes"] == path.stat().st_size,
+                  f"acceptance evidence size mismatch: {name}",
+              )
+
+          pmu = summary.get("pmu_probe", {})
+          require(
+              pmu.get("status") not in {
+                  "environment-blocked",
+                  "blocked",
+                  "build-only",
+                  "not-run-build-only",
+                  "not-run",
+                  "not-covered",
+              },
+              "PMU blocked/build-only/not-run evidence cannot pass release acceptance",
+          )
+          pmu_document = load(root / "pmu-probe.json")
+          require(
+              pmu.get("status") == "completed"
+              and pmu.get("document") == pmu_document
+              and pmu.get("release_published") is False
+              and pmu.get("release_eligible") is False
+              and "release_blocker" not in pmu,
+              "PMU probe is incomplete or carries a release blocker",
+          )
+          validation = pmu_document.get("validation", {})
+          counter = pmu_document.get("counter", {})
+          require(
+              pmu_document.get("diagnostic_schema") == "vcb-kem-pmu-capability-probe-v1"
+              and pmu_document.get("status") == "completed"
+              and pmu_document.get("passed") is True
+              and pmu_document.get("probe_completed") is True
+              and pmu_document.get("release_published") is False
+              and pmu_document.get("release_eligible") is False
+              and pmu_document.get("counter_state") == "closed"
+              and pmu_document.get("counter_closed") is True
+              and pmu_document.get("affinity_restored") is True
+              and pmu_document.get("actual_target_cpu") is not None
+              and counter.get("units") == "core_cycles"
+              and counter.get("raw_unscaled") is True
+              and counter.get("tsc_substitute") is False
+              and validation.get("nondecreasing_observed") is True
+              and type(validation.get("successful_reads")) is int
+              and validation["successful_reads"] > 0,
+              "a real completed core-cycle PMU probe is required before release verification",
+          )
+
+          sanitizer = summary.get("sanitizer", {})
+          require(
+              sanitizer == load(root / "sanitizer-gcc.json")
+              and sanitizer.get("status") == "completed"
+              and sanitizer.get("passed") is True
+              and sanitizer.get("release_published") is False
+              and sanitizer.get("release_eligible") is False,
+              "sanitizer diagnostics did not complete",
+          )
+          for compiler in ("gcc", "clang"):
+              compiler_evidence = summary.get("compilers", {}).get(compiler, {})
+              audit = compiler_evidence.get("native_audit", {})
+              stack = compiler_evidence.get("small_stack", {})
+              require(
+                  audit.get("status") == "completed"
+                  and load(root / compiler / "native-audit.json").get("passed") is True,
+                  f"{compiler} native audit is incomplete",
+              )
+              require(
+                  stack.get("status") == "completed"
+                  and stack.get("required_stack_bytes") == 65536
+                  and load(root / compiler / "small-stack.json").get("passed") is True,
+                  f"{compiler} required small-stack diagnostic is incomplete",
+              )
+          print(json.dumps({
+              "complementary_diagnostics": "completed",
+              "pmu_capability_probe": "completed",
+              "release_timing": "not-established-by-this-step",
+          }))
+          PY
+      - name: Create ephemeral non-production technical signing identity
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONNOUSERSITE: '1'
+          PYTHONPATH: src
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          from scripts import release_signing as signing
+          from vcb_kem._trusted_directory import create_trusted_directory
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "native-linux-acceptance"
+          identity = root / "local-technical-signing"
+          identity.mkdir(mode=0o700)
+          private_key = identity / "private-key.pem"
+          public_key = identity / "public-key.der"
+          subprocess.run(
+              ["openssl", "genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:2048", "-out", str(private_key)],
+              check=True,
+              capture_output=True,
+              timeout=60,
+          )
+          subprocess.run(
+              ["openssl", "pkey", "-in", str(private_key), "-pubout", "-outform", "DER", "-out", str(public_key)],
+              check=True,
+              capture_output=True,
+              timeout=60,
+          )
+          private_key.chmod(0o600)
+          trust_directory = create_trusted_directory(identity / "trust")
+          trust_path = trust_directory / "release-keys.json"
+          key_id = "ci-local-technical-nonproduction"
+          trust_path.write_bytes(signing.canonical_json({
+              "schema": signing.TRUST_SCHEMA,
+              "keys": {
+                  key_id: {
+                      "algorithm": signing.ALGORITHM,
+                      "public_key_spki_der_base64": base64.b64encode(public_key.read_bytes()).decode("ascii"),
+                  },
+              },
+          }))
+          trust_path.chmod(0o400)
+          metadata = {
+              "schema": "vcb-kem-ci-local-technical-identity-v1",
+              "key_id": key_id,
+              "ephemeral": True,
+              "production_trust_root": False,
+              "production_release_identity": False,
+          }
+          (root / "signing-identity.json").write_text(
+              json.dumps(metadata, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+          )
+          PY
+      - name: Run full non-build-only local release verification
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONNOUSERSITE: '1'
+          VCB_RELEASE_SIGNING_KEY: ${{ runner.temp }}/native-linux-acceptance/local-technical-signing/private-key.pem
+          VCB_RELEASE_SIGNING_KEY_ID: ci-local-technical-nonproduction
+          VCB_RELEASE_TRUST_ANCHOR: ${{ runner.temp }}/native-linux-acceptance/local-technical-signing/trust/release-keys.json
+          VCB_RELEASE_OPENSSL: openssl
+        run: |
+          set -o pipefail
+          python3 scripts/build.py --output-root "$RUNNER_TEMP/native-linux-acceptance/release" | tee "$RUNNER_TEMP/native-linux-acceptance/build-result.json"
+      - name: Read back authenticated release with run_release self-test
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONNOUSERSITE: '1'
+          VCB_RELEASE_TRUST_ANCHOR: ${{ runner.temp }}/native-linux-acceptance/local-technical-signing/trust/release-keys.json
+        run: |
+          set -o pipefail
+          python3 scripts/run_release.py --output-root "$RUNNER_TEMP/native-linux-acceptance/release" self-test | tee "$RUNNER_TEMP/native-linux-acceptance/run-release-self-test.txt"
+      - name: Verify complete local technical acceptance evidence
+        shell: bash
+        env:
+          EXPECTED_RUN_ID: ${{ github.run_id }}
+          EXPECTED_RUN_ATTEMPT: ${{ github.run_attempt }}
+          EXPECTED_REPOSITORY: ${{ github.repository }}
+          EXPECTED_COMMIT: ${{ github.sha }}
+          EXPECTED_WORKFLOW: ${{ github.workflow }}
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONNOUSERSITE: '1'
+          PYTHONPATH: src
+          VCB_RELEASE_TRUST_ANCHOR: ${{ runner.temp }}/native-linux-acceptance/local-technical-signing/trust/release-keys.json
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path, PurePosixPath
+          import subprocess
+
+          from analysis.release_timing import expected_record_count, validate_release_report
+          from scripts import evidence
+          from scripts.release import pointer_path, verify_release
+
+          def require(condition, message):
+              if not condition:
+                  raise RuntimeError(message)
+
+          def load(path):
+              require(path.is_file(), f"required local technical acceptance evidence is missing: {path}")
+              return json.loads(path.read_text(encoding="utf-8"))
+
+          def sha256(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "native-linux-acceptance"
+          require(
+              subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == os.environ["EXPECTED_COMMIT"],
+              "checked-out source differs from the current run commit",
+          )
+          build = load(root / "build-result.json")
+          require(
+              build.get("schema") == "vcb-build-result-v1"
+              and build.get("build_only") is False
+              and build.get("release_published") is True
+              and build.get("launcher_self_test") is True,
+              "the non-build-only local release build did not complete",
+          )
+          release_root = (root / "release").resolve(strict=True)
+          release_directory = Path(build["release_directory"]).resolve(strict=True)
+          require(
+              release_directory.is_relative_to(release_root / "releases")
+              and release_directory.is_dir(),
+              "local release directory escapes its temporary release root",
+          )
+          manifest_path = Path(build["manifest"]).resolve(strict=True)
+          archive = Path(build["archive"]).resolve(strict=True)
+          require(
+              manifest_path == release_directory / "release-manifest.json"
+              and archive == release_directory / "vcb-kem.pyz"
+              and manifest_path.is_file()
+              and archive.is_file(),
+              "local release result paths are inconsistent",
+          )
+          manifest = load(manifest_path)
+          require(
+              build.get("manifest_sha256") == sha256(manifest_path)
+              and build.get("application_sha256") == sha256(archive)
+              and manifest.get("schema") == "vcb-release-manifest-v1"
+              and manifest.get("status") == "verified-local-build",
+              "local release manifest or archive binding failed",
+          )
+          context = manifest.get("evidence_context")
+          require(
+              isinstance(context, dict)
+              and context.get("run_id") == build.get("run_id")
+              and evidence.context_sha256(context) == build.get("evidence_context_sha256"),
+              "local release v2 evidence context differs from its build result",
+          )
+          target = manifest.get("target", {})
+          require(
+              target.get("cache_tag") == "cpython-314"
+              and target.get("platform", "").startswith("linux")
+              and target.get("machine") == "x86_64"
+              and target.get("gil_disabled") is False,
+              "local technical acceptance is outside the CPython 3.14 Linux x86_64 default-GIL scope",
+          )
+          checks = manifest.get("checks", {})
+          for name in (*evidence.RELEASE_CHECKS, "source_snapshot"):
+              require(checks.get(name, {}).get("passed") is True, f"required local release check failed: {name}")
+          require(
+              type(checks["tests"].get("tests")) is int and checks["tests"]["tests"] > 0,
+              "local release did not run any unit tests",
+          )
+          evidence.validate_candidate(
+              release_directory,
+              checks,
+              False,
+              expected_context=context,
+          )
+
+          snapshot = load(release_directory / evidence.SOURCE_SNAPSHOT_PATH)
+          files = snapshot.get("files")
+          require(isinstance(files, dict) and files, "local release source snapshot is empty")
+          source_root = Path.cwd().resolve()
+          for name, expected_hash in files.items():
+              relative = PurePosixPath(name)
+              require(
+                  name == relative.as_posix() and not relative.is_absolute() and ".." not in relative.parts,
+                  f"unsafe source snapshot path: {name!r}",
+              )
+              source_path = source_root.joinpath(*relative.parts)
+              require(
+                  source_path.is_file() and not source_path.is_symlink() and sha256(source_path) == expected_hash,
+                  f"local release source differs from the current run checkout: {name}",
+              )
+
+          cycles_path = release_directory / evidence.REPORT_PATHS["cycle_measurements"]
+          cycles = load(cycles_path)
+          parameters = cycles.get("parameters", {})
+          require(
+              cycles.get("schema") == "vcb-release-cpu-cycles-v2"
+              and cycles.get("mode") == "release-measurement"
+              and parameters.get("iterations_per_bch_and_decaps_category") == 128
+              and parameters.get("lifecycle_iterations_per_operation") == 16
+              and type(parameters.get("permutations_per_comparison")) is int
+              and parameters["permutations_per_comparison"] >= 4000
+              and type(parameters.get("bootstrap_resamples_per_comparison")) is int
+              and parameters["bootstrap_resamples_per_comparison"] >= 2000
+              and parameters.get("corpus_key_count") == 2
+              and parameters.get("corpus_messages_per_key") == 1,
+              "full v2 release timing parameters are missing or reduced",
+          )
+          expected_records = expected_record_count(128, 16, 2, 1)
+          timing = validate_release_report(
+              cycles,
+              iterations=128,
+              lifecycle_iterations=16,
+              key_count=2,
+              messages_per_key=1,
+          )
+          require(
+              timing.get("schema") == "vcb-release-cpu-cycles-v2"
+              and timing.get("records") == expected_records
+              and parameters.get("expected_records") == expected_records
+              and cycles.get("archive", {}).get("sha256") == sha256(archive),
+              "full v2 release timing records or published archive binding are incomplete",
+          )
+          counter = cycles.get("counter", {})
+          counter_metadata = counter.get("counter", {})
+          counter_validation = counter.get("validation", {})
+          require(
+              counter.get("counter_closed") is True
+              and counter.get("affinity_restored") is True
+              and counter.get("actual_target_cpu") is not None
+              and counter_metadata.get("units") == "core_cycles"
+              and counter_metadata.get("raw_unscaled") is True
+              and counter_metadata.get("tsc_substitute") is False
+              and counter_validation.get("nondecreasing_observed") is True
+              and type(counter_validation.get("successful_reads")) is int
+              and counter_validation["successful_reads"] > 0,
+              "release timing lacks a completed real PMU core-cycle measurement",
+          )
+
+          verified_archive, verified_manifest = verify_release(pointer_path(release_root), release_root)
+          require(
+              verified_archive == archive and verified_manifest == manifest,
+              "authenticated readback selected a different local release",
+          )
+          self_test_log = root / "run-release-self-test.txt"
+          require(
+              self_test_log.is_file()
+              and "research KEM self-test passed; not a security validation" in self_test_log.read_text(encoding="utf-8"),
+              "run_release.py self-test readback evidence is missing or incomplete",
+          )
+
+          acceptance = {
+              "schema": "vcb-kem-ci-local-technical-acceptance-v1",
+              "kind": "local-technical-release-acceptance",
+              "status": "passed",
+              "local_technical_acceptance_passed": True,
+              "local_technical_publication": True,
+              "production_release_acceptance_passed": False,
+              "production_release_published": False,
+              "production_trust_root": False,
+              "scope": "cpython-3.14-linux-x86_64-default-gil-local-technical-only",
+              "run": {
+                  "run_id": os.environ["EXPECTED_RUN_ID"],
+                  "run_attempt": os.environ["EXPECTED_RUN_ATTEMPT"],
+                  "repository": os.environ["EXPECTED_REPOSITORY"],
+                  "commit": os.environ["EXPECTED_COMMIT"],
+                  "workflow": os.environ["EXPECTED_WORKFLOW"],
+              },
+              "signing": {
+                  "key_id": "ci-local-technical-nonproduction",
+                  "ephemeral": True,
+                  "production_trust_root": False,
+              },
+              "evidence": {
+                  "release_id": manifest.get("release_id"),
+                  "evidence_context_sha256": evidence.context_sha256(context),
+                  "manifest_sha256": sha256(manifest_path),
+                  "archive_sha256": sha256(archive),
+                  "cpu_cycles_sha256": sha256(cycles_path),
+                  "cpu_cycles_schema": cycles["schema"],
+                  "cpu_cycles_records": timing["records"],
+                  "diagnostics_summary_sha256": sha256(root / "diagnostics" / "summary.json"),
+                  "run_release_self_test_sha256": sha256(self_test_log),
+              },
+              "not_covered": [
+                  "production release trust or deployment approval",
+                  "macOS release acceptance",
+                  "Linux Arm64 release acceptance",
+                  "free-threaded release acceptance",
+              ],
+              "security_claims": {
+                  "complete_constant_time_proof": False,
+                  "complete_memory_safety_proof": False,
+                  "secret_erasure_proof": False,
+              },
+          }
+          output = root / "acceptance.json"
+          output.write_text(json.dumps(acceptance, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          print(json.dumps({
+              "local_technical_acceptance": "passed",
+              "production_release_acceptance": "not-claimed",
+              "cpu_cycles_records": timing["records"],
+          }))
+          PY
+      - name: Upload local technical acceptance evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: native-linux-x86_64-local-technical-acceptance
+          path: |
+            ${{ runner.temp }}/native-linux-acceptance/acceptance.json
+            ${{ runner.temp }}/native-linux-acceptance/build-result.json
+            ${{ runner.temp }}/native-linux-acceptance/signing-identity.json
+            ${{ runner.temp }}/native-linux-acceptance/run-release-self-test.txt
+            ${{ runner.temp }}/native-linux-acceptance/release/current-*.json
+            ${{ runner.temp }}/native-linux-acceptance/release/launcher-self-test-*.txt
+            ${{ runner.temp }}/native-linux-acceptance/release/releases/
+            ${{ runner.temp }}/native-linux-acceptance/release/vcb-kem.pyz
+          if-no-files-found: error

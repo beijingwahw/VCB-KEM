@@ -1,0 +1,156 @@
+{
+  "schema": "vcb-v5-path-contract-v1",
+  "runs": {
+    "windows-msvc": {
+      "csv_sha256": "90015516840660253bd43569cefb8d3a7e7aca797da2813558bce1bc1e8d40cf",
+      "report_sha256": "8e65280b6d6e8b70af9236b3bd1911c79034035a1caf590ee621fd879a89717f",
+      "native_sha256": {
+        "pke": "2cf0c516bbfb18849a1993da3659becbc9328126afc84d494e7cf6662d1707ca",
+        "bch": "273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064"
+      },
+      "interpreter_sha256": "434b361fe0c5960d404974feed493db47f2603a1ace2574312104fbed0182c6f",
+      "statistics": {
+        "encaps": {
+          "count": 128,
+          "minimum_ns": 559100,
+          "sum_ns": 76309500,
+          "maximum_ns": 1462100,
+          "mean_ns": 596167.96875,
+          "median_ns": 575600.0
+        },
+        "decaps": {
+          "count": 128,
+          "minimum_ns": 4116900,
+          "sum_ns": 548159400,
+          "maximum_ns": 4944600,
+          "mean_ns": 4282495.3125,
+          "median_ns": 4227600.0
+        },
+        "decaps_from_seed": {
+          "count": 128,
+          "minimum_ns": 6876800,
+          "sum_ns": 927817500,
+          "maximum_ns": 8952400,
+          "mean_ns": 7248574.21875,
+          "median_ns": 7147550.0
+        },
+        "encaps_deterministic": {
+          "count": 128,
+          "minimum_ns": 558000,
+          "sum_ns": 75571800,
+          "maximum_ns": 1168700,
+          "mean_ns": 590404.6875,
+          "median_ns": 575300.0
+        }
+      },
+      "mismatches": {
+        "encaps": 0,
+        "decaps": 0,
+        "decaps_from_seed": 0,
+        "encaps_deterministic": 0
+      }
+    },
+    "linux-gcc": {
+      "csv_sha256": "bffaefa6e59eba6a7586d4b29f0e9f737abe38c9e7b02dc4c44409d8b6334846",
+      "report_sha256": "b64bf21269c74191dabb7fe585a2c5796e46f93c5ac18a675dc651a4624824c1",
+      "native_sha256": {
+        "pke": "6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7",
+        "bch": "d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a"
+      },
+      "interpreter_sha256": "9bcfc06e5c3b277ce2124d33d29fb2268381568b9792e01e72a1f6a40a6a7a3a",
+      "statistics": {
+        "encaps": {
+          "count": 128,
+          "minimum_ns": 615600,
+          "sum_ns": 82739046,
+          "maximum_ns": 1474200,
+          "mean_ns": 646398.796875,
+          "median_ns": 629316.5
+        },
+        "decaps": {
+          "count": 128,
+          "minimum_ns": 3933936,
+          "sum_ns": 526104571,
+          "maximum_ns": 4675559,
+          "mean_ns": 4110191.9609375,
+          "median_ns": 4073301.0
+        },
+        "decaps_from_seed": {
+          "count": 128,
+          "minimum_ns": 7074503,
+          "sum_ns": 932959352,
+          "maximum_ns": 8140875,
+          "mean_ns": 7288744.9375,
+          "median_ns": 7239463.0
+        },
+        "encaps_deterministic": {
+          "count": 128,
+          "minimum_ns": 615389,
+          "sum_ns": 83684059,
+          "maximum_ns": 1856457,
+          "mean_ns": 653781.7109375,
+          "median_ns": 629729.0
+        }
+      },
+      "mismatches": {
+        "encaps": 0,
+        "decaps": 0,
+        "decaps_from_seed": 0,
+        "encaps_deterministic": 0
+      }
+    },
+    "linux-clang": {
+      "csv_sha256": "4c6aace88bfd9af4e77ad1f17177a196690022271da509264b7b1fa2d1c05c12",
+      "report_sha256": "fcea938e35fb825f368be914119a1e8dfca5e121b101b2475a012c1a91a8ba16",
+      "native_sha256": {
+        "pke": "a52325072c995b1e31ebd006aed6059f8f58408b9c47a314276225f40219742a",
+        "bch": "382f9dc7f5ec843b92e88c4c22022f4952a77317b4533b7f5950db3c7d5ac83d"
+      },
+      "interpreter_sha256": "9bcfc06e5c3b277ce2124d33d29fb2268381568b9792e01e72a1f6a40a6a7a3a",
+      "statistics": {
+        "encaps": {
+          "count": 128,
+          "minimum_ns": 599661,
+          "sum_ns": 81304358,
+          "maximum_ns": 965113,
+          "mean_ns": 635190.296875,
+          "median_ns": 617628.5
+        },
+        "decaps": {
+          "count": 128,
+          "minimum_ns": 4051589,
+          "sum_ns": 544483391,
+          "maximum_ns": 5854008,
+          "mean_ns": 4253776.4921875,
+          "median_ns": 4167919.0
+        },
+        "decaps_from_seed": {
+          "count": 128,
+          "minimum_ns": 6487662,
+          "sum_ns": 867544344,
+          "maximum_ns": 9424908,
+          "mean_ns": 6777690.1875,
+          "median_ns": 6657005.5
+        },
+        "encaps_deterministic": {
+          "count": 128,
+          "minimum_ns": 598659,
+          "sum_ns": 81246988,
+          "maximum_ns": 1021251,
+          "mean_ns": 634742.09375,
+          "median_ns": 619665.5
+        }
+      },
+      "mismatches": {
+        "encaps": 0,
+        "decaps": 0,
+        "decaps_from_seed": 0,
+        "encaps_deterministic": 0
+      }
+    }
+  },
+  "calls": 1536,
+  "verifier_sha256": "c2908dcb3eae95819badb490bef118ad7ff0dafceb5edf9f3777e29f3c72dfdb",
+  "formal_sha256": "8876a80e814d057ca9b3276e6f2dac002b992b01b805d2ac10a3debd87c7338f",
+  "scope": "Wall-clock performance of successful v0.5 test calls. No leakage inference or security premise."
+}

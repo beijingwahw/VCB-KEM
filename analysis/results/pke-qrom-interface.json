@@ -1,0 +1,70 @@
+{
+  "schema": "vcb-pke-qrom-interface-witness-v1",
+  "formal_interface": "VCB.Interface.Wrapper",
+  "status": "deterministic runtime witness",
+  "vectors": [
+    {
+      "index": 0,
+      "message_sha256": "69c55c9002eb8c7a4e75d0b49629c4cf83d12cfb56670a8cd6e2db1491a996c4",
+      "ciphertext_sha256": "3ee554998e8c39d61aa034afcea03b776e6c8b43a1757ac3dc8da068ab9f615c",
+      "valid_key_sha256": "86ea0786b97be2ec46b08bcbbc91270cb286a55b3223e42e5b6ad48ae91c2557",
+      "tampered_ciphertext_sha256": "957f2b1067d4a5c9109cbe71a5dc90bd82c60501250a08c28b25883498650e1f",
+      "valid_match": true,
+      "reject_match": true
+    },
+    {
+      "index": 1,
+      "message_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "ciphertext_sha256": "d95f43ed5c93de6a860abad75db83bd2b7879c63b48982507f7e151bbe3f2f07",
+      "valid_key_sha256": "2a3b316c2ad749d4033bed25c4205b3e50003e525e4ab0fead2948aa2086891b",
+      "tampered_ciphertext_sha256": "9812c7522723391167b57e8c76ac01e94621a64da24ab0e4c60401d930165ce1",
+      "valid_match": true,
+      "reject_match": true
+    },
+    {
+      "index": 2,
+      "message_sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "ciphertext_sha256": "d6f4d874848e35b57285481c2ae8b6ba57c4204d1ba49eb0303a254ce4a891f9",
+      "valid_key_sha256": "30bb7c25e08343b8b15313d10f8cb67b3f2550c3c137afd64c634b3e85b42530",
+      "tampered_ciphertext_sha256": "c5020efb3bbb985895cd09853925d6b062b39298b4843a6bc5f1587abaa36e64",
+      "valid_match": true,
+      "reject_match": true
+    },
+    {
+      "index": 3,
+      "message_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "ciphertext_sha256": "ec7c8ab054467bf552305f770e992d02856561e3d792686e0943553a86941912",
+      "valid_key_sha256": "5f79fb0fee101220aec08e6f95c72b89b762b777911d22db4e912e3f95ed1ce2",
+      "tampered_ciphertext_sha256": "902884ae6154b47224d5c42893c2f12e3743de6892e79ff02033833d2ea8a558",
+      "valid_match": true,
+      "reject_match": true
+    }
+  ],
+  "counts": {
+    "valid": 4,
+    "tampered": 4
+  },
+  "sources": {
+    "wrapper": {
+      "path": "src/vcb_kem/pure_public_v5.py",
+      "sha256": "6cebcbde820a16b609750069a0853f9fff34102a94135bf69b7672c55a701cec"
+    },
+    "pke": {
+      "path": "src/vcb_kem/pke.py",
+      "sha256": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0"
+    },
+    "randomness": {
+      "path": "src/vcb_kem/randomness.py",
+      "sha256": "dba503843ed0164d0c16657aca1796c5a7a75c304b876e83e5a9c59e9247727b"
+    },
+    "native_pke": {
+      "path": "src/vcb_kem/_pke_native.c",
+      "sha256": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e"
+    },
+    "interface_lean": {
+      "path": "formal/PKEInterface.lean",
+      "sha256": "66468bb21c057f7b5be42027d176b24ade850b81f17cf696459e5be61383ff3b"
+    }
+  },
+  "statement": "The typed equations are universally composed in Lean. These vectors bind the current Python/native implementation and do not establish whole-program equivalence for every input."
+}

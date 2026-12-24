@@ -1,0 +1,68 @@
+{
+  "schema": "vcb-real-fixed-shake-sampler-crosscheck-v1",
+  "checker_sha256": "cd728f63988e56a1644d5815978a049ea89b7d34b308575995f26cf8a916bf0f",
+  "targets": {
+    "windows-msvc": {
+      "schema": "vcb-real-fixed-shake-sampler-crosscheck-v1",
+      "checker_sha256": "cd728f63988e56a1644d5815978a049ea89b7d34b308575995f26cf8a916bf0f",
+      "target": "windows-msvc",
+      "seed_count": 4,
+      "matrix_positions": 64,
+      "coefficients": 16384,
+      "record_bytes": 32896,
+      "count_min": 147,
+      "count_max": 167,
+      "count_sum": 10113,
+      "input_sha256": "6b23a71bc3d064a8970affbd766f623e5efd556ae81a857cfd701e5215074816",
+      "record_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
+      "checks": [
+        "native C output",
+        "Python hashlib SHAKE256",
+        "stopping group",
+        "all coefficients"
+      ]
+    },
+    "linux-gcc": {
+      "schema": "vcb-real-fixed-shake-sampler-crosscheck-v1",
+      "checker_sha256": "cd728f63988e56a1644d5815978a049ea89b7d34b308575995f26cf8a916bf0f",
+      "target": "linux-gcc",
+      "seed_count": 4,
+      "matrix_positions": 64,
+      "coefficients": 16384,
+      "record_bytes": 32896,
+      "count_min": 147,
+      "count_max": 167,
+      "count_sum": 10113,
+      "input_sha256": "6b23a71bc3d064a8970affbd766f623e5efd556ae81a857cfd701e5215074816",
+      "record_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
+      "checks": [
+        "native C output",
+        "Python hashlib SHAKE256",
+        "stopping group",
+        "all coefficients"
+      ]
+    },
+    "linux-clang": {
+      "schema": "vcb-real-fixed-shake-sampler-crosscheck-v1",
+      "checker_sha256": "cd728f63988e56a1644d5815978a049ea89b7d34b308575995f26cf8a916bf0f",
+      "target": "linux-clang",
+      "seed_count": 4,
+      "matrix_positions": 64,
+      "coefficients": 16384,
+      "record_bytes": 32896,
+      "count_min": 147,
+      "count_max": 167,
+      "count_sum": 10113,
+      "input_sha256": "6b23a71bc3d064a8970affbd766f623e5efd556ae81a857cfd701e5215074816",
+      "record_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
+      "checks": [
+        "native C output",
+        "Python hashlib SHAKE256",
+        "stopping group",
+        "all coefficients"
+      ]
+    }
+  },
+  "common_record_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
+  "all_targets_equal": true
+}

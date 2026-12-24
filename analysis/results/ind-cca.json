@@ -1,0 +1,139 @@
+{
+  "status": "Archived calculation only. The original query totals do not cover coherent uncomputation. See docs/qrom.md.",
+  "scope": "Local technical assessment only; not an independent production audit.",
+  "advantage_convention": "absolute Pr[win]-1/2; bounds at or above 0.5 are vacuous",
+  "selector_correctness": {
+    "log2": -342.0,
+    "meaning": "Ideal-sampling upper bound on E_key[max_message Pr_randomness[decryption_failure]].",
+    "certificate": "analysis/results/correctness-v04.json",
+    "certificate_replayed": true,
+    "historical_norm_envelope_log2": -159.98181945762246,
+    "established": true
+  },
+  "fixed_message_reference": {
+    "log2": -142.993144704755,
+    "meaning": "Historical fixed-message reference only; not the FO correctness input."
+  },
+  "current_verified": {
+    "assumptions": "Only the trivial epsilon_CPA<=1/2 is used for a numerical conclusion; MLWE and seed-query inputs must be supplied for any conditional evaluation.",
+    "evaluation": {
+      "delta_log2": -342.0,
+      "epsilon_cpa_log2": -1.0,
+      "query_inputs": {
+        "q_g": 0,
+        "q_h": 0,
+        "q_j": 0,
+        "q_d": 0,
+        "q_rs": 0,
+        "q_x": 0
+      },
+      "total_queries": {
+        "Q_G": 2,
+        "Q_H": 1,
+        "Q_J": 0,
+        "Q_rs": 2,
+        "Q_X": 904
+      },
+      "rom_bound": {
+        "formula_status": [
+          "Historical classical specialization only. See docs/qrom.md."
+        ],
+        "reject_seed_term": 0.0,
+        "correctness_term": 2.6727647100921956e-51,
+        "ideal_cpa_input": 0.5,
+        "seed_collision_error": 5.181701133056667e-77,
+        "seed_o2h_error": 1.0638223874941702e-35,
+        "seed_error": 1.0638223874941702e-35,
+        "wire_cpa_input": 0.5,
+        "ow_cpa_input": 1.0,
+        "ow_convention": "Direct-message equality; no PCO correctness term is added.",
+        "ow_cpa_term": 6.0,
+        "bound": {
+          "value": 6.0,
+          "log2": 2.584962500721156,
+          "nontrivial_under_half_advantage_convention": false
+        }
+      },
+      "qrom_bound": {
+        "formula_status": "Historical only. The matched quantum query budget omits uncomputation. Use analysis/qrom.py.",
+        "reject_seed_term": 0.0,
+        "correctness_term": 2.6727647100921956e-51,
+        "ideal_cpa_input": 0.5,
+        "seed_collision_error": 5.181701133056667e-77,
+        "seed_o2h_error": 1.0638223874941702e-35,
+        "seed_error": 1.0638223874941702e-35,
+        "wire_cpa_input": 0.5,
+        "ow_cpa_input": 1.0,
+        "ow_convention": "Direct-message equality; no PCO correctness term is added.",
+        "ow_cpa_term": 6.0,
+        "bound": {
+          "value": 6.0,
+          "log2": 2.584962500721156,
+          "nontrivial_under_half_advantage_convention": false
+        }
+      }
+    },
+    "trivial_advantage_cap": 0.5
+  },
+  "conditional_example": {
+    "assumptions": "Hypothetical ideal epsilon_CPA=2^-128 with zero explicit queries; implicit KeyGen, challenge, and matched-simulation XOF budgets are included. The v0.4 correctness input uses the ideal-sampling certificate. No concrete CPA or CCA security level is established.",
+    "evaluation": {
+      "delta_log2": -342.0,
+      "epsilon_cpa_log2": -128.0,
+      "query_inputs": {
+        "q_g": 0,
+        "q_h": 0,
+        "q_j": 0,
+        "q_d": 0,
+        "q_rs": 0,
+        "q_x": 0
+      },
+      "total_queries": {
+        "Q_G": 2,
+        "Q_H": 1,
+        "Q_J": 0,
+        "Q_rs": 2,
+        "Q_X": 904
+      },
+      "rom_bound": {
+        "formula_status": [
+          "Historical classical specialization only. See docs/qrom.md."
+        ],
+        "reject_seed_term": 0.0,
+        "correctness_term": 2.6727647100921956e-51,
+        "ideal_cpa_input": 2.938735877055719e-39,
+        "seed_collision_error": 5.181701133056667e-77,
+        "seed_o2h_error": 1.0638223874941702e-35,
+        "seed_error": 1.0638223874941702e-35,
+        "wire_cpa_input": 1.0641162610818758e-35,
+        "ow_cpa_input": 2.1282325221637515e-35,
+        "ow_convention": "Direct-message equality; no PCO correctness term is added.",
+        "ow_cpa_term": 2.7679662353051755e-17,
+        "bound": {
+          "value": 2.7679662353051755e-17,
+          "log2": -55.00395126854075,
+          "nontrivial_under_half_advantage_convention": true
+        }
+      },
+      "qrom_bound": {
+        "formula_status": "Historical only. The matched quantum query budget omits uncomputation. Use analysis/qrom.py.",
+        "reject_seed_term": 0.0,
+        "correctness_term": 2.6727647100921956e-51,
+        "ideal_cpa_input": 2.938735877055719e-39,
+        "seed_collision_error": 5.181701133056667e-77,
+        "seed_o2h_error": 1.0638223874941702e-35,
+        "seed_error": 1.0638223874941702e-35,
+        "wire_cpa_input": 1.0641162610818758e-35,
+        "ow_cpa_input": 2.1282325221637515e-35,
+        "ow_convention": "Direct-message equality; no PCO correctness term is added.",
+        "ow_cpa_term": 2.7679662353051755e-17,
+        "bound": {
+          "value": 2.7679662353051755e-17,
+          "log2": -55.00395126854075,
+          "nontrivial_under_half_advantage_convention": true
+        }
+      }
+    }
+  },
+  "reproduction": "See docs/ind-cca.md for the historical calculation. Use analysis/qrom.py for the current theorem."
+}

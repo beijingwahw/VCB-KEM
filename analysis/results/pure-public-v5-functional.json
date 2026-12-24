@@ -1,0 +1,2702 @@
+{
+  "schema": "vcb-pure-public-v5-functional-v1",
+  "public_paths": {
+    "sha256": "6a6860a7ee237647b07b8d658c9a5ee154237e9b34ed24f7b6af85cc2eae042f",
+    "checked_axioms": {
+      "V5Paths.lean": {
+        "V5Paths.path_counts": [],
+        "V5Paths.call_count": [],
+        "V5Paths.timer_bounds": [],
+        "V5Paths.sample_sums": [],
+        "V5Paths.reference_matches": []
+      },
+      "V5Composition.lean": {
+        "Interface.selectBits_correct": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Interface.masked_equation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Interface.constructed_roundtrip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "XOF.framed_injective": [
+          "propext"
+        ],
+        "XOF.domains_disjoint": [
+          "Quot.sound",
+          "propext"
+        ],
+        "XOF.staged_distance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "XOF.staged_ind_cca": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.chain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.transitions_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.uniform_specialization": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.adaptive_staged": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "assignment_and_return_statements": {
+      "expand_seed": [
+        "return keygen_deterministic(seed[:32], seed[32:])"
+      ],
+      "keygen_deterministic": [
+        "ek, secret = pke.generate_key(d)",
+        "dk = secret + ek + _key_hash(ek) + z",
+        "return ek, dk"
+      ],
+      "encaps": [
+        "return encaps_deterministic(ek, secrets.token_bytes(MESSAGE_BYTES))"
+      ],
+      "encaps_deterministic": [
+        "coins = pke.derive_coins(_key_hash(ek), message)",
+        "ciphertext = pke.encrypt(ek, message, coins)",
+        "shared_key = _derive_key(message, ciphertext)",
+        "return ciphertext, shared_key"
+      ],
+      "decaps": [
+        "secret = dk[:SECRET_BYTES]",
+        "ek = dk[SECRET_BYTES:EK_HASH_OFFSET]",
+        "ek_hash = dk[EK_HASH_OFFSET:EK_HASH_OFFSET + 32]",
+        "z = dk[EK_HASH_OFFSET + 32:]",
+        "message = pke.decrypt(secret, ciphertext)",
+        "coins = pke.derive_coins(ek_hash, message)",
+        "regenerated = pke.encrypt(ek, message, coins)",
+        "match = int(hmac.compare_digest(regenerated, ciphertext))",
+        "valid = _derive_key(message, ciphertext)",
+        "reject = _reject(z, ciphertext)",
+        "return pke.select_key(valid, reject, match)"
+      ],
+      "decaps_from_seed": [
+        "_, dk = expand_seed(seed)",
+        "return decaps(dk, ciphertext)"
+      ]
+    },
+    "native_selector_byte_cases": 131072
+  },
+  "matrix_source": {
+    "expressions": {
+      "first": "(a.toNat ||| ((b.toNat &&& 15) <<< 8))",
+      "second": "((b.toNat >>> 4) ||| (c.toNat <<< 4))"
+    },
+    "lift_sha256": "6eb27a4b21ae8d82fac312f8e1a452524f01e32ba53eca4057d442573076ab93",
+    "scope": "Two fixed sampler templates, 8-bit input bytes and 12-bit candidates. Trusted source matching."
+  },
+  "keccak_round": {
+    "round_expression_sha256": "bcdbae8697f3ec631d59e34f53fca8aa5464529e7daed4291dc5fecd489b555d",
+    "checker_sha256": "14b4e92290942a57b8eecbafe4533c272b4c680f3cb1e123412562079230a98c",
+    "lanes": 25,
+    "rounds": 24,
+    "scope": "Symbolic 64-bit lane expressions on pinned C templates. Source matcher trusted."
+  },
+  "games": {
+    "checked_axioms": {
+      "V5Wire.lean": {
+        "V5Wire.packed_length": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "V5Wire.shift_first": [
+          "Quot.sound",
+          "propext"
+        ],
+        "V5Wire.shift_second": [
+          "Quot.sound",
+          "propext"
+        ],
+        "V5Wire.compression_refines": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Experiment.lean": {
+        "QGame.Joint.V5.dot_buffers": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.valid_step": [
+          "propext"
+        ],
+        "QGame.Joint.V5.reject_step": [
+          "propext"
+        ],
+        "QGame.Joint.V5.masked_view": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.ideal_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.xof_games": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Hybrids.lean": {
+        "QGame.Joint.V5.start_columns": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.end_columns": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.one_column": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.honest_star": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.atStar_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.uniform_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.cbd_bits": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.key_sample_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.joint_sample_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.column_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.adjacent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.before_joint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.after_joint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.bound_game_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.challenge_first": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.adaptive_fixed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.adaptive_seeded": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Codec.lean": {
+        "QGame.Joint.V5.store_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.runNTT_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.bufferedDot_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.readArray": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.readTable_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.noisyDot_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.makeKeys_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.makeRows_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.recover_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.sealWire_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Concrete.lean": {
+        "QGame.Joint.V5.stable_prefix": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.build_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.private_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.api_coins": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.api_view": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.concrete_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.api_adaptive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Replay.lean": {
+        "QGame.Joint.V5.observedBytes_eq": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5History.lean": {
+        "QGame.Joint.V5.record_size": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.record_same": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.mean_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.hit_rate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.win_range": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.until_hit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.coupled_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.pre_coupling": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.pre_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Dynamic.lean": {
+        "QGame.Joint.V5.split12": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.offer_take": [
+          "propext"
+        ],
+        "QGame.Joint.V5.scan_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.scan_cap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.triples_append": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.accepted_extends": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.enough_iff": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.matrix_at": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.stable_matrix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.aligned": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.grow_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.grow_terminates": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.grow_c_output": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Refresh.lean": {
+        "QGame.Joint.V5.work_mean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.only_coin": [
+          "propext"
+        ],
+        "QGame.Joint.V5.path_change": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.fresh_change": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.trade_twice": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.selected_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.refresh_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.seed_refresh": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.amp_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.path_energy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.lift_mean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.refreshed_upper": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Universal.lean": {
+        "QGame.Joint.V5.sample_coherent": [],
+        "QGame.Joint.V5.grow_later": [
+          "propext"
+        ],
+        "QGame.Joint.V5.grow_unique": [
+          "propext"
+        ],
+        "QGame.Joint.V5.common_round": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.generated_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.key_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.generated_exists": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.universal_api": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.grow_total": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Rejection.lean": {
+        "QGame.Joint.V5.uncons_mean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.candidate_mean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.uniform_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.prefix_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.rejection_law": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.completion_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.conditional_poly": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Seeded.lean": {
+        "QGame.Joint.V5.label_law": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.build_fixed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.realized_key": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.realized_program": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.label_success": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.sampled_success": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.stage_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.stage_change": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.stage_joint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.last5_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.split_mean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.mass_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.mass_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.reduced_mass": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.seeded_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5End.lean": {
+        "QGame.Joint.V5.api_game": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.dynamic_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.productive_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Keccak.lean": {
+        "Keccak.bits_ext": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.rot_bit": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.rotate_injective": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.theta_at": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.theta_parity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.twice": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.trivial_relation": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.theta_injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.rhoPi_injective": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.chi_bits": [],
+        "Keccak.chi_injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.iota_injective": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.save_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.round_injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.grid_freeze": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.step_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.steps_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.rounds_injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.permute_injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.returns": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Sponge.lean": {
+        "Keccak.byte_shift": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.short_block": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.squeeze_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.output_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.output_length": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.output_take": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.padding_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.zero_bytes": [
+          "propext"
+        ]
+      },
+      "V5Termination.lean": {
+        "QGame.Joint.V5.coherent_shake": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.aligned_return": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.good_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.pair_growth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.unbounded_accepted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.matrix_frame_size": [
+          "propext"
+        ],
+        "QGame.Joint.V5.all_seeds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.matrix_total": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Fixed.lean": {
+        "QGame.Joint.V5.success": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.key_success": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.least_success": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.same_key": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.fixed_program": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.fixed_api": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.fixed_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Cursor.lean": {
+        "Keccak.drain_short": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.drain_append": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.updates": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.finalized": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.next_correct": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.read_correct": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.requests_eq": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.incremental_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.matrix_chunks": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5CLanes.lean": {
+        "Keccak.C.address": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.start_view": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.safe_turn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.turn_eq": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.put_eq": [
+          "propext"
+        ],
+        "Keccak.C.split_run": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.theta_exec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.rho_exec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.chi_exec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.iota_exec": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.instruction_count": [
+          "propext"
+        ],
+        "Keccak.C.cRound_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.resume_round": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.cRounds_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.machine_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.machine_returns": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5CBlock.lean": {
+        "Keccak.C.octet_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.shifted": [
+          "propext"
+        ],
+        "Keccak.C.little_cons": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.mix_run": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.mix_lane": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.addresses": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.lane_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.zero_load": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.cInject_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.freeze_grid": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.permGrid_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.cFull_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.cDrain_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.cFinal_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.cByte_eq": [
+          "propext"
+        ],
+        "Keccak.C.read_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.cNext_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.cRead_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.cRequests_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.cIncremental_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Keccak.C.stream_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5ScanLoop.lean": {
+        "QGame.Joint.V5.Loop.push_take": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.next_values": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.before": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.complete": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.store16_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.begin_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.c_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.c_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5PythonLoop.lean": {
+        "QGame.Joint.V5.Loop.byte_get": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.python_read": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.double_size": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.python_refill": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.python_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.first_exists": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.stopped": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.earlier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5LoopGame.lean": {
+        "QGame.Joint.V5.Loop.frame": [
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.frame_short": [
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.count_first": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.readback": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.row_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.refill_exists": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.loops_agree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.matrix_agree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.enough_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.matrix_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.matrix_grow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.cHash_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.xof_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.keys_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.programs_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.loop_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Uniform.lean": {
+        "QGame.Joint.V5.Loop.period_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.aligned_triple": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.accepted_by_period": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.sufficient_limit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.key_limit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.firstRound_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.count_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.refills_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.uniform_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Packed.lean": {
+        "QGame.Joint.V5.Loop.packed_next": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.packed_read": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.packed_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.packed_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Adaptive.lean": {
+        "QGame.Joint.V5.Loop.prior_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.decoded": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.clean_coupled": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.prefix_point": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.prefix_additive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.table_cost_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.excess_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.mass_excess": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.ideal_pre_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.prefix_sampled": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.joint_gap_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.adaptive_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.combined_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5ConcreteClosure.lean": {
+        "QGame.Joint.V5.Loop.program_reply": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.program_view": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.program_win": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.wire_install": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.program_install": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.concrete_functional_closure": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.program_game": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.programs_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Binary.lean": {
+        "QGame.Joint.V5.Loop.Binary.exact_read": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.wrong_length": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.series_write": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.series_width": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.bytes_succ": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.nat_cons": [
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.uint_mod": [],
+        "QGame.Joint.V5.Loop.Binary.read_write_nat": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.write_read_nat": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.nat_fits": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.octets_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.pair_consume": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.pair_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.indexed_push": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.batch_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.columns_write": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.columns_width": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.columns_read": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5ByteAPI.lean": {
+        "QGame.Joint.V5.Loop.Binary.field_widths": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.read_put": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.public_layout": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.private_layout": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.hash_layout": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.checked_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.checked_layout": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.expand_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.compare_bytes": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.send_api": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.selected": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.installed_api": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.receive_api": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.receive_native": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.all_inputs": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.loaded_key": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.compact_api": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.cache_matrix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5ByteGame.lean": {
+        "QGame.Joint.V5.Loop.Binary.full_octets": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.seed_bijection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.message_bijection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.transmit_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.challenge_ok": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.reply_ok": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.challenge_total": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.reply_total": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.oracle_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.get_success": [],
+        "QGame.Joint.V5.Loop.Binary.play_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.reindex": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.insert_tapes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.byte_game_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.byte_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5RowFailure.lean": {
+        "QGame.Joint.V5.Loop.Binary.fresh_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.average_rows": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.cap_product": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.average_cap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.table_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.row_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Validation.lean": {
+        "QGame.Joint.V5.Loop.Binary.at_list": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.widen_nat": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.words_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.both_fit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.mark_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.loads_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.sticky": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.run_add": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.fetch_move": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.run_move": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.mem_drop": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.valid_add": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.pair_shape": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.drop_read": [],
+        "QGame.Joint.V5.Loop.Binary.prod_shape": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.via_shape": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.series_shape": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.buffered_shape": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.native_shape": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.valid_columns": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.read_extent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.checked_extent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.index_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5KeyMemory.lean": {
+        "QGame.Joint.V5.Loop.Binary.series_prefix": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.pair_position": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.pair_values": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.unpack_value": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.load_table": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.native_read": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.validated_loads": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Accumulator.lean": {
+        "QGame.Joint.V5.Loop.Binary.register12": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.pop_first": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.pop_second": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.walk_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.walk_short": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.walk_state": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.py_valid": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.walk_entry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.collect_eq": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.collect_start": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.table_indices": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.c_decision": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.independent_reads": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.python_read": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5Slices.lean": {
+        "QGame.Joint.V5.Loop.Binary.read_slice": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.reader_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.vector_read": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.public_read": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.private_fields": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.byte_cache": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.private_read": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.send_via": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.receive_via": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.seed_via": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.decoder_equivalence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5DecodedGame.lean": {
+        "QGame.Joint.V5.Loop.Binary.challenge_same": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.reply_same": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.decoded_total": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.decoded_play": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.decoded_game": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.decoded_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "V5KeySource.lean": {
+        "QGame.Joint.V5.Loop.Binary.recognized_part": [
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.Binary.extract_reader_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "replay_sha256": "54895236979a35a66741f916939c7619df898438fdd384e91e59332596915e40",
+    "reference_mass": "VCB.QGame.Joint.V5.reduced_mass",
+    "coin_row_loss": "8*q^2/2^256",
+    "prefix_loss": "pre/2^256 + fixedError",
+    "adaptive_route": {
+      "bound": "VCB.QGame.Joint.V5.Loop.programs_bound",
+      "functional": "VCB.QGame.Joint.V5.Loop.concrete_functional_closure",
+      "prefix_loss": "pre/2^256",
+      "failure": "tableCost",
+      "mlwe": "max 0 (stage 0 - last5)",
+      "fixed_functions": "jointGap",
+      "stages": [
+        "prefixIdeal",
+        "sampling",
+        "setValid",
+        "setReject",
+        "install"
+      ],
+      "comparison": "min total5 (jointGap + idealBudget)"
+    },
+    "dynamic_matrix": {
+      "input_sha256": "0b2ade6c336515e17cb2130f3c605d127edb6c34bf533b470847df48dee591cb",
+      "output_sha256": "ee2344d106a1d55ae9ed3c617f3959dc0107e874dcdb53313ce8f1241f48b79e",
+      "c_kernel_sha256": "379d0a1897fd8c312789cc939392e917e842b7d9951d1643523f716d62eed945",
+      "runner_sha256": "e674d5c6cfebc1191b783173a30df65683c75c5d7a1b3bf62299b15f922dd7cf",
+      "c_triples": [
+        128,
+        129,
+        129,
+        130,
+        255,
+        256,
+        256,
+        257,
+        257,
+        384,
+        384,
+        512,
+        512,
+        513,
+        640,
+        1024
+      ],
+      "python_prefix_bytes": [
+        [
+          768
+        ],
+        [
+          768
+        ],
+        [
+          768
+        ],
+        [
+          768
+        ],
+        [
+          768
+        ],
+        [
+          768
+        ],
+        [
+          768
+        ],
+        [
+          768,
+          1536
+        ],
+        [
+          768,
+          1536
+        ],
+        [
+          768,
+          1536
+        ],
+        [
+          768,
+          1536
+        ],
+        [
+          768,
+          1536
+        ],
+        [
+          768,
+          1536
+        ],
+        [
+          768,
+          1536,
+          3072
+        ],
+        [
+          768,
+          1536,
+          3072
+        ],
+        [
+          768,
+          1536,
+          3072
+        ]
+      ],
+      "coefficients": 4096,
+      "scope": "Extracted matrix loop with a supplied byte source. No inference about SHAKE."
+    },
+    "fixed_sponge": {
+      "algorithm": "SHA3-256 + SHAKE256",
+      "lean_input_sha256": "7cfdf2ebbc6e555cbc7e101a4f4db2713eeb999c3db0fe83e615da5e01da1f36",
+      "kernel_sha256": "5f6661e7d4c4dfd33303a87861379e217e90cb0586cea18967ddaaa5e62dfca5",
+      "output_sha256": "fc3a830a50e47fe03c28a7d83335b350d35eaa93a79f3312aa01c3a0388ad245",
+      "game_frames": 883,
+      "boundary_frames": 55,
+      "output_bytes": 75267,
+      "scope": "Public frames only. No digest bytes supplied to Lean. No security-distance claim."
+    },
+    "lane_trace": {
+      "states": 4,
+      "rounds": 24,
+      "instructions": 159,
+      "written_words": 15264,
+      "tape_sha256": "b9830e30894999eecde206d5616748a2af6f21e647c48ad5cd98b0f7cebd225e",
+      "output_sha256": "a0a1fc0a3b5e23f6f172ae69f324534bd18daf02859c392556e556c6db108680",
+      "runner_sha256": "bb997ab80c85e25c420da30481449eb2884f01b1e723a903e68d7b034f077b72",
+      "input_sha256": "1d69adcd6094e2483dc2c8349161364101ac96398daf3bfed3da2fa6026c93a1",
+      "scope": "Pinned C round and typed Lean operations"
+    },
+    "real_sampler": {
+      "schema": "vcb-real-fixed-shake-sampler-crosscheck-v1",
+      "checker_sha256": "cd728f63988e56a1644d5815978a049ea89b7d34b308575995f26cf8a916bf0f",
+      "targets": {
+        "windows-msvc": {
+          "schema": "vcb-real-fixed-shake-sampler-crosscheck-v1",
+          "checker_sha256": "cd728f63988e56a1644d5815978a049ea89b7d34b308575995f26cf8a916bf0f",
+          "target": "windows-msvc",
+          "seed_count": 4,
+          "matrix_positions": 64,
+          "coefficients": 16384,
+          "record_bytes": 32896,
+          "count_min": 147,
+          "count_max": 167,
+          "count_sum": 10113,
+          "input_sha256": "6b23a71bc3d064a8970affbd766f623e5efd556ae81a857cfd701e5215074816",
+          "record_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
+          "checks": [
+            "native C output",
+            "Python hashlib SHAKE256",
+            "stopping group",
+            "all coefficients"
+          ]
+        },
+        "linux-gcc": {
+          "schema": "vcb-real-fixed-shake-sampler-crosscheck-v1",
+          "checker_sha256": "cd728f63988e56a1644d5815978a049ea89b7d34b308575995f26cf8a916bf0f",
+          "target": "linux-gcc",
+          "seed_count": 4,
+          "matrix_positions": 64,
+          "coefficients": 16384,
+          "record_bytes": 32896,
+          "count_min": 147,
+          "count_max": 167,
+          "count_sum": 10113,
+          "input_sha256": "6b23a71bc3d064a8970affbd766f623e5efd556ae81a857cfd701e5215074816",
+          "record_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
+          "checks": [
+            "native C output",
+            "Python hashlib SHAKE256",
+            "stopping group",
+            "all coefficients"
+          ]
+        },
+        "linux-clang": {
+          "schema": "vcb-real-fixed-shake-sampler-crosscheck-v1",
+          "checker_sha256": "cd728f63988e56a1644d5815978a049ea89b7d34b308575995f26cf8a916bf0f",
+          "target": "linux-clang",
+          "seed_count": 4,
+          "matrix_positions": 64,
+          "coefficients": 16384,
+          "record_bytes": 32896,
+          "count_min": 147,
+          "count_max": 167,
+          "count_sum": 10113,
+          "input_sha256": "6b23a71bc3d064a8970affbd766f623e5efd556ae81a857cfd701e5215074816",
+          "record_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
+          "checks": [
+            "native C output",
+            "Python hashlib SHAKE256",
+            "stopping group",
+            "all coefficients"
+          ]
+        }
+      },
+      "common_record_sha256": "a3643b38b7cc98dc2e6c306e685f084089b6c72066c7b35cf3d81d01254e4202",
+      "all_targets_equal": true
+    },
+    "byte_api": {
+      "schema": "vcb-v5-byte-api-v2",
+      "record_bytes": 388936,
+      "record_sha256": "33bf391c83dbf24e8b9f1ec4784daae2c32246b7844519e0698012b6edf570b1",
+      "fields": {
+        "public": {
+          "bytes": 129056,
+          "sha256": "5806b8d021509720a4645f61b5fdfb31c8bd44f89f00efc9838973f68dd153b0"
+        },
+        "private": {
+          "bytes": 258176,
+          "sha256": "444e5b5439dfe777ce9bb33acd07d9c4c0d2400eafc90b2914eb976d91ff51d4"
+        },
+        "ciphertext": {
+          "bytes": 1576,
+          "sha256": "3ee554998e8c39d61aa034afcea03b776e6c8b43a1757ac3dc8da068ab9f615c"
+        },
+        "encapsulated": {
+          "bytes": 32,
+          "sha256": "86ea0786b97be2ec46b08bcbbc91270cb286a55b3223e42e5b6ad48ae91c2557"
+        },
+        "honest": {
+          "bytes": 32,
+          "sha256": "86ea0786b97be2ec46b08bcbbc91270cb286a55b3223e42e5b6ad48ae91c2557"
+        },
+        "changed": {
+          "bytes": 32,
+          "sha256": "3c38a2a79f793f52fcc9177608f5111e904efd5236feb3875657e344d4f6d69e"
+        },
+        "zero": {
+          "bytes": 32,
+          "sha256": "431abd98670ea62e43f9eaa1b93f02db594de45712a30230993c07e7627766ec"
+        }
+      },
+      "invalid": [
+        "noncanonical_public",
+        "noncanonical_secret",
+        "cached_hash",
+        "trailing_private",
+        "short_seed",
+        "trailing_ciphertext"
+      ],
+      "table_readers": {
+        "models": [
+          "C.validate+unpack",
+          "Python.accumulator"
+        ],
+        "coefficients_per_table": 86016,
+        "reencoded": [
+          "public",
+          "private"
+        ],
+        "invalid": [
+          "first_pair",
+          "last_high_q",
+          "short_vector",
+          "secret_pair"
+        ]
+      },
+      "scope": "Input validation as success or failure. No exception, compiler or timing equivalence."
+    },
+    "key_codec": {
+      "schema": "vcb-v5-key-codec-v1",
+      "driver_sha256": "131595985b41759e5f1264bd169cf4728d476492160c25ac7af7a70630b1a5ee",
+      "matcher_sha256": "4ed45dbc6e51673867cd291882bb258287d4afbaa3c3f305bf3ad697bf5665a2",
+      "model_sha256": "74ddb8fe29cc954383d69007abfe39f88890caa2f94df6d3423f58f86c8a209a",
+      "python_sha256": {
+        "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
+        "pke.py": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0"
+      },
+      "python_triples": 16777216,
+      "distinct_vector_pairs": 43008,
+      "triples": 16777216,
+      "canonical": 11082241,
+      "noncanonical": 5694975,
+      "full_vector_invalid_slots": 672,
+      "scope": "All triples in batches through Python and native codecs, isolated native validity checks. Distinct Python pair indices and native rejection at each polynomial end. Compiler, source matcher and runtime trusted."
+    },
+    "uniform_sampler": {
+      "checked_axioms": {
+        "QGame.Joint.V5.Loop.period_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.aligned_triple": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.accepted_by_period": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.sufficient_limit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.key_limit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.firstRound_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.count_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.refills_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "QGame.Joint.V5.Loop.uniform_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "theorem": "VCB.QGame.Joint.V5.Loop.uniform_bound",
+      "period_theorem": "VCB.QGame.Joint.V5.Loop.period_bound",
+      "block_size_round": 1607,
+      "state_bits": 1600
+    },
+    "mlwe": {
+      "columns": 84,
+      "shared_ephemeral_rows": 88,
+      "joint_steps": 1
+    },
+    "shake_games": [
+      "labelGame",
+      "sampled",
+      "valid",
+      "fixed"
+    ],
+    "sha3_coins_game": "concrete"
+  },
+  "security_obligations": {
+    "theorem": "VCB.QGame.Joint.V5.Loop.loop_bound",
+    "byte_model": "VCB.QGame.Joint.V5.Loop.Binary.all_inputs",
+    "byte_game": "VCB.QGame.Joint.V5.Loop.Binary.byte_game_eq",
+    "byte_bound": "VCB.QGame.Joint.V5.Loop.Binary.byte_bound",
+    "ideal_failure": "VCB.QGame.Joint.V5.Loop.Binary.table_exact",
+    "byte_row_bound": "VCB.QGame.Joint.V5.Loop.Binary.row_bound",
+    "decoder_equivalence": "VCB.QGame.Joint.V5.Loop.Binary.decoder_equivalence",
+    "reader_equivalence": "VCB.QGame.Joint.V5.Loop.Binary.independent_reads",
+    "reader_extent": "VCB.QGame.Joint.V5.Loop.Binary.loads_iff",
+    "reader_fragments": "VCB.QGame.Joint.V5.Loop.Binary.extract_reader_sound",
+    "decoded_game": "VCB.QGame.Joint.V5.Loop.Binary.decoded_game",
+    "decoded_bound": "VCB.QGame.Joint.V5.Loop.Binary.decoded_bound",
+    "program_bound": "VCB.QGame.Joint.V5.Loop.programs_bound",
+    "functional_closure": "VCB.QGame.Joint.V5.Loop.concrete_functional_closure",
+    "fixed_instance": "VCB.QGame.Joint.V5.fixed_bound",
+    "machine": "Typed C word stores, prefix buffers and Python sampler loop. Template matching, runtime, allocation and compilation remain trusted.",
+    "seed": "Typed independent ideal tables and shared coin lookup. No direct adversary queries to the sampling oracle.",
+    "coins": "Distance between the random coin table and SHA3 on the actual public key and message frame.",
+    "matrix": "All matrix seeds productive in the executable Lean SHAKE256 model. Practical resource bounds and full runtime semantics remain open.",
+    "stream": "Arbitrary incremental updates and read sizes refine the same byte stream. C and Python checked on public frames.",
+    "adaptive": "The joint route charges the ideal planted table once. Only the earlier delayed route needs fixedError separately.",
+    "mlwe": "Bound the positive endpoint excess directly or use the 84 column differences and the terminal transition.",
+    "xof": "Bound the adaptive joint fixed-function gap or its four changes including SHA3 coins. Delayed-player estimates do not transfer automatically.",
+    "numeric_reports": "Conditional examples only. No concrete security conclusion.",
+    "timing_used_in_security_bound": false
+  },
+  "profile": "pure public v0.5",
+  "constants": {
+    "VERSION_DOMAIN": "VCB-KEM-1024/v0.5",
+    "REJECT_SEED_BYTES": 64,
+    "COMPACT_SEED_BYTES": 96,
+    "CIPHERTEXT_SIZE": 1576,
+    "SHARED_KEY_BYTES": 32
+  },
+  "wrapper_source_order": [
+    "_validate_dk",
+    "_validate_ciphertext",
+    "compare_digest",
+    "_key_hash",
+    "decrypt",
+    "derive_coins",
+    "encrypt",
+    "compare_digest",
+    "_derive_key",
+    "_reject",
+    "select_key"
+  ],
+  "native_entries": [
+    "generate_key",
+    "encrypt",
+    "decrypt",
+    "derive_coins",
+    "select"
+  ],
+  "wrapper_call_positions": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12
+  ],
+  "sources": {
+    "python": {
+      "path": "src/vcb_kem/pure_public_v5.py",
+      "sha256": "6cebcbde820a16b609750069a0853f9fff34102a94135bf69b7672c55a701cec"
+    },
+    "native_c": {
+      "path": "src/vcb_kem/_pke_native.c",
+      "sha256": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e"
+    },
+    "lean": {
+      "path": "formal/VCB.lean",
+      "sha256": "127c4775ac1c3bdb5f13f19081fef202641389f68ccc7a5a5e34b61ebb5324e5"
+    },
+    "params": {
+      "path": "src/vcb_kem/params.py",
+      "sha256": "361d149453191ef99cd9eb601c5234836d49a07bd8ebf5af5ed850b438a0ec79"
+    }
+  },
+  "lean_contract": {
+    "constants": {
+      "v5RejectSeedBytes": 64,
+      "v5CompactSeedBytes": 96,
+      "v5CiphertextBytes": 1576,
+      "v5SharedKeyBytes": 32
+    },
+    "theorems": [
+      "v5_honest_roundtrip",
+      "v5_reject_branch",
+      "v5_failure_subset",
+      "public_margin_10k",
+      "adaptive_ind_cca_512",
+      "public_adaptive_10k_64",
+      "v5_contract_lengths",
+      "resource_adaptive_v5",
+      "resource_pure_public_10k_64"
+    ],
+    "checked_axioms": {
+      "v5_honest_roundtrip": [
+        "propext"
+      ],
+      "v5_reject_branch": [
+        "propext"
+      ],
+      "v5_failure_subset": [
+        "propext"
+      ],
+      "public_margin_10k": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "adaptive_ind_cca_512": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "public_adaptive_10k_64": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "v5_contract_lengths": [
+        "propext"
+      ],
+      "resource_adaptive_v5": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "resource_pure_public_10k_64": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "typed_pke_interface": {
+    "constants": {
+      "messageBytes": 32,
+      "coinsBytes": 32,
+      "ciphertextBytes": 1576,
+      "sharedKeyBytes": 32,
+      "rejectSeedBytes": 64
+    },
+    "theorems": [
+      "Interface.wrapper_encaps",
+      "Interface.wrapper_decaps",
+      "Interface.wrapper_roundtrip",
+      "Interface.wrapper_failure_subset",
+      "Interface.wrapper_reject",
+      "Interface.byte_contract"
+    ],
+    "checked_axioms": {
+      "Interface.wrapper_encaps": [],
+      "Interface.wrapper_decaps": [],
+      "Interface.wrapper_roundtrip": [
+        "propext"
+      ],
+      "Interface.wrapper_failure_subset": [
+        "propext"
+      ],
+      "Interface.wrapper_reject": [
+        "propext"
+      ],
+      "Interface.byte_contract": [
+        "propext"
+      ]
+    },
+    "source": {
+      "path": "formal/PKEInterface.lean",
+      "sha256": "66468bb21c057f7b5be42027d176b24ade850b81f17cf696459e5be61383ff3b"
+    }
+  },
+  "runtime_pke_qrom_interface": {
+    "schema": "vcb-pke-qrom-interface-witness-v1",
+    "formal_interface": "VCB.Interface.Wrapper",
+    "status": "deterministic runtime witness",
+    "vectors": [
+      {
+        "index": 0,
+        "message_sha256": "69c55c9002eb8c7a4e75d0b49629c4cf83d12cfb56670a8cd6e2db1491a996c4",
+        "ciphertext_sha256": "3ee554998e8c39d61aa034afcea03b776e6c8b43a1757ac3dc8da068ab9f615c",
+        "valid_key_sha256": "86ea0786b97be2ec46b08bcbbc91270cb286a55b3223e42e5b6ad48ae91c2557",
+        "tampered_ciphertext_sha256": "957f2b1067d4a5c9109cbe71a5dc90bd82c60501250a08c28b25883498650e1f",
+        "valid_match": true,
+        "reject_match": true
+      },
+      {
+        "index": 1,
+        "message_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+        "ciphertext_sha256": "d95f43ed5c93de6a860abad75db83bd2b7879c63b48982507f7e151bbe3f2f07",
+        "valid_key_sha256": "2a3b316c2ad749d4033bed25c4205b3e50003e525e4ab0fead2948aa2086891b",
+        "tampered_ciphertext_sha256": "9812c7522723391167b57e8c76ac01e94621a64da24ab0e4c60401d930165ce1",
+        "valid_match": true,
+        "reject_match": true
+      },
+      {
+        "index": 2,
+        "message_sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+        "ciphertext_sha256": "d6f4d874848e35b57285481c2ae8b6ba57c4204d1ba49eb0303a254ce4a891f9",
+        "valid_key_sha256": "30bb7c25e08343b8b15313d10f8cb67b3f2550c3c137afd64c634b3e85b42530",
+        "tampered_ciphertext_sha256": "c5020efb3bbb985895cd09853925d6b062b39298b4843a6bc5f1587abaa36e64",
+        "valid_match": true,
+        "reject_match": true
+      },
+      {
+        "index": 3,
+        "message_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+        "ciphertext_sha256": "ec7c8ab054467bf552305f770e992d02856561e3d792686e0943553a86941912",
+        "valid_key_sha256": "5f79fb0fee101220aec08e6f95c72b89b762b777911d22db4e912e3f95ed1ce2",
+        "tampered_ciphertext_sha256": "902884ae6154b47224d5c42893c2f12e3743de6892e79ff02033833d2ea8a558",
+        "valid_match": true,
+        "reject_match": true
+      }
+    ],
+    "counts": {
+      "valid": 4,
+      "tampered": 4
+    },
+    "sources": {
+      "wrapper": {
+        "path": "src/vcb_kem/pure_public_v5.py",
+        "sha256": "6cebcbde820a16b609750069a0853f9fff34102a94135bf69b7672c55a701cec"
+      },
+      "pke": {
+        "path": "src/vcb_kem/pke.py",
+        "sha256": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0"
+      },
+      "randomness": {
+        "path": "src/vcb_kem/randomness.py",
+        "sha256": "dba503843ed0164d0c16657aca1796c5a7a75c304b876e83e5a9c59e9247727b"
+      },
+      "native_pke": {
+        "path": "src/vcb_kem/_pke_native.c",
+        "sha256": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e"
+      },
+      "interface_lean": {
+        "path": "formal/PKEInterface.lean",
+        "sha256": "66468bb21c057f7b5be42027d176b24ade850b81f17cf696459e5be61383ff3b"
+      }
+    },
+    "statement": "The typed equations are universally composed in Lean. These vectors bind the current Python/native implementation and do not establish whole-program equivalence for every input."
+  },
+  "fixed_xof_contract": {
+    "checked_axioms": {
+      "XOF.domains_distinct": [],
+      "XOF.output_contract": [
+        "propext"
+      ],
+      "XOF.fixed_bridge_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "XOF.fixed_bridge_ind_cca": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "source": {
+      "path": "formal/XOFContract.lean",
+      "sha256": "d423eb43d82727259830eb4a4a632d3372cf380368ac183c878ae78933073f39"
+    },
+    "report": {
+      "schema": "vcb-fixed-xof-contract-v1",
+      "source_hashes": {
+        "pure_public_v5.py": "6cebcbde820a16b609750069a0853f9fff34102a94135bf69b7672c55a701cec",
+        "randomness.py": "dba503843ed0164d0c16657aca1796c5a7a75c304b876e83e5a9c59e9247727b"
+      },
+      "source": {
+        "algorithm": "SHAKE256",
+        "version_domain": "VCB-KEM-1024/v0.5",
+        "valid_domain": "VCB-KEM-1024/v0.5/KDF",
+        "reject_domain": "VCB-KEM-1024/v0.5/J",
+        "sampling_domain": "VCB-KEM-1024/v0.4/X",
+        "domains_disjoint": true,
+        "prefix_bytes_checked": 19,
+        "output_bytes": 32,
+        "source_functions": {
+          "_derive_key": [
+            "_validate_seed",
+            "_validate_ciphertext",
+            "digest",
+            "shake_256"
+          ],
+          "_reject": [
+            "_validate_seed",
+            "_validate_ciphertext",
+            "digest",
+            "shake_256"
+          ],
+          "_xof": [
+            "any",
+            "shake_256",
+            "ValueError",
+            "ValueError",
+            "len",
+            "len",
+            "bytes",
+            "bytes",
+            "len"
+          ]
+        }
+      },
+      "runtime": {
+        "kdf_sha256": "25b92caab23409e0dc7f17edfec7adb0d011c835006d3d002a161856aca775ac",
+        "reject_sha256": "082963c7aaf3384ec3f64e52a03dee6eac71026397364aeab0744b7ddaa9eee9",
+        "sampling_sha256": "98d0b7f2fd101e15a32952dedc0d028a4a97de00944ed51bd438f59f103ea0d5"
+      },
+      "ideal_bridge": {
+        "formal_theorem": "VCB.XOF.fixed_bridge_ind_cca",
+        "status": "external distance witness required",
+        "epsilon_xof": null,
+        "meaning": "fixed SHAKE-256 versus programmable ideal XOF distinguishing distance"
+      }
+    }
+  },
+  "statement": "Uniform compact seeds, byte codecs, typed C and Python loops, fixed SHA3/SHAKE, all-seed termination, masked replies and per-draw program views. Input errors collapse to rejection by the parser. Source templates and public executions are checked separately. No compiler or whole-program equivalence claim."
+}

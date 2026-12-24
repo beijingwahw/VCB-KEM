@@ -1,0 +1,25 @@
+{
+  "source": "project-generated",
+  "description": "Deterministic project-generated shortened BCH(252,128) known-answer vectors.",
+  "bit_order": "Message bytes and hexadecimal nibbles are MSB-first; codeword coefficients are highest-degree first.",
+  "primitive_polynomial": "0x11d",
+  "generator": "0x11bcb6cce6906958aa17f2231050eb39",
+  "vectors": [
+    {
+      "message": "00000000000000000000000000000000",
+      "codeword": "000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "message": "000102030405060708090a0b0c0d0e0f",
+      "codeword": "000102030405060708090a0b0c0d0e0f9661ab63cf480291a4c110f34d9da95"
+    },
+    {
+      "message": "80000000000000000000000000000000",
+      "codeword": "800000000000000000000000000000009c5900abd213239dfaa8633b92d7b2f"
+    },
+    {
+      "message": "0123456789abcdeffedcba9876543210",
+      "codeword": "0123456789abcdeffedcba987654321074c76cdf7f717b229ed200ad2c01c41"
+    }
+  ]
+}

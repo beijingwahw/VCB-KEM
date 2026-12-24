@@ -1,0 +1,34 @@
+{
+  "schema": "vcb-mlwe-numeric-witness-v1",
+  "status": "conditional external witness",
+  "formal_theorem": "VCB.MLWE.public_adaptive_numeric",
+  "alpha4": "1/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+  "alpha88": "1/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+  "joint_gap": "85/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+  "joint_margin": "99/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+  "margin_satisfied": true,
+  "hybrid": {
+    "single_column_hybrids": 84,
+    "joint_88_row_hybrids": 1,
+    "alpha4": "1/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+    "alpha88": "1/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+    "vcb_cpa_gap": "85/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+    "formula": "84*U4(resources4) + U88(resources88)",
+    "resources": {
+      "single_column": "R4+(A)",
+      "joint_88_row": "R88+(A)",
+      "definition": "docs/qrom.md section 6",
+      "coverage": "derived experiments including extractor, columns, encoding and auxiliary-oracle simulation"
+    },
+    "statement": "U4 and U88 are external hypotheses. Resource costs are not evaluated here."
+  },
+  "estimator": {
+    "available": true,
+    "commit": "f31b86fe490ab11abb4a69efa13007583791e10a",
+    "expected_commit": "f31b86fe490ab11abb4a69efa13007583791e10a",
+    "clean": true,
+    "source_sha256": "36ed2e372e41e4a04c6e191f3058e4c54ae99beefdf9bb49c198bafb9e2434b5",
+    "execution": "not run here because the estimator requires SageMath"
+  },
+  "interpretation": "The rational arithmetic and QROM composition are proved. The two alpha values remain an externally supplied MLWE distinguishing-advantage witness."
+}

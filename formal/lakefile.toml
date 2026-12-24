@@ -1,0 +1,100 @@
+name = "vcb_qrom"
+version = "0.1.0"
+defaultTargets = ["VCB", "PKE", "NTT", "BCH",
+    "BCHField", "BCHMoments", "BCHUpdate", "BCHLocator", "BCHGenerator", "BCHCode",
+    "BCHWord", "BCHRecovery", "BCHMemory", "BCHSource", "CMemory", "PKEInterface", "XOFContract", "MLWENumeric", "SideChannel", "PKECompiler", "PKEWitness", "QROMState", "QROMGame", "QROMMean", "QROMDraw", "QROMOracle", "QROMMass", "QROMReduction", "QROMFailure", "QROMFamily"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[lean_lib]]
+name = "VCB"
+
+[[lean_lib]]
+name = "PKE"
+
+[[lean_lib]]
+name = "NTT"
+
+[[lean_lib]]
+name = "BCH"
+
+[[lean_lib]]
+name = "BCHField"
+
+[[lean_lib]]
+name = "BCHMoments"
+
+[[lean_lib]]
+name = "BCHUpdate"
+
+[[lean_lib]]
+name = "BCHLocator"
+
+[[lean_lib]]
+name = "BCHGenerator"
+
+[[lean_lib]]
+name = "BCHCode"
+
+[[lean_lib]]
+name = "BCHWord"
+
+[[lean_lib]]
+name = "BCHRecovery"
+
+[[lean_lib]]
+name = "BCHMemory"
+
+[[lean_lib]]
+name = "BCHSource"
+
+[[lean_lib]]
+name = "CMemory"
+
+[[lean_lib]]
+name = "PKEInterface"
+
+[[lean_lib]]
+name = "XOFContract"
+
+[[lean_lib]]
+name = "MLWENumeric"
+
+[[lean_lib]]
+name = "SideChannel"
+
+[[lean_lib]]
+name = "QROMState"
+
+[[lean_lib]]
+name = "QROMGame"
+
+[[lean_lib]]
+name = "PKECompiler"
+
+[[lean_lib]]
+name = "PKEWitness"
+
+[[lean_lib]]
+name = "QROMMean"
+
+[[lean_lib]]
+name = "QROMDraw"
+
+[[lean_lib]]
+name = "QROMOracle"
+
+[[lean_lib]]
+name = "QROMMass"
+
+[[lean_lib]]
+name = "QROMReduction"
+
+[[lean_lib]]
+name = "QROMFailure"
+
+[[lean_lib]]
+name = "QROMFamily"

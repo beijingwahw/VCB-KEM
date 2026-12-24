@@ -1,0 +1,53 @@
+{
+  "schema": "vcb-fixed-xof-contract-v1",
+  "source_hashes": {
+    "pure_public_v5.py": "6cebcbde820a16b609750069a0853f9fff34102a94135bf69b7672c55a701cec",
+    "randomness.py": "dba503843ed0164d0c16657aca1796c5a7a75c304b876e83e5a9c59e9247727b"
+  },
+  "source": {
+    "algorithm": "SHAKE256",
+    "version_domain": "VCB-KEM-1024/v0.5",
+    "valid_domain": "VCB-KEM-1024/v0.5/KDF",
+    "reject_domain": "VCB-KEM-1024/v0.5/J",
+    "sampling_domain": "VCB-KEM-1024/v0.4/X",
+    "domains_disjoint": true,
+    "prefix_bytes_checked": 19,
+    "output_bytes": 32,
+    "source_functions": {
+      "_derive_key": [
+        "_validate_seed",
+        "_validate_ciphertext",
+        "digest",
+        "shake_256"
+      ],
+      "_reject": [
+        "_validate_seed",
+        "_validate_ciphertext",
+        "digest",
+        "shake_256"
+      ],
+      "_xof": [
+        "any",
+        "shake_256",
+        "ValueError",
+        "ValueError",
+        "len",
+        "len",
+        "bytes",
+        "bytes",
+        "len"
+      ]
+    }
+  },
+  "runtime": {
+    "kdf_sha256": "25b92caab23409e0dc7f17edfec7adb0d011c835006d3d002a161856aca775ac",
+    "reject_sha256": "082963c7aaf3384ec3f64e52a03dee6eac71026397364aeab0744b7ddaa9eee9",
+    "sampling_sha256": "98d0b7f2fd101e15a32952dedc0d028a4a97de00944ed51bd438f59f103ea0d5"
+  },
+  "ideal_bridge": {
+    "formal_theorem": "VCB.XOF.fixed_bridge_ind_cca",
+    "status": "external distance witness required",
+    "epsilon_xof": "1/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+    "meaning": "fixed SHAKE-256 versus programmable ideal XOF distinguishing distance"
+  }
+}

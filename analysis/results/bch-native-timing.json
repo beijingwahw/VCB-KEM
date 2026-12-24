@@ -1,0 +1,875 @@
+{
+  "schema": "vcb-kem-v0.4-bch-native-timing-v1",
+  "metadata": {
+    "status": "native fixed-work BCH local retest; not a constant-time certification",
+    "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+    "gil_enabled": true,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "timer": {
+      "name": "time.perf_counter_ns",
+      "clock_info": {
+        "implementation": "QueryPerformanceCounter()",
+        "monotonic": true,
+        "adjustable": false,
+        "resolution": 1e-07
+      }
+    },
+    "iterations": 128,
+    "warmup": 16,
+    "permutations": 4000,
+    "schedule_seed": 1456144900,
+    "permutation_seed": 1456144901,
+    "reduction_reason": "",
+    "wall_seconds_including_fixture_setup_and_statistics": 4.254718100004538,
+    "source_sha256": {
+      "src/vcb_kem/_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
+      "src/vcb_kem/bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
+      "src/vcb_kem/_bch_native.c": "5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b",
+      "scripts/build_native.py": "73a257e45d4b35f8342ae18b9264cfff6703f4ef070c921be348be943046b348",
+      "scripts/build.py": "f8091c995925b550131a30a0df85284b08b6f68090819f97e3e15bfccaafa514",
+      "analysis/bch_native_timing.py": "af1b04f9d8dbf81ea181227065d472ed7776c9ab5486bc01e38db3272290a1f0",
+      "analysis/side_channel.py": "245092493de8c52c641dc1b9ff0e2755340c77c4dd81ee108de73b441b2ec9c4",
+      "analysis/platform_metadata.py": "d9c571a244362c2278d8c7fad80f3f0fe2d5d56f4078c67acb5e65c092de63ce",
+      "tests/vectors/kem.json": "0cd729485abc2d6131989fa418c3ac322a2abd3fc1428050206402810bebdf55",
+      "src/vcb_kem/params.py": "361d149453191ef99cd9eb601c5234836d49a07bd8ebf5af5ed850b438a0ec79",
+      "analysis/cpu_cycles.py": "c555365b2efae74750508f77dd6a94bc6b92c0658d657761c914b960eb23eeae",
+      "analysis/release_timing.py": "2f00ce8940416fea6ec97890dc5f7d2f3fa9a3fbe8ec51b384578fb60b4d0b7b"
+    },
+    "native_binary": {
+      "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_bch_native-90b87b59476ef401-273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064\\_bch_native.cp314-win_amd64.pyd",
+      "sha256": "273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064",
+      "build": {
+        "schema": "vcb-native-build-v1",
+        "module": "_bch_native",
+        "created_utc": "2026-12-23T23:44:49.847885+00:00",
+        "target": {
+          "implementation": "cpython",
+          "python_version": [
+            3,
+            14,
+            8
+          ],
+          "cache_tag": "cpython-314",
+          "soabi": "cp314-win_amd64",
+          "ext_suffix": ".cp314-win_amd64.pyd",
+          "platform": "win-amd64",
+          "machine": "amd64",
+          "pointer_bits": 64,
+          "byteorder": "little",
+          "debug": false,
+          "gil_disabled": false
+        },
+        "target_id": "cpython-314-win-amd64",
+        "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+        "python_sources": {
+          "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
+          "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
+          "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+          "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
+          "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
+          "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
+          "kem.py": "9897757b5aa77f469fce1ed3e08ec3b3d7867d0922c7e42beef86dac1f1e8f9c",
+          "modulation.py": "510f41204dd527f1aa5b34203396dc0e2bc8af27eda8d1c8669610b414737ead",
+          "params.py": "361d149453191ef99cd9eb601c5234836d49a07bd8ebf5af5ed850b438a0ec79",
+          "pke.py": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0",
+          "psk.py": "cb3a1bde5f746f0a6feadb4c883b97cb546a3dcbb5c63528786142ec2cbb5144",
+          "pure_public_v5.py": "6cebcbde820a16b609750069a0853f9fff34102a94135bf69b7672c55a701cec",
+          "randomness.py": "dba503843ed0164d0c16657aca1796c5a7a75c304b876e83e5a9c59e9247727b",
+          "ring.py": "c427e0aa76b104e98867bd865ac24db057d9baeaa01d0d8c33cfdc5dfcef336b"
+        },
+        "source": {
+          "path": "src/vcb_kem/_bch_native.c",
+          "name": "_bch_native.c",
+          "sha256": "5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b"
+        },
+        "binary": {
+          "filename": "_bch_native.cp314-win_amd64.pyd",
+          "sha256": "273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064",
+          "format": "PE",
+          "machine": 34404,
+          "optional_magic": 523
+        },
+        "debug_symbols": [
+          {
+            "filename": "_bch_native.pdb",
+            "sha256": "38715d12aa94c7404836c219fe1c679d0a84a5940b0a8d8ba1dadf94f7144756"
+          }
+        ],
+        "compiler": {
+          "family": "msvc",
+          "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
+          "version": {
+            "argv": [
+              "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE"
+            ],
+            "returncode": 0,
+            "stdout": "鐢ㄦ硶: cl [ 閫夐」... ] 鏂囦欢鍚�... [ /link 閾炬帴閫夐」... ]\n",
+            "stderr": "鐢ㄤ簬 x64 鐨� Microsoft (R) C/C++ 浼樺寲缂栬瘧鍣� 19.44.35229 鐗�\n鐗堟潈鎵€鏈�(C) Microsoft Corporation銆備繚鐣欐墍鏈夋潈鍒┿€�\n\n"
+          },
+          "target_probe": {
+            "argv": [
+              "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
+              "/nologo",
+              "/EP",
+              "D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m\\target-probe.c"
+            ],
+            "returncode": 0,
+            "stdout": "\n\nVCB_TARGET_X64\n\n\n\n\n\n\n\n",
+            "stderr": "target-probe.c\n"
+          },
+          "target_triple": "x64",
+          "environment": {
+            "INCLUDE": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\include;C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Auxiliary\\VS\\include;C:\\Program Files (x86)\\Windows Kits\\10\\include\\10.0.26100.0\\ucrt;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\um;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\shared;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\winrt;C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\cppwinrt",
+            "LIB": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\lib\\x64;C:\\Program Files (x86)\\Windows Kits\\10\\lib\\10.0.26100.0\\ucrt\\x64;C:\\Program Files (x86)\\Windows Kits\\10\\\\lib\\10.0.26100.0\\\\um\\x64",
+            "LIBPATH": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\lib\\x64;C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\lib\\x86\\store\\references;C:\\Program Files (x86)\\Windows Kits\\10\\UnionMetadata\\10.0.26100.0;C:\\Program Files (x86)\\Windows Kits\\10\\References\\10.0.26100.0;C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319"
+          },
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.EXE",
+            "/nologo",
+            "/MD",
+            "/DNDEBUG",
+            "/LD",
+            "/O2",
+            "/Oy-",
+            "/GS",
+            "/guard:cf",
+            "/W4",
+            "/WX",
+            "/std:c11",
+            "/Z7",
+            "/DVCB_SOURCE_SHA256=\"5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b\"",
+            "/DVCB_PYTHON_SHA256=\"90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029\"",
+            "/DVCB_BUILD_ABI=\"cp314-win_amd64\"",
+            "/DVCB_POINTER_BITS=64",
+            "/DVCB_LITTLE_ENDIAN=1",
+            "/IC:\\Users\\ASUS\\tools\\python314\\Include",
+            "/IC:\\Users\\ASUS\\tools\\python314\\Include",
+            "D:\\VCB-KEM\\src\\vcb_kem\\_bch_native.c",
+            "/FeD:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m\\_bch_native.cp314-win_amd64.pyd",
+            "/FoD:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m\\",
+            "/link",
+            "/LIBPATH:C:\\Users\\ASUS\\tools\\python314\\libs",
+            "python314.lib",
+            "/INCREMENTAL:NO",
+            "/DYNAMICBASE",
+            "/NXCOMPAT",
+            "/guard:cf",
+            "/DEBUG:FULL",
+            "/PDB:_bch_native.pdb"
+          ],
+          "cwd": "D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m",
+          "stdout": "_bch_native.c\n  姝ｅ湪鍒涘缓搴� D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m\\_bch_native.cp314-win_amd64.lib 鍜屽璞� D:\\VCB-KEM\\src\\vcb_kem\\._bch_native-i6utet_m\\_bch_native.cp314-win_amd64.exp\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        "manifest_sha256": "4156ba079c7736420af168f9ca2e3f0db6e9e3be2819bf5029bcd32ab1df93bd",
+        "loaded_binary": {
+          "path": "C:\\Users\\ASUS\\AppData\\Local\\vcb-kem\\native-v1\\_bch_native-90b87b59476ef401-273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064\\_bch_native.cp314-win_amd64.pyd",
+          "sha256": "273fccb8873944007aaff244383396b02cb4eadefecc69d69eaaf4dcb2b9c064",
+          "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+          "suffixes": [
+            ".cp314-win_amd64.pyd",
+            ".pyd"
+          ],
+          "source": "verified-per-user-copy",
+          "trust_boundary": "CPython extension loaders accept paths rather than verified open handles. The per-user native directory and its access controls are the trust boundary; same-user or administrative attackers who can modify that directory or its parents are not defeated. Copying changes dependent-DLL search locations; companion native dependencies are not authenticated and require a separate trusted search policy. Platforms without trusted-directory support fail closed."
+        },
+        "verified_python_sources": {
+          "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
+          "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
+          "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+          "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
+          "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
+          "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
+          "kem.py": "9897757b5aa77f469fce1ed3e08ec3b3d7867d0922c7e42beef86dac1f1e8f9c",
+          "modulation.py": "510f41204dd527f1aa5b34203396dc0e2bc8af27eda8d1c8669610b414737ead",
+          "params.py": "361d149453191ef99cd9eb601c5234836d49a07bd8ebf5af5ed850b438a0ec79",
+          "pke.py": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0",
+          "psk.py": "cb3a1bde5f746f0a6feadb4c883b97cb546a3dcbb5c63528786142ec2cbb5144",
+          "pure_public_v5.py": "6cebcbde820a16b609750069a0853f9fff34102a94135bf69b7672c55a701cec",
+          "randomness.py": "dba503843ed0164d0c16657aca1796c5a7a75c304b876e83e5a9c59e9247727b",
+          "ring.py": "c427e0aa76b104e98867bd865ac24db057d9baeaa01d0d8c33cfdc5dfcef336b"
+        },
+        "os_name": "nt"
+      }
+    },
+    "limitations": [
+      "The native core uses fixed-width integers, public loop bounds, fixed-size stack arrays and masks rather than secret-dependent branches or table indices.",
+      "The measured public API still includes Python sequence validation, bytes conversion, extension dispatch and output allocation; malformed-input rejection is outside the valid-input timing contract.",
+      "Source review and equal work shape do not prove constant-time machine code on every compiler, CPU or microarchitecture.",
+      "Randomized interleaving and permutation tests can detect residual differences in this setup; nonsignificance alone is not an acceptance proof.",
+      "One deterministic fixture family and one CPython machine do not cover keys, devices, compilers, power, electromagnetic or remote attacks.",
+      "PKE/FO/sampling/hash/ring paths are outside this BCH-scoped measurement and require their own native-path review and timing evidence."
+    ],
+    "acceptance": "Require exact independent-reference differential behavior, native-only public entry points, successful packaged self-test and review of fixed public loop bounds. Timing results are diagnostic and nonsignificance is not a constant-time proof.",
+    "residual_production_blockers": "Compiler/microarchitecture review and separate non-BCH PKE/FO measurements remain necessary; no whole-system production or constant-time claim is made."
+  },
+  "fixtures": {
+    "schema": "vcb-kem-timing-fixtures-v1",
+    "message_sha256": "69c55c9002eb8c7a4e75d0b49629c4cf83d12cfb56670a8cd6e2db1491a996c4",
+    "ciphertext_sha256": "76dce5fc1ed96a25ac782aed9c3f47398152ce3b3f3a331c84fffd6aa8e865a2",
+    "categories": [
+      "valid",
+      "random-invalid",
+      "tampered-u",
+      "tampered-v",
+      "valid-zero",
+      "valid-ones",
+      "valid-pattern"
+    ],
+    "decaps_inputs": {
+      "valid": "68ab22810d44bafd8e3200c0ffefddbde7a93b58b9c6df051d2d6fb62adebf20",
+      "random-invalid": "6a008db0d217dfe080f1486bdaeedac1a2a85b4a4728bd2960ee7ee321349e28",
+      "tampered-u": "4c584f8c00d4a2ec2ab99425dd500a2b23c16747c57c120ca594debcb612dff2",
+      "tampered-v": "cda4b33399aa292c5578fa2db687a462681718af4f90db95a6c9bd69db099653",
+      "valid-zero": "8f346f676d4821c1fe9c3f3013eab46fd4fe8db504bb9a461c12d9976cdba94b",
+      "valid-ones": "3d1d45a3d3fc22a8e7d788424de3784c2f991f3fae45b67e2197f03925c0fbb9",
+      "valid-pattern": "cb92dbe8c5c941af43ff49831b348e5fc1a8a53b638670a3b5d27edd264acf8f"
+    },
+    "bch_inputs": {
+      "base:bch-0-0": [
+        "f28d42ee1d2d8c993c02668263bbd2fcb646eb516f4e03423cd31041710e7220",
+        "d9bce941477457e7563a93d5fb5bc0d8ea2eb7444009185c828f1dd7f09d818c"
+      ],
+      "base:bch-1-1": [
+        "eda609a0a299f392cace349bfc70c414522bea0ab52591e7d6f3132d7dcd1f1d",
+        "fccd6dc6e0b55f3e8a950faa67044b3144d1b8002aa1555d6e82db310032cb29"
+      ],
+      "base:bch-15-15": [
+        "43a742ef008cfeb36ce0514ff68a856f4082f3cc2421ad0da9e8a7e7a29229c7",
+        "6cfab3b73867701bf73ff05a41155226de467825859ba40b1990b110f0f6793e"
+      ],
+      "base:bch-16-16": [
+        "56c2f907502560160b3fe3982eea3508339dc0d4bdf9e7814fa34dacd511014b",
+        "58d5cc3e6bc957efdd4d5278a02164c27ee9991c56d3d06dbf6d23ee9195af50"
+      ],
+      "base:bch-17-17": [
+        "0ace83521ff082236813767ae00b87c6db7f5231a5ad795980d97e58bff25167",
+        "54933f3ed1d298aa1838f8944dd57d289bf2c81e839a3712712270ccfb907395"
+      ],
+      "base:bch-1-15": [
+        "eda609a0a299f392cace349bfc70c414522bea0ab52591e7d6f3132d7dcd1f1d",
+        "6cfab3b73867701bf73ff05a41155226de467825859ba40b1990b110f0f6793e"
+      ],
+      "base:bch-1-16": [
+        "eda609a0a299f392cace349bfc70c414522bea0ab52591e7d6f3132d7dcd1f1d",
+        "58d5cc3e6bc957efdd4d5278a02164c27ee9991c56d3d06dbf6d23ee9195af50"
+      ]
+    },
+    "reference_outputs": {
+      "decode:BCH0:0": "be693afc2052e3dc2394c8b36fbb66a85f2cf4e98d2985d2884a73c134de0709",
+      "decode:BCH0:1": "874921511dff4876969f34777e32cc6fef9850b31ad2c94a74deb6ab2866be4b",
+      "decode:BCH1:0": "be693afc2052e3dc2394c8b36fbb66a85f2cf4e98d2985d2884a73c134de0709",
+      "decode:BCH1:1": "874921511dff4876969f34777e32cc6fef9850b31ad2c94a74deb6ab2866be4b",
+      "decode:BCH16:0": "be693afc2052e3dc2394c8b36fbb66a85f2cf4e98d2985d2884a73c134de0709",
+      "decode:BCH16:1": "874921511dff4876969f34777e32cc6fef9850b31ad2c94a74deb6ab2866be4b",
+      "decode:BCH17:0": "2e5058d951093bd3452ea3d8c61395965e6149587fe36059d4939e1e791aef76",
+      "decode:BCH17:1": "2e5058d951093bd3452ea3d8c61395965e6149587fe36059d4939e1e791aef76",
+      "decaps:base:valid": "aecac5325d5f9b6ce79a286fa664e1410d781684d6f6c4f32d3183b61c9f9436",
+      "decaps:base:random-invalid-0": "d840bdec5379d14c7273866157bec10e97543855329b3a82ecb9c541eb664def",
+      "decaps:base:tampered-u-1": "b249defce330e0bd823ae71a8ba19cbe651a6f29f89836ec305d9d5daa0c4577",
+      "decaps:base:tampered-v-2": "861a9a14a03154f7d7b6a424a4cc5e1f01559f90755fc3852428fdbc1313a826",
+      "decaps:base:valid-zero": "cd7a68bb7eccac8d70fa48f5b4c238294b7ca42fba40fb3880059171d4b45808",
+      "decaps:base:valid-ones": "d53429eb5d46c184793b2ad57d57f5e6da663b33759c516ec51a074c7ff8a685",
+      "decaps:base:valid-pattern": "b0eec4ad2585cd0f6fb118006d669aa30534419950f49b66ba29ec720649e164"
+    },
+    "micro_categories": [
+      "BCH0",
+      "BCH1",
+      "BCH16",
+      "BCH17"
+    ],
+    "setup_seconds": 0.447276699997019
+  },
+  "previous_after_descriptive": {
+    "note": "Historical Python after-stage report is absent in this checkout; no cross-stage comparison is claimed.",
+    "previous_document": "analysis/results/side-channel-after.json",
+    "available": false,
+    "decode_block": {}
+  },
+  "raw_data": {
+    "path": "analysis/results/bch-native-timing.csv",
+    "sha256": "654a9d33fef7be25a8d8da555f549a2a493030b4e51be5975289ef4778a4a751",
+    "records": 1024,
+    "all_output_semantics_passed": true
+  },
+  "statistics": {
+    "units": "ns",
+    "decode_block": {
+      "BCH0": {
+        "count": 256,
+        "mean": 1712597.65625,
+        "median": 1702750.0,
+        "stdev": 72800.78103959799,
+        "min": 1609900,
+        "max": 2210600,
+        "p05": 1632275.0,
+        "p95": 1852275.0
+      },
+      "BCH1": {
+        "count": 256,
+        "mean": 1708340.234375,
+        "median": 1703550.0,
+        "stdev": 63228.67479255978,
+        "min": 1605100,
+        "max": 2035800,
+        "p05": 1629075.0,
+        "p95": 1825375.0
+      },
+      "BCH16": {
+        "count": 256,
+        "mean": 1711273.4375,
+        "median": 1703550.0,
+        "stdev": 75762.8518671203,
+        "min": 1608900,
+        "max": 2518400,
+        "p05": 1643450.0,
+        "p95": 1833800.0
+      },
+      "BCH17": {
+        "count": 256,
+        "mean": 1717135.546875,
+        "median": 1702050.0,
+        "stdev": 105405.68624248302,
+        "min": 1606400,
+        "max": 3040200,
+        "p05": 1636900.0,
+        "p95": 1860025.0
+      }
+    },
+    "decode_block_by_block": {
+      "BCH0": {
+        "0": {
+          "count": 128,
+          "mean": 1710429.6875,
+          "median": 1699000.0,
+          "stdev": 78932.92014974577,
+          "min": 1611500,
+          "max": 2210600,
+          "p05": 1627940.0,
+          "p95": 1843600.0
+        },
+        "1": {
+          "count": 128,
+          "mean": 1714765.625,
+          "median": 1703900.0,
+          "stdev": 66345.7555650402,
+          "min": 1609900,
+          "max": 2051800,
+          "p05": 1646300.0,
+          "p95": 1853835.0
+        }
+      },
+      "BCH1": {
+        "0": {
+          "count": 128,
+          "mean": 1709992.1875,
+          "median": 1702000.0,
+          "stdev": 58401.622792380214,
+          "min": 1609900,
+          "max": 1943900,
+          "p05": 1636050.0,
+          "p95": 1824855.0
+        },
+        "1": {
+          "count": 128,
+          "mean": 1706688.28125,
+          "median": 1705050.0,
+          "stdev": 67904.04603474509,
+          "min": 1605100,
+          "max": 2035800,
+          "p05": 1627435.0,
+          "p95": 1840404.9999999995
+        }
+      },
+      "BCH16": {
+        "0": {
+          "count": 128,
+          "mean": 1706643.75,
+          "median": 1700050.0,
+          "stdev": 54609.779271903164,
+          "min": 1612200,
+          "max": 1929200,
+          "p05": 1644950.0,
+          "p95": 1817984.9999999998
+        },
+        "1": {
+          "count": 128,
+          "mean": 1715903.125,
+          "median": 1707400.0,
+          "stdev": 92194.2667675336,
+          "min": 1608900,
+          "max": 2518400,
+          "p05": 1641520.0,
+          "p95": 1834440.0
+        }
+      },
+      "BCH17": {
+        "0": {
+          "count": 128,
+          "mean": 1721492.96875,
+          "median": 1702200.0,
+          "stdev": 134027.8500754285,
+          "min": 1606400,
+          "max": 3040200,
+          "p05": 1642065.0,
+          "p95": 1809145.0
+        },
+        "1": {
+          "count": 128,
+          "mean": 1712778.125,
+          "median": 1700900.0,
+          "stdev": 65623.64411797652,
+          "min": 1609600,
+          "max": 1942100,
+          "p05": 1633775.0,
+          "p95": 1861300.0
+        }
+      }
+    },
+    "decode_block_bch0_vs": {
+      "BCH1": {
+        "baseline": "BCH0",
+        "other": "BCH1",
+        "metric": "elapsed_ns",
+        "direction": {
+          "elapsed_ns": "other-minus-baseline"
+        },
+        "difference": -4257.421875,
+        "baseline_mean": 1712597.65625,
+        "other_mean": 1708340.234375,
+        "label_permutation": {
+          "p_value": 0.4868782804298925,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "welch": {
+          "difference": -4257.421875,
+          "t": -0.7064413719918968,
+          "tail": "normal approximation",
+          "p_value": 0.4799137001422385
+        },
+        "rank_biserial_correlation": -0.0242919921875,
+        "paired_round_cluster_count": 128,
+        "round_label_permutation": {
+          "method": "paired round sign flips",
+          "extreme": 1721,
+          "p_value": 0.4303924018995251,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "cluster_bootstrap": {
+          "resamples": 2000,
+          "mean_difference": -4257.421875,
+          "method": "paired round means, nearest-rank percentiles",
+          "ci95": [
+            -14440.625,
+            5888.671875
+          ]
+        },
+        "holm": {
+          "rank": 1,
+          "adjusted_p_value": 1.0,
+          "family": "bch:elapsed_ns:pooled-v1"
+        }
+      },
+      "BCH16": {
+        "baseline": "BCH0",
+        "other": "BCH16",
+        "metric": "elapsed_ns",
+        "direction": {
+          "elapsed_ns": "other-minus-baseline"
+        },
+        "difference": -1324.21875,
+        "baseline_mean": 1712597.65625,
+        "other_mean": 1711273.4375,
+        "label_permutation": {
+          "p_value": 0.8540364908772807,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "welch": {
+          "difference": -1324.21875,
+          "t": -0.20164891886674624,
+          "tail": "normal approximation",
+          "p_value": 0.8401911989748747
+        },
+        "rank_biserial_correlation": 0.0074310302734375,
+        "paired_round_cluster_count": 128,
+        "round_label_permutation": {
+          "method": "paired round sign flips",
+          "extreme": 3436,
+          "p_value": 0.8590352411897025,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "cluster_bootstrap": {
+          "resamples": 2000,
+          "mean_difference": -1324.21875,
+          "method": "paired round means, nearest-rank percentiles",
+          "ci95": [
+            -13725.78125,
+            11718.359375
+          ]
+        },
+        "holm": {
+          "rank": 3,
+          "adjusted_p_value": 1.0,
+          "family": "bch:elapsed_ns:pooled-v1"
+        }
+      },
+      "BCH17": {
+        "baseline": "BCH0",
+        "other": "BCH17",
+        "metric": "elapsed_ns",
+        "direction": {
+          "elapsed_ns": "other-minus-baseline"
+        },
+        "difference": 4537.890625,
+        "baseline_mean": 1712597.65625,
+        "other_mean": 1717135.546875,
+        "label_permutation": {
+          "p_value": 0.5951012246938265,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "welch": {
+          "difference": 4537.890625,
+          "t": 0.566781390297612,
+          "tail": "normal approximation",
+          "p_value": 0.5708627156433397
+        },
+        "rank_biserial_correlation": 0.01025390625,
+        "paired_round_cluster_count": 128,
+        "round_label_permutation": {
+          "method": "paired round sign flips",
+          "extreme": 2308,
+          "p_value": 0.5771057235691077,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "cluster_bootstrap": {
+          "resamples": 2000,
+          "mean_difference": 4537.890625,
+          "method": "paired round means, nearest-rank percentiles",
+          "ci95": [
+            -8804.6875,
+            21044.53125
+          ]
+        },
+        "holm": {
+          "rank": 2,
+          "adjusted_p_value": 1.0,
+          "family": "bch:elapsed_ns:pooled-v1"
+        }
+      }
+    },
+    "decode_block_stratified_bch0_vs": {
+      "0": {
+        "BCH1": {
+          "baseline": "BCH0",
+          "other": "BCH1",
+          "metric": "elapsed_ns",
+          "direction": {
+            "elapsed_ns": "other-minus-baseline"
+          },
+          "difference": -437.5,
+          "baseline_mean": 1710429.6875,
+          "other_mean": 1709992.1875,
+          "label_permutation": {
+            "p_value": 0.9530117470632342,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "welch": {
+            "difference": -437.5,
+            "t": -0.05041020923247705,
+            "tail": "normal approximation",
+            "p_value": 0.9597955009403678
+          },
+          "rank_biserial_correlation": 0.0372314453125,
+          "paired_round_cluster_count": 128,
+          "round_label_permutation": {
+            "method": "paired round sign flips",
+            "extreme": 3856,
+            "p_value": 0.9640089977505624,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "cluster_bootstrap": {
+            "resamples": 2000,
+            "mean_difference": -437.5,
+            "method": "paired round means, nearest-rank percentiles",
+            "ci95": [
+              -16397.65625,
+              15252.34375
+            ]
+          },
+          "holm": {
+            "rank": 6,
+            "adjusted_p_value": 1.0,
+            "family": "bch:elapsed_ns:weight-block-strata-v1"
+          }
+        },
+        "BCH16": {
+          "baseline": "BCH0",
+          "other": "BCH16",
+          "metric": "elapsed_ns",
+          "direction": {
+            "elapsed_ns": "other-minus-baseline"
+          },
+          "difference": -3785.9375,
+          "baseline_mean": 1710429.6875,
+          "other_mean": 1706643.75,
+          "label_permutation": {
+            "p_value": 0.6673331667083229,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "welch": {
+            "difference": -3785.9375,
+            "t": -0.44625851816608475,
+            "tail": "normal approximation",
+            "p_value": 0.6554105168168411
+          },
+          "rank_biserial_correlation": 0.01019287109375,
+          "paired_round_cluster_count": 128,
+          "round_label_permutation": {
+            "method": "paired round sign flips",
+            "extreme": 2615,
+            "p_value": 0.6538365408647838,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "cluster_bootstrap": {
+            "resamples": 2000,
+            "mean_difference": -3785.9375,
+            "method": "paired round means, nearest-rank percentiles",
+            "ci95": [
+              -19952.34375,
+              11314.84375
+            ]
+          },
+          "holm": {
+            "rank": 3,
+            "adjusted_p_value": 1.0,
+            "family": "bch:elapsed_ns:weight-block-strata-v1"
+          }
+        },
+        "BCH17": {
+          "baseline": "BCH0",
+          "other": "BCH17",
+          "metric": "elapsed_ns",
+          "direction": {
+            "elapsed_ns": "other-minus-baseline"
+          },
+          "difference": 11063.28125,
+          "baseline_mean": 1710429.6875,
+          "other_mean": 1721492.96875,
+          "label_permutation": {
+            "p_value": 0.47513121719570106,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "welch": {
+            "difference": 11063.28125,
+            "t": 0.8047041893270638,
+            "tail": "normal approximation",
+            "p_value": 0.42099040150160827
+          },
+          "rank_biserial_correlation": 0.0489501953125,
+          "paired_round_cluster_count": 128,
+          "round_label_permutation": {
+            "method": "paired round sign flips",
+            "extreme": 1900,
+            "p_value": 0.47513121719570106,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "cluster_bootstrap": {
+            "resamples": 2000,
+            "mean_difference": 11063.28125,
+            "method": "paired round means, nearest-rank percentiles",
+            "ci95": [
+              -12094.53125,
+              40864.0625
+            ]
+          },
+          "holm": {
+            "rank": 2,
+            "adjusted_p_value": 1.0,
+            "family": "bch:elapsed_ns:weight-block-strata-v1"
+          }
+        }
+      },
+      "1": {
+        "BCH1": {
+          "baseline": "BCH0",
+          "other": "BCH1",
+          "metric": "elapsed_ns",
+          "direction": {
+            "elapsed_ns": "other-minus-baseline"
+          },
+          "difference": -8077.34375,
+          "baseline_mean": 1714765.625,
+          "other_mean": 1706688.28125,
+          "label_permutation": {
+            "p_value": 0.348162959260185,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "welch": {
+            "difference": -8077.34375,
+            "t": -0.9625995208259637,
+            "tail": "normal approximation",
+            "p_value": 0.33574853810567507
+          },
+          "rank_biserial_correlation": -0.08160400390625,
+          "paired_round_cluster_count": 128,
+          "round_label_permutation": {
+            "method": "paired round sign flips",
+            "extreme": 1073,
+            "p_value": 0.26843289177705576,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "cluster_bootstrap": {
+            "resamples": 2000,
+            "mean_difference": -8077.34375,
+            "method": "paired round means, nearest-rank percentiles",
+            "ci95": [
+              -22170.3125,
+              5870.3125
+            ]
+          },
+          "holm": {
+            "rank": 1,
+            "adjusted_p_value": 1.0,
+            "family": "bch:elapsed_ns:weight-block-strata-v1"
+          }
+        },
+        "BCH16": {
+          "baseline": "BCH0",
+          "other": "BCH16",
+          "metric": "elapsed_ns",
+          "direction": {
+            "elapsed_ns": "other-minus-baseline"
+          },
+          "difference": 1137.5,
+          "baseline_mean": 1714765.625,
+          "other_mean": 1715903.125,
+          "label_permutation": {
+            "p_value": 0.9150212446888278,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "welch": {
+            "difference": 1137.5,
+            "t": 0.11330147875439385,
+            "tail": "normal approximation",
+            "p_value": 0.9097915449147426
+          },
+          "rank_biserial_correlation": 0.00628662109375,
+          "paired_round_cluster_count": 128,
+          "round_label_permutation": {
+            "method": "paired round sign flips",
+            "extreme": 3649,
+            "p_value": 0.9122719320169957,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "cluster_bootstrap": {
+            "resamples": 2000,
+            "mean_difference": 1137.5,
+            "method": "paired round means, nearest-rank percentiles",
+            "ci95": [
+              -16358.59375,
+              19838.28125
+            ]
+          },
+          "holm": {
+            "rank": 5,
+            "adjusted_p_value": 1.0,
+            "family": "bch:elapsed_ns:weight-block-strata-v1"
+          }
+        },
+        "BCH17": {
+          "baseline": "BCH0",
+          "other": "BCH17",
+          "metric": "elapsed_ns",
+          "direction": {
+            "elapsed_ns": "other-minus-baseline"
+          },
+          "difference": -1987.5,
+          "baseline_mean": 1714765.625,
+          "other_mean": 1712778.125,
+          "label_permutation": {
+            "p_value": 0.8025493626593352,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "welch": {
+            "difference": -1987.5,
+            "t": -0.24096134429580496,
+            "tail": "normal approximation",
+            "p_value": 0.8095850766436223
+          },
+          "rank_biserial_correlation": -0.02606201171875,
+          "paired_round_cluster_count": 128,
+          "round_label_permutation": {
+            "method": "paired round sign flips",
+            "extreme": 3168,
+            "p_value": 0.7920519870032492,
+            "permutations": 4000,
+            "p_value_resolution": 0.00024993751562109475
+          },
+          "cluster_bootstrap": {
+            "resamples": 2000,
+            "mean_difference": -1987.5,
+            "method": "paired round means, nearest-rank percentiles",
+            "ci95": [
+              -15671.09375,
+              11718.75
+            ]
+          },
+          "holm": {
+            "rank": 4,
+            "adjusted_p_value": 1.0,
+            "family": "bch:elapsed_ns:weight-block-strata-v1"
+          }
+        }
+      }
+    },
+    "multiple_comparison": {
+      "preregistered": true,
+      "family": "bch:elapsed_ns:pooled-v1",
+      "family_size": 3,
+      "method": "Holm step-down"
+    },
+    "stratified_multiple_comparison": {
+      "preregistered": true,
+      "family": "bch:elapsed_ns:weight-block-strata-v1",
+      "family_size": 6,
+      "method": "Holm step-down"
+    },
+    "positive_control": {
+      "synthetic": true,
+      "recovered_offset": 1000.0,
+      "included_in_measured_records": false,
+      "offset": 1000,
+      "offset_recovered": true,
+      "baseline": "BCH0",
+      "other": "BCH1",
+      "metric": "elapsed_ns"
+    },
+    "input_accounting": {
+      "distinct_key_count": 0,
+      "distinct_fixture_count": 4,
+      "distinct_input_count": 8,
+      "repeated_measurement_count": 1016,
+      "total_records": 1024,
+      "repeated_measurements_are_independent_inputs": false
+    },
+    "bch_stratification": "Comparisons are preregistered separately for each BCH weight and block; pooled results remain descriptive and retain their own Holm family."
+  }
+}

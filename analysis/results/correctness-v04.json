@@ -1,0 +1,76 @@
+{
+  "schema": "vcb-v04-selector-correctness-v1",
+  "scope": "ideal independent CBD streams, key-averaged worst message, two blocks",
+  "v_radius": 7,
+  "thresholds": [
+    201,
+    617,
+    1033
+  ],
+  "w_profiles": [
+    {
+      "slots": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "residues": 1281
+    },
+    {
+      "slots": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "residues": 253
+    },
+    {
+      "slots": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "residues": 514
+    },
+    {
+      "slots": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "residues": 1281
+    }
+  ],
+  "markers": {
+    "x": "15/13",
+    "y": "5/6",
+    "s": "3/5"
+  },
+  "cutoffs": {
+    "double": 480,
+    "r": 400
+  },
+  "denominator_bits": 416,
+  "per_block_upper_numerators": {
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "15": 1,
+    "16": 1752588931270446727,
+    "17:many_double": 6964512318923182997583,
+    "17:few_double_many_r": 211217272415348021994,
+    "17:few_double_few_r": 16256401570895323
+  },
+  "two_block_upper_numerator": 14354996873342744723274,
+  "strict_bound": "2^-342"
+}

@@ -1,0 +1,882 @@
+{
+  "schema": "vcb-kem-v0.4-pke-native-timing-v1",
+  "metadata": {
+    "status": "current native full-decapsulation local retest; not a constant-time certification",
+    "timestamp_utc": "2026-12-24T03:26:29.109861+00:00",
+    "python": "3.14.8 free-threading build (main, Dec 24 2026, 11:22:44) [GCC 14.2.0]",
+    "gil_enabled": false,
+    "python_implementation": "CPython",
+    "python_executable": "/opt/vcb-3148/free/bin/python3.14t",
+    "os": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "",
+    "cpu_count": 20,
+    "command": "/opt/vcb-3148/free/bin/python3.14t -B analysis/pke_native_timing.py",
+    "cwd": "/root/vcb-check.aE7Q0PWt/gcc",
+    "source_sha256": {
+      "src/vcb_kem/_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
+      "src/vcb_kem/bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
+      "src/vcb_kem/kem.py": "9897757b5aa77f469fce1ed3e08ec3b3d7867d0922c7e42beef86dac1f1e8f9c",
+      "src/vcb_kem/pke.py": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0",
+      "src/vcb_kem/modulation.py": "510f41204dd527f1aa5b34203396dc0e2bc8af27eda8d1c8669610b414737ead",
+      "src/vcb_kem/codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
+      "src/vcb_kem/randomness.py": "dba503843ed0164d0c16657aca1796c5a7a75c304b876e83e5a9c59e9247727b",
+      "src/vcb_kem/ring.py": "c427e0aa76b104e98867bd865ac24db057d9baeaa01d0d8c33cfdc5dfcef336b",
+      "src/vcb_kem/params.py": "361d149453191ef99cd9eb601c5234836d49a07bd8ebf5af5ed850b438a0ec79",
+      "src/vcb_kem/_bch_native.c": "5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b",
+      "src/vcb_kem/_pke_native.c": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e",
+      "scripts/build_native.py": "73a257e45d4b35f8342ae18b9264cfff6703f4ef070c921be348be943046b348",
+      "scripts/build.py": "f8091c995925b550131a30a0df85284b08b6f68090819f97e3e15bfccaafa514",
+      "analysis/side_channel.py": "245092493de8c52c641dc1b9ff0e2755340c77c4dd81ee108de73b441b2ec9c4",
+      "analysis/platform_metadata.py": "d9c571a244362c2278d8c7fad80f3f0fe2d5d56f4078c67acb5e65c092de63ce",
+      "tests/vectors/kem.json": "0cd729485abc2d6131989fa418c3ac322a2abd3fc1428050206402810bebdf55",
+      "analysis/cpu_cycles.py": "c555365b2efae74750508f77dd6a94bc6b92c0658d657761c914b960eb23eeae",
+      "analysis/pke_native_timing.py": "3698a77ba632f2d2af4353ea96abed4ca41cec44101ca5d74918fe3334318ac7",
+      "analysis/release_timing.py": "2f00ce8940416fea6ec97890dc5f7d2f3fa9a3fbe8ec51b384578fb60b4d0b7b",
+      "analysis/small_stack.py": "106f7fddad6d7582aa743665c93ed3e32ca453f65aca1b46a61a7682525168fe",
+      "analysis/native_audit.py": "f824781e4e040214023ad2f1ef8ce240abe237b1a0747bb9c647ba4be589bb9e"
+    },
+    "native_binaries": {
+      "pke": {
+        "path": "/root/.cache/vcb-kem/native-v1/_pke_native-90b87b59476ef401-6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7/_pke_native.cpython-314t-x86_64-linux-gnu.so",
+        "sha256": "6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7",
+        "build": {
+          "schema": "vcb-native-build-v1",
+          "module": "_pke_native",
+          "created_utc": "2026-12-24T03:23:24.115717+00:00",
+          "target": {
+            "implementation": "cpython",
+            "python_version": [
+              3,
+              14,
+              8
+            ],
+            "cache_tag": "cpython-314",
+            "soabi": "cpython-314t-x86_64-linux-gnu",
+            "ext_suffix": ".cpython-314t-x86_64-linux-gnu.so",
+            "platform": "linux-x86_64",
+            "machine": "x86_64",
+            "pointer_bits": 64,
+            "byteorder": "little",
+            "debug": false,
+            "gil_disabled": true
+          },
+          "target_id": "cpython-314t-linux-x86_64",
+          "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+          "python_sources": {
+            "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
+            "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
+            "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+            "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
+            "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
+            "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
+            "kem.py": "9897757b5aa77f469fce1ed3e08ec3b3d7867d0922c7e42beef86dac1f1e8f9c",
+            "modulation.py": "510f41204dd527f1aa5b34203396dc0e2bc8af27eda8d1c8669610b414737ead",
+            "params.py": "361d149453191ef99cd9eb601c5234836d49a07bd8ebf5af5ed850b438a0ec79",
+            "pke.py": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0",
+            "psk.py": "cb3a1bde5f746f0a6feadb4c883b97cb546a3dcbb5c63528786142ec2cbb5144",
+            "pure_public_v5.py": "6cebcbde820a16b609750069a0853f9fff34102a94135bf69b7672c55a701cec",
+            "randomness.py": "dba503843ed0164d0c16657aca1796c5a7a75c304b876e83e5a9c59e9247727b",
+            "ring.py": "c427e0aa76b104e98867bd865ac24db057d9baeaa01d0d8c33cfdc5dfcef336b"
+          },
+          "source": {
+            "path": "src/vcb_kem/_pke_native.c",
+            "name": "_pke_native.c",
+            "sha256": "0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e"
+          },
+          "binary": {
+            "filename": "_pke_native.cpython-314t-x86_64-linux-gnu.so",
+            "sha256": "6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7",
+            "format": "ELF",
+            "machine": 62,
+            "type": 3
+          },
+          "debug_symbols": [],
+          "compiler": {
+            "family": "gcc",
+            "path": "/usr/bin/gcc",
+            "prefix": [
+              "/usr/bin/gcc"
+            ],
+            "version": {
+              "argv": [
+                "/usr/bin/gcc",
+                "--version"
+              ],
+              "returncode": 0,
+              "stdout": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+              "stderr": ""
+            },
+            "config_probe": null,
+            "macros_probe": {
+              "argv": [
+                "/usr/bin/gcc",
+                "-dM",
+                "-E",
+                "-"
+              ],
+              "returncode": 0,
+              "stdout": "#define __DBL_MIN_EXP__ (-1021)\n#define __UINT_LEAST16_MAX__ 0xffff\n#define __FLT16_HAS_QUIET_NAN__ 1\n#define __ATOMIC_ACQUIRE 2\n#define __WCHAR_MAX__ 0x7fffffff\n#define __FLT128_MAX_10_EXP__ 4932\n#define __FLT_MIN__ 1.17549435082228750796873653722224568e-38F\n#define __GCC_IEC_559_COMPLEX 2\n#define __UINT_LEAST8_TYPE__ unsigned char\n#define __SIZEOF_FLOAT80__ 16\n#define __BFLT16_DENORM_MIN__ 9.18354961579912115600575419704879436e-41BF16\n#define __INTMAX_C(c) c ## L\n#define __CHAR_BIT__ 8\n#define __UINT8_MAX__ 0xff\n#define __SCHAR_WIDTH__ 8\n#define __WINT_MAX__ 0xffffffffU\n#define __FLT32_MIN_EXP__ (-125)\n#define __BFLT16_NORM_MAX__ 3.38953138925153547590470800371487867e+38BF16\n#define __BFLT16_MIN_10_EXP__ (-37)\n#define __ORDER_LITTLE_ENDIAN__ 1234\n#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_2 1\n#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_4 1\n#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_8 1\n#define __GCC_ATOMIC_CHAR_LOCK_FREE 2\n#define __GCC_IEC_559 2\n#define __FLT32X_DECIMAL_DIG__ 17\n#define __FLT_EVAL_METHOD__ 0\n#define __FLT64_DECIMAL_DIG__ 17\n#define __GCC_ATOMIC_CHAR32_T_LOCK_FREE 2\n#define __UINT_FAST64_MAX__ 0xffffffffffffffffUL\n#define __SIG_ATOMIC_TYPE__ int\n#define __DBL_MIN_10_EXP__ (-307)\n#define __FINITE_MATH_ONLY__ 0\n#define __FLT32X_MAX_EXP__ 1024\n#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_1 1\n#define __FLT32_HAS_DENORM__ 1\n#define __UINT_FAST8_MAX__ 0xff\n#define __FLT32_MAX_10_EXP__ 38\n#define __DEC64_MAX_EXP__ 385\n#define __INT8_C(c) c\n#define __INT_LEAST8_WIDTH__ 8\n#define __UINT_LEAST64_MAX__ 0xffffffffffffffffUL\n#define __SHRT_MAX__ 0x7fff\n#define __LDBL_MAX__ 1.18973149535723176502126385303097021e+4932L\n#define __FLT64X_MAX_10_EXP__ 4932\n#define __BFLT16_MAX_10_EXP__ 38\n#define __BFLT16_MAX_EXP__ 128\n#define __LDBL_IS_IEC_60559__ 1\n#define __FLT64X_HAS_QUIET_NAN__ 1\n#define __UINT_LEAST8_MAX__ 0xff\n#define __GCC_ATOMIC_BOOL_LOCK_FREE 2\n#define __FLT128_DENORM_MIN__ 6.47517511943802511092443895822764655e-4966F128\n#define __UINTMAX_TYPE__ long unsigned int\n#define __BFLT16_DECIMAL_DIG__ 4\n#define __linux 1\n#define __DEC32_EPSILON__ 1E-6DF\n#define __FLT_EVAL_METHOD_TS_18661_3__ 0\n#define __UINT32_MAX__ 0xffffffffU\n#define __DBL_DENORM_MIN__ ((double)4.94065645841246544176568792868221372e-324L)\n#define __FLT128_MIN_EXP__ (-16381)\n#define __WINT_MIN__ 0U\n#define __FLT128_MIN_10_EXP__ (-4931)\n#define __FLT32X_IS_IEC_60559__ 1\n#define __INT_LEAST16_WIDTH__ 16\n#define __SCHAR_MAX__ 0x7f\n#define __FLT128_MANT_DIG__ 113\n#define __WCHAR_MIN__ (-__WCHAR_MAX__ - 1)\n#define __INT64_C(c) c ## L\n#define __GCC_ATOMIC_POINTER_LOCK_FREE 2\n#define __ATOMIC_SEQ_CST 5\n#define __unix 1\n#define __INT_LEAST64_MAX__ 0x7fffffffffffffffL\n#define __FLT32X_MANT_DIG__ 53\n#define __FLT64X_EPSILON__ 1.08420217248550443400745280086994171e-19F64x\n#define __STDC_HOSTED__ 1\n#define __DEC64_MIN_EXP__ (-382)\n#define __DBL_DIG__ 15\n#define __FLT_EPSILON__ 1.19209289550781250000000000000000000e-7F\n#define __SHRT_WIDTH__ 16\n#define __FLT32_IS_IEC_60559__ 1\n#define __LDBL_MIN__ 3.36210314311209350626267781732175260e-4932L\n#define __STDC_UTF_16__ 1\n#define __DBL_IS_IEC_60559__ 1\n#define __DEC32_MAX__ 9.999999E96DF\n#define __FLT64X_DENORM_MIN__ 3.64519953188247460252840593361941982e-4951F64x\n#define __FLT32X_HAS_INFINITY__ 1\n#define __unix__ 1\n#define __INT_WIDTH__ 32\n#define __STDC_IEC_559__ 1\n#define __STDC_ISO_10646__ 201706L\n#define __DECIMAL_DIG__ 21\n#define __STDC_IEC_559_COMPLEX__ 1\n#define __FLT64_EPSILON__ 2.22044604925031308084726333618164062e-16F64\n#define __gnu_linux__ 1\n#define __FLT64X_MIN_10_EXP__ (-4931)\n#define __LDBL_HAS_QUIET_NAN__ 1\n#define __FLT16_MIN_EXP__ (-13)\n#define __FLT64_MANT_DIG__ 53\n#define __FLT64X_MANT_DIG__ 64\n#define __BFLT16_DIG__ 2\n#define __GNUC__ 14\n#define __pie__ 2\n#define __MMX__ 1\n#define __FLT_HAS_DENORM__ 1\n#define __SIZEOF_LONG_DOUBLE__ 16\n#define __BIGGEST_ALIGNMENT__ 16\n#define __FLT64_MAX_10_EXP__ 308\n#define __BFLT16_IS_IEC_60559__ 0\n#define __FLT16_MAX_10_EXP__ 4\n#define __DBL_MAX__ ((double)1.79769313486231570814527423731704357e+308L)\n#define __INT_FAST32_MAX__ 0x7fffffffffffffffL\n#define __DBL_HAS_INFINITY__ 1\n#define __INT64_MAX__ 0x7fffffffffffffffL\n#define __SIZEOF_FLOAT__ 4\n#define __HAVE_SPECULATION_SAFE_VALUE 1\n#define __DEC32_MIN_EXP__ (-94)\n#define __INTPTR_WIDTH__ 64\n#define __UINT_LEAST32_MAX__ 0xffffffffU\n#define __FLT32X_HAS_DENORM__ 1\n#define __INT_FAST16_TYPE__ long int\n#define __MMX_WITH_SSE__ 1\n#define __LDBL_HAS_DENORM__ 1\n#define __SEG_GS 1\n#define __BFLT16_EPSILON__ 7.81250000000000000000000000000000000e-3BF16\n#define __FLT128_HAS_INFINITY__ 1\n#define __DEC32_MIN__ 1E-95DF\n#define __DBL_MAX_EXP__ 1024\n#define __WCHAR_WIDTH__ 32\n#define __FLT32_MAX__ 3.40282346638528859811704183484516925e+38F32\n#define __DEC128_EPSILON__ 1E-33DL\n#define __FLT16_DECIMAL_DIG__ 5\n#define __SSE2_MATH__ 1\n#define __ATOMIC_HLE_RELEASE 131072\n#define __PTRDIFF_MAX__ 0x7fffffffffffffffL\n#define __amd64 1\n#define __ATOMIC_HLE_ACQUIRE 65536\n#define __LONG_LONG_MAX__ 0x7fffffffffffffffLL\n#define __SIZEOF_SIZE_T__ 8\n#define __BFLT16_HAS_INFINITY__ 1\n#define __FLT64X_MIN_EXP__ (-16381)\n#define __SIZEOF_WINT_T__ 4\n#define __LONG_LONG_WIDTH__ 64\n#define __FLT32_MAX_EXP__ 128\n#define __GXX_ABI_VERSION 1019\n#define __FLT_MIN_EXP__ (-125)\n#define __GCC_HAVE_DWARF2_CFI_ASM 1\n#define __INT16_MAX__ 0x7fff\n#define __x86_64 1\n#define __INT_FAST64_TYPE__ long int\n#define __BFLT16_MAX__ 3.38953138925153547590470800371487867e+38BF16\n#define __BFLT16_HAS_DENORM__ 1\n#define __FLT64_DENORM_MIN__ 4.94065645841246544176568792868221372e-324F64\n#define __FLT16_DENORM_MIN__ 5.96046447753906250000000000000000000e-8F16\n#define __FLT128_EPSILON__ 1.92592994438723585305597794258492732e-34F128\n#define __FLT64X_NORM_MAX__ 1.18973149535723176502126385303097021e+4932F64x\n#define __SIZEOF_POINTER__ 8\n#define __SIZE_TYPE__ long unsigned int\n#define __LP64__ 1\n#define __DBL_HAS_QUIET_NAN__ 1\n#define __FLT32X_EPSILON__ 2.22044604925031308084726333618164062e-16F32x\n#define __LDBL_MAX_EXP__ 16384\n#define __DECIMAL_BID_FORMAT__ 1\n#define __FLT64_MIN_EXP__ (-1021)\n#define __FLT64_MIN_10_EXP__ (-307)\n#define __FLT16_MIN_10_EXP__ (-4)\n#define __FLT64X_DECIMAL_DIG__ 21\n#define __DEC128_MIN__ 1E-6143DL\n#define __REGISTER_PREFIX__ \n#define __UINT16_MAX__ 0xffff\n#define __DBL_HAS_DENORM__ 1\n#define __FLT32_MIN__ 1.17549435082228750796873653722224568e-38F32\n#define __UINT8_TYPE__ unsigned char\n#define __FLT_DIG__ 6\n#define __NO_INLINE__ 1\n#define __DEC_EVAL_METHOD__ 2\n#define __FLT_MANT_DIG__ 24\n#define __LDBL_DECIMAL_DIG__ 21\n#define __VERSION__ \"14.2.0\"\n#define __UINT64_C(c) c ## UL\n#define _STDC_PREDEF_H 1\n#define __INT_LEAST32_MAX__ 0x7fffffff\n#define __GCC_ATOMIC_INT_LOCK_FREE 2\n#define __FLT128_MAX_EXP__ 16384\n#define __FLT32_MANT_DIG__ 24\n#define __FLOAT_WORD_ORDER__ __ORDER_LITTLE_ENDIAN__\n#define __FLT32X_MIN_EXP__ (-1021)\n#define __STDC_IEC_60559_COMPLEX__ 201404L\n#define __BFLT16_MIN__ 1.17549435082228750796873653722224568e-38BF16\n#define __FLT128_HAS_DENORM__ 1\n#define __FLT32_DECIMAL_DIG__ 9\n#define __FLT128_DIG__ 33\n#define __INT32_C(c) c\n#define __DEC64_EPSILON__ 1E-15DD\n#define __ORDER_PDP_ENDIAN__ 3412\n#define __DEC128_MIN_EXP__ (-6142)\n#define __DEC128_MAX__ 9.999999999999999999999999999999999E6144DL\n#define __INT_FAST32_TYPE__ long int\n#define __UINT_LEAST16_TYPE__ short unsigned int\n#define __DEC128_MAX_EXP__ 6145\n#define unix 1\n#define __UINT64_MAX__ 0xffffffffffffffffUL\n#define __FLT_IS_IEC_60559__ 1\n#define __GNUC_WIDE_EXECUTION_CHARSET_NAME \"UTF-32LE\"\n#define __FLT64X_DIG__ 18\n#define __INT8_TYPE__ signed char\n#define __ELF__ 1\n#define __GCC_ASM_FLAG_OUTPUTS__ 1\n#define __UINT32_TYPE__ unsigned int\n#define __BFLT16_HAS_QUIET_NAN__ 1\n#define __FLT_RADIX__ 2\n#define __INT_LEAST16_TYPE__ short int\n#define __LDBL_EPSILON__ 1.08420217248550443400745280086994171e-19L\n#define __UINTMAX_C(c) c ## UL\n#define __FLT16_DIG__ 3\n#define __SSE_MATH__ 1\n#define __k8 1\n#define __FLT32X_MIN__ 2.22507385850720138309023271733240406e-308F32x\n#define __SIG_ATOMIC_MAX__ 0x7fffffff\n#define __GCC_ATOMIC_WCHAR_T_LOCK_FREE 2\n#define __USER_LABEL_PREFIX__ \n#define __STDC_IEC_60559_BFP__ 201404L\n#define __SIZEOF_PTRDIFF_T__ 8\n#define __FLT64X_HAS_INFINITY__ 1\n#define __FLT32_HAS_INFINITY__ 1\n#define __SIZEOF_LONG__ 8\n#define __LDBL_DIG__ 18\n#define __FLT64_IS_IEC_60559__ 1\n#define __x86_64__ 1\n#define __FLT16_IS_IEC_60559__ 1\n#define __FLT16_MAX_EXP__ 16\n#define __DEC32_SUBNORMAL_MIN__ 0.000001E-95DF\n#define __INT_FAST16_MAX__ 0x7fffffffffffffffL\n#define __GCC_CONSTRUCTIVE_SIZE 64\n#define __FLT64_DIG__ 15\n#define __UINT_FAST32_MAX__ 0xffffffffffffffffUL\n#define __UINT_LEAST64_TYPE__ long unsigned int\n#define __FLT16_EPSILON__ 9.76562500000000000000000000000000000e-4F16\n#define __FLT_HAS_QUIET_NAN__ 1\n#define __FLT_MAX_10_EXP__ 38\n#define __LONG_MAX__ 0x7fffffffffffffffL\n#define __FLT64X_HAS_DENORM__ 1\n#define __DEC128_SUBNORMAL_MIN__ 0.000000000000000000000000000000001E-6143DL\n#define __FLT_HAS_INFINITY__ 1\n#define __GNUC_EXECUTION_CHARSET_NAME \"UTF-8\"\n#define __UINT_FAST16_TYPE__ long unsigned int\n#define __DEC64_MAX__ 9.999999999999999E384DD\n#define __INT_FAST32_WIDTH__ 64\n#define __CHAR16_TYPE__ short unsigned int\n#define __PRAGMA_REDEFINE_EXTNAME 1\n#define __SIZE_WIDTH__ 64\n#define __SEG_FS 1\n#define __BITINT_MAXWIDTH__ 65535\n#define __INT_LEAST16_MAX__ 0x7fff\n#define __FLT16_NORM_MAX__ 6.55040000000000000000000000000000000e+4F16\n#define __DEC64_MANT_DIG__ 16\n#define __FLT32_DENORM_MIN__ 1.40129846432481707092372958328991613e-45F32\n#define __SIG_ATOMIC_WIDTH__ 32\n#define __INT_LEAST64_TYPE__ long int\n#define __INT16_TYPE__ short int\n#define __INT_LEAST8_TYPE__ signed char\n#define __FLT16_MAX__ 6.55040000000000000000000000000000000e+4F16\n#define __FLT128_MIN__ 3.36210314311209350626267781732175260e-4932F128\n#define __STDC_VERSION__ 201710L\n#define __SIZEOF_INT__ 4\n#define __DEC32_MAX_EXP__ 97\n#define __INT_FAST8_MAX__ 0x7f\n#define __FLT128_MAX__ 1.18973149535723176508575932662800702e+4932F128\n#define __INTPTR_MAX__ 0x7fffffffffffffffL\n#define linux 1\n#define __FLT64_HAS_QUIET_NAN__ 1\n#define __FLT32_MIN_10_EXP__ (-37)\n#define __FLT32X_DIG__ 15\n#define __UINT16_C(c) c\n#define __PTRDIFF_WIDTH__ 64\n#define __LDBL_MANT_DIG__ 64\n#define __INT_FAST16_WIDTH__ 64\n#define __FLT64_HAS_INFINITY__ 1\n#define __FLT64X_MAX__ 1.18973149535723176502126385303097021e+4932F64x\n#define __FLT16_HAS_INFINITY__ 1\n#define __SIG_ATOMIC_MIN__ (-__SIG_ATOMIC_MAX__ - 1)\n#define __code_model_small__ 1\n#define __GCC_ATOMIC_LONG_LOCK_FREE 2\n#define __DEC32_MANT_DIG__ 7\n#define __FLT16_MANT_DIG__ 11\n#define __k8__ 1\n#define __INTPTR_TYPE__ long int\n#define __UINT16_TYPE__ short unsigned int\n#define __WCHAR_TYPE__ int\n#define __pic__ 2\n#define __UINTPTR_MAX__ 0xffffffffffffffffUL\n#define __INT_FAST64_WIDTH__ 64\n#define __LDBL_HAS_INFINITY__ 1\n#define __INT_FAST64_MAX__ 0x7fffffffffffffffL\n#define __GCC_ATOMIC_TEST_AND_SET_TRUEVAL 1\n#define __FLT_NORM_MAX__ 3.40282346638528859811704183484516925e+38F\n#define __FLT64X_MAX_EXP__ 16384\n#define __UINT_FAST64_TYPE__ long unsigned int\n#define __BFLT16_MIN_EXP__ (-125)\n#define __INT_MAX__ 0x7fffffff\n#define __linux__ 1\n#define __INT64_TYPE__ long int\n#define __FLT_MAX_EXP__ 128\n#define __ORDER_BIG_ENDIAN__ 4321\n#define __DBL_MANT_DIG__ 53\n#define __SIZEOF_FLOAT128__ 16\n#define __BFLT16_MANT_DIG__ 8\n#define __GCC_ATOMIC_CHAR16_T_LOCK_FREE 2\n#define __DEC64_MIN__ 1E-383DD\n#define __WINT_TYPE__ unsigned int\n#define __UINT_LEAST32_TYPE__ unsigned int\n#define __SIZEOF_SHORT__ 2\n#define __FLT32_NORM_MAX__ 3.40282346638528859811704183484516925e+38F32\n#define __SSE__ 1\n#define __LDBL_MIN_EXP__ (-16381)\n#define __FLT64_MAX__ 1.79769313486231570814527423731704357e+308F64\n#define __amd64__ 1\n#define __WINT_WIDTH__ 32\n#define __INT_LEAST8_MAX__ 0x7f\n#define __INT_LEAST64_WIDTH__ 64\n#define __FLT32X_MAX_10_EXP__ 308\n#define __SIZEOF_INT128__ 16\n#define __FLT16_MIN__ 6.10351562500000000000000000000000000e-5F16\n#define __FLT64X_IS_IEC_60559__ 1\n#define __LDBL_MAX_10_EXP__ 4932\n#define __ATOMIC_RELAXED 0\n#define __DBL_EPSILON__ ((double)2.22044604925031308084726333618164062e-16L)\n#define __INT_LEAST32_TYPE__ int\n#define _LP64 1\n#define __UINT8_C(c) c\n#define __FLT64_MAX_EXP__ 1024\n#define __SIZEOF_WCHAR_T__ 4\n#define __UINT64_TYPE__ long unsigned int\n#define __GNUC_PATCHLEVEL__ 0\n#define __FLT128_NORM_MAX__ 1.18973149535723176508575932662800702e+4932F128\n#define __FLT64_NORM_MAX__ 1.79769313486231570814527423731704357e+308F64\n#define __FLT128_HAS_QUIET_NAN__ 1\n#define __INTMAX_MAX__ 0x7fffffffffffffffL\n#define __INT_FAST8_TYPE__ signed char\n#define __FLT64X_MIN__ 3.36210314311209350626267781732175260e-4932F64x\n#define __GNUC_STDC_INLINE__ 1\n#define __FLT64_HAS_DENORM__ 1\n#define __FLT32_EPSILON__ 1.19209289550781250000000000000000000e-7F32\n#define __FLT16_HAS_DENORM__ 1\n#define __DBL_DECIMAL_DIG__ 17\n#define __STDC_UTF_32__ 1\n#define __INT_FAST8_WIDTH__ 8\n#define __FXSR__ 1\n#define __FLT32X_MAX__ 1.79769313486231570814527423731704357e+308F32x\n#define __DBL_NORM_MAX__ ((double)1.79769313486231570814527423731704357e+308L)\n#define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__\n#define __GCC_DESTRUCTIVE_SIZE 64\n#define __INTMAX_WIDTH__ 64\n#define __FLT32_DIG__ 6\n#define __UINT32_C(c) c ## U\n#define __FLT_DENORM_MIN__ 1.40129846432481707092372958328991613e-45F\n#define __FLT128_IS_IEC_60559__ 1\n#define __INT8_MAX__ 0x7f\n#define __LONG_WIDTH__ 64\n#define __DBL_MIN__ ((double)2.22507385850720138309023271733240406e-308L)\n#define __PIC__ 2\n#define __INT32_MAX__ 0x7fffffff\n#define __UINT_FAST32_TYPE__ long unsigned int\n#define __FLT32X_NORM_MAX__ 1.79769313486231570814527423731704357e+308F32x\n#define __CHAR32_TYPE__ unsigned int\n#define __FLT_MAX__ 3.40282346638528859811704183484516925e+38F\n#define __SSE2__ 1\n#define __INT32_TYPE__ int\n#define __SIZEOF_DOUBLE__ 8\n#define __FLT_MIN_10_EXP__ (-37)\n#define __FLT64_MIN__ 2.22507385850720138309023271733240406e-308F64\n#define __INT_LEAST32_WIDTH__ 32\n#define __INTMAX_TYPE__ long int\n#define __FLT32X_HAS_QUIET_NAN__ 1\n#define __ATOMIC_CONSUME 1\n#define __GNUC_MINOR__ 2\n#define __UINTMAX_MAX__ 0xffffffffffffffffUL\n#define __PIE__ 2\n#define __FLT32X_DENORM_MIN__ 4.94065645841246544176568792868221372e-324F32x\n#define __DBL_MAX_10_EXP__ 308\n#define __LDBL_DENORM_MIN__ 3.64519953188247460252840593361941982e-4951L\n#define __INT16_C(c) c\n#define __ATOMIC_RELEASE 3\n#define __STDC__ 1\n#define __PTRDIFF_TYPE__ long int\n#define __FLT32X_MIN_10_EXP__ (-307)\n#define __UINTPTR_TYPE__ long unsigned int\n#define __DEC64_SUBNORMAL_MIN__ 0.000000000000001E-383DD\n#define __DEC128_MANT_DIG__ 34\n#define __LDBL_MIN_10_EXP__ (-4931)\n#define __SIZEOF_LONG_LONG__ 8\n#define __FLT128_DECIMAL_DIG__ 36\n#define __GCC_ATOMIC_LLONG_LOCK_FREE 2\n#define __FLT32_HAS_QUIET_NAN__ 1\n#define __FLT_DECIMAL_DIG__ 9\n#define __UINT_FAST16_MAX__ 0xffffffffffffffffUL\n#define __LDBL_NORM_MAX__ 1.18973149535723176502126385303097021e+4932L\n#define __GCC_ATOMIC_SHORT_LOCK_FREE 2\n#define __SIZE_MAX__ 0xffffffffffffffffUL\n#define __UINT_FAST8_TYPE__ unsigned char\n#define __ATOMIC_ACQ_REL 4\n",
+              "stderr": ""
+            },
+            "versions": {
+              "__GNUC__": "14",
+              "__GNUC_MINOR__": "2",
+              "__GNUC_PATCHLEVEL__": "0"
+            },
+            "target_probe": {
+              "argv": [
+                "/usr/bin/gcc",
+                "-dumpmachine"
+              ],
+              "returncode": 0,
+              "stdout": "x86_64-linux-gnu\n",
+              "stderr": ""
+            },
+            "target_triple": "x86_64-linux-gnu",
+            "environment": {},
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c11",
+              "-O2",
+              "-g",
+              "-fno-omit-frame-pointer",
+              "-fno-strict-aliasing",
+              "-fPIC",
+              "-fvisibility=hidden",
+              "-fstack-protector-strong",
+              "-Wall",
+              "-Wextra",
+              "-Werror",
+              "-DVCB_SOURCE_SHA256=\"0fb732aaff23a850ed05d76d679316919c21bf28e6242fd3a7300fe41716965e\"",
+              "-DVCB_PYTHON_SHA256=\"90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029\"",
+              "-DVCB_BUILD_ABI=\"cpython-314t-x86_64-linux-gnu\"",
+              "-DVCB_POINTER_BITS=64",
+              "-DVCB_LITTLE_ENDIAN=1",
+              "-DPy_GIL_DISABLED=1",
+              "-I/opt/vcb-3148/free/include/python3.14t",
+              "-I/opt/vcb-3148/free/include/python3.14t",
+              "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/_pke_native.c",
+              "-shared",
+              "-o",
+              "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._pke_native-14jme231/_pke_native.cpython-314t-x86_64-linux-gnu.so"
+            ],
+            "cwd": "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._pke_native-14jme231",
+            "stdout": "",
+            "stderr": "",
+            "returncode": 0
+          },
+          "manifest_sha256": "15ce0177c7c650d7ac008bacfd9c95023fa296783a5d8297db3963bf8be81d8c",
+          "loaded_binary": {
+            "path": "/root/.cache/vcb-kem/native-v1/_pke_native-90b87b59476ef401-6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7/_pke_native.cpython-314t-x86_64-linux-gnu.so",
+            "sha256": "6e27fac2cb81e9b75a3e3bf9f7983d4b3ee10412aef0695b7c35103057c4cdb7",
+            "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+            "suffixes": [
+              ".cpython-314t-x86_64-linux-gnu.so",
+              ".abi3.so",
+              ".so"
+            ],
+            "source": "verified-per-user-copy",
+            "trust_boundary": "CPython extension loaders accept paths rather than verified open handles. The per-user native directory and its access controls are the trust boundary; same-user or administrative attackers who can modify that directory or its parents are not defeated. Copying changes dependent-DLL search locations; companion native dependencies are not authenticated and require a separate trusted search policy. Platforms without trusted-directory support fail closed."
+          },
+          "verified_python_sources": {
+            "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
+            "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
+            "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+            "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
+            "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
+            "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
+            "kem.py": "9897757b5aa77f469fce1ed3e08ec3b3d7867d0922c7e42beef86dac1f1e8f9c",
+            "modulation.py": "510f41204dd527f1aa5b34203396dc0e2bc8af27eda8d1c8669610b414737ead",
+            "params.py": "361d149453191ef99cd9eb601c5234836d49a07bd8ebf5af5ed850b438a0ec79",
+            "pke.py": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0",
+            "psk.py": "cb3a1bde5f746f0a6feadb4c883b97cb546a3dcbb5c63528786142ec2cbb5144",
+            "pure_public_v5.py": "6cebcbde820a16b609750069a0853f9fff34102a94135bf69b7672c55a701cec",
+            "randomness.py": "dba503843ed0164d0c16657aca1796c5a7a75c304b876e83e5a9c59e9247727b",
+            "ring.py": "c427e0aa76b104e98867bd865ac24db057d9baeaa01d0d8c33cfdc5dfcef336b"
+          },
+          "os_name": "posix"
+        }
+      },
+      "bch": {
+        "path": "/root/.cache/vcb-kem/native-v1/_bch_native-90b87b59476ef401-d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a/_bch_native.cpython-314t-x86_64-linux-gnu.so",
+        "sha256": "d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a",
+        "build": {
+          "schema": "vcb-native-build-v1",
+          "module": "_bch_native",
+          "created_utc": "2026-12-24T03:23:23.553376+00:00",
+          "target": {
+            "implementation": "cpython",
+            "python_version": [
+              3,
+              14,
+              8
+            ],
+            "cache_tag": "cpython-314",
+            "soabi": "cpython-314t-x86_64-linux-gnu",
+            "ext_suffix": ".cpython-314t-x86_64-linux-gnu.so",
+            "platform": "linux-x86_64",
+            "machine": "x86_64",
+            "pointer_bits": 64,
+            "byteorder": "little",
+            "debug": false,
+            "gil_disabled": true
+          },
+          "target_id": "cpython-314t-linux-x86_64",
+          "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+          "python_sources": {
+            "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
+            "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
+            "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+            "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
+            "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
+            "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
+            "kem.py": "9897757b5aa77f469fce1ed3e08ec3b3d7867d0922c7e42beef86dac1f1e8f9c",
+            "modulation.py": "510f41204dd527f1aa5b34203396dc0e2bc8af27eda8d1c8669610b414737ead",
+            "params.py": "361d149453191ef99cd9eb601c5234836d49a07bd8ebf5af5ed850b438a0ec79",
+            "pke.py": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0",
+            "psk.py": "cb3a1bde5f746f0a6feadb4c883b97cb546a3dcbb5c63528786142ec2cbb5144",
+            "pure_public_v5.py": "6cebcbde820a16b609750069a0853f9fff34102a94135bf69b7672c55a701cec",
+            "randomness.py": "dba503843ed0164d0c16657aca1796c5a7a75c304b876e83e5a9c59e9247727b",
+            "ring.py": "c427e0aa76b104e98867bd865ac24db057d9baeaa01d0d8c33cfdc5dfcef336b"
+          },
+          "source": {
+            "path": "src/vcb_kem/_bch_native.c",
+            "name": "_bch_native.c",
+            "sha256": "5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b"
+          },
+          "binary": {
+            "filename": "_bch_native.cpython-314t-x86_64-linux-gnu.so",
+            "sha256": "d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a",
+            "format": "ELF",
+            "machine": 62,
+            "type": 3
+          },
+          "debug_symbols": [],
+          "compiler": {
+            "family": "gcc",
+            "path": "/usr/bin/gcc",
+            "prefix": [
+              "/usr/bin/gcc"
+            ],
+            "version": {
+              "argv": [
+                "/usr/bin/gcc",
+                "--version"
+              ],
+              "returncode": 0,
+              "stdout": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+              "stderr": ""
+            },
+            "config_probe": null,
+            "macros_probe": {
+              "argv": [
+                "/usr/bin/gcc",
+                "-dM",
+                "-E",
+                "-"
+              ],
+              "returncode": 0,
+              "stdout": "#define __DBL_MIN_EXP__ (-1021)\n#define __UINT_LEAST16_MAX__ 0xffff\n#define __FLT16_HAS_QUIET_NAN__ 1\n#define __ATOMIC_ACQUIRE 2\n#define __WCHAR_MAX__ 0x7fffffff\n#define __FLT128_MAX_10_EXP__ 4932\n#define __FLT_MIN__ 1.17549435082228750796873653722224568e-38F\n#define __GCC_IEC_559_COMPLEX 2\n#define __UINT_LEAST8_TYPE__ unsigned char\n#define __SIZEOF_FLOAT80__ 16\n#define __BFLT16_DENORM_MIN__ 9.18354961579912115600575419704879436e-41BF16\n#define __INTMAX_C(c) c ## L\n#define __CHAR_BIT__ 8\n#define __UINT8_MAX__ 0xff\n#define __SCHAR_WIDTH__ 8\n#define __WINT_MAX__ 0xffffffffU\n#define __FLT32_MIN_EXP__ (-125)\n#define __BFLT16_NORM_MAX__ 3.38953138925153547590470800371487867e+38BF16\n#define __BFLT16_MIN_10_EXP__ (-37)\n#define __ORDER_LITTLE_ENDIAN__ 1234\n#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_2 1\n#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_4 1\n#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_8 1\n#define __GCC_ATOMIC_CHAR_LOCK_FREE 2\n#define __GCC_IEC_559 2\n#define __FLT32X_DECIMAL_DIG__ 17\n#define __FLT_EVAL_METHOD__ 0\n#define __FLT64_DECIMAL_DIG__ 17\n#define __GCC_ATOMIC_CHAR32_T_LOCK_FREE 2\n#define __UINT_FAST64_MAX__ 0xffffffffffffffffUL\n#define __SIG_ATOMIC_TYPE__ int\n#define __DBL_MIN_10_EXP__ (-307)\n#define __FINITE_MATH_ONLY__ 0\n#define __FLT32X_MAX_EXP__ 1024\n#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_1 1\n#define __FLT32_HAS_DENORM__ 1\n#define __UINT_FAST8_MAX__ 0xff\n#define __FLT32_MAX_10_EXP__ 38\n#define __DEC64_MAX_EXP__ 385\n#define __INT8_C(c) c\n#define __INT_LEAST8_WIDTH__ 8\n#define __UINT_LEAST64_MAX__ 0xffffffffffffffffUL\n#define __SHRT_MAX__ 0x7fff\n#define __LDBL_MAX__ 1.18973149535723176502126385303097021e+4932L\n#define __FLT64X_MAX_10_EXP__ 4932\n#define __BFLT16_MAX_10_EXP__ 38\n#define __BFLT16_MAX_EXP__ 128\n#define __LDBL_IS_IEC_60559__ 1\n#define __FLT64X_HAS_QUIET_NAN__ 1\n#define __UINT_LEAST8_MAX__ 0xff\n#define __GCC_ATOMIC_BOOL_LOCK_FREE 2\n#define __FLT128_DENORM_MIN__ 6.47517511943802511092443895822764655e-4966F128\n#define __UINTMAX_TYPE__ long unsigned int\n#define __BFLT16_DECIMAL_DIG__ 4\n#define __linux 1\n#define __DEC32_EPSILON__ 1E-6DF\n#define __FLT_EVAL_METHOD_TS_18661_3__ 0\n#define __UINT32_MAX__ 0xffffffffU\n#define __DBL_DENORM_MIN__ ((double)4.94065645841246544176568792868221372e-324L)\n#define __FLT128_MIN_EXP__ (-16381)\n#define __WINT_MIN__ 0U\n#define __FLT128_MIN_10_EXP__ (-4931)\n#define __FLT32X_IS_IEC_60559__ 1\n#define __INT_LEAST16_WIDTH__ 16\n#define __SCHAR_MAX__ 0x7f\n#define __FLT128_MANT_DIG__ 113\n#define __WCHAR_MIN__ (-__WCHAR_MAX__ - 1)\n#define __INT64_C(c) c ## L\n#define __GCC_ATOMIC_POINTER_LOCK_FREE 2\n#define __ATOMIC_SEQ_CST 5\n#define __unix 1\n#define __INT_LEAST64_MAX__ 0x7fffffffffffffffL\n#define __FLT32X_MANT_DIG__ 53\n#define __FLT64X_EPSILON__ 1.08420217248550443400745280086994171e-19F64x\n#define __STDC_HOSTED__ 1\n#define __DEC64_MIN_EXP__ (-382)\n#define __DBL_DIG__ 15\n#define __FLT_EPSILON__ 1.19209289550781250000000000000000000e-7F\n#define __SHRT_WIDTH__ 16\n#define __FLT32_IS_IEC_60559__ 1\n#define __LDBL_MIN__ 3.36210314311209350626267781732175260e-4932L\n#define __STDC_UTF_16__ 1\n#define __DBL_IS_IEC_60559__ 1\n#define __DEC32_MAX__ 9.999999E96DF\n#define __FLT64X_DENORM_MIN__ 3.64519953188247460252840593361941982e-4951F64x\n#define __FLT32X_HAS_INFINITY__ 1\n#define __unix__ 1\n#define __INT_WIDTH__ 32\n#define __STDC_IEC_559__ 1\n#define __STDC_ISO_10646__ 201706L\n#define __DECIMAL_DIG__ 21\n#define __STDC_IEC_559_COMPLEX__ 1\n#define __FLT64_EPSILON__ 2.22044604925031308084726333618164062e-16F64\n#define __gnu_linux__ 1\n#define __FLT64X_MIN_10_EXP__ (-4931)\n#define __LDBL_HAS_QUIET_NAN__ 1\n#define __FLT16_MIN_EXP__ (-13)\n#define __FLT64_MANT_DIG__ 53\n#define __FLT64X_MANT_DIG__ 64\n#define __BFLT16_DIG__ 2\n#define __GNUC__ 14\n#define __pie__ 2\n#define __MMX__ 1\n#define __FLT_HAS_DENORM__ 1\n#define __SIZEOF_LONG_DOUBLE__ 16\n#define __BIGGEST_ALIGNMENT__ 16\n#define __FLT64_MAX_10_EXP__ 308\n#define __BFLT16_IS_IEC_60559__ 0\n#define __FLT16_MAX_10_EXP__ 4\n#define __DBL_MAX__ ((double)1.79769313486231570814527423731704357e+308L)\n#define __INT_FAST32_MAX__ 0x7fffffffffffffffL\n#define __DBL_HAS_INFINITY__ 1\n#define __INT64_MAX__ 0x7fffffffffffffffL\n#define __SIZEOF_FLOAT__ 4\n#define __HAVE_SPECULATION_SAFE_VALUE 1\n#define __DEC32_MIN_EXP__ (-94)\n#define __INTPTR_WIDTH__ 64\n#define __UINT_LEAST32_MAX__ 0xffffffffU\n#define __FLT32X_HAS_DENORM__ 1\n#define __INT_FAST16_TYPE__ long int\n#define __MMX_WITH_SSE__ 1\n#define __LDBL_HAS_DENORM__ 1\n#define __SEG_GS 1\n#define __BFLT16_EPSILON__ 7.81250000000000000000000000000000000e-3BF16\n#define __FLT128_HAS_INFINITY__ 1\n#define __DEC32_MIN__ 1E-95DF\n#define __DBL_MAX_EXP__ 1024\n#define __WCHAR_WIDTH__ 32\n#define __FLT32_MAX__ 3.40282346638528859811704183484516925e+38F32\n#define __DEC128_EPSILON__ 1E-33DL\n#define __FLT16_DECIMAL_DIG__ 5\n#define __SSE2_MATH__ 1\n#define __ATOMIC_HLE_RELEASE 131072\n#define __PTRDIFF_MAX__ 0x7fffffffffffffffL\n#define __amd64 1\n#define __ATOMIC_HLE_ACQUIRE 65536\n#define __LONG_LONG_MAX__ 0x7fffffffffffffffLL\n#define __SIZEOF_SIZE_T__ 8\n#define __BFLT16_HAS_INFINITY__ 1\n#define __FLT64X_MIN_EXP__ (-16381)\n#define __SIZEOF_WINT_T__ 4\n#define __LONG_LONG_WIDTH__ 64\n#define __FLT32_MAX_EXP__ 128\n#define __GXX_ABI_VERSION 1019\n#define __FLT_MIN_EXP__ (-125)\n#define __GCC_HAVE_DWARF2_CFI_ASM 1\n#define __INT16_MAX__ 0x7fff\n#define __x86_64 1\n#define __INT_FAST64_TYPE__ long int\n#define __BFLT16_MAX__ 3.38953138925153547590470800371487867e+38BF16\n#define __BFLT16_HAS_DENORM__ 1\n#define __FLT64_DENORM_MIN__ 4.94065645841246544176568792868221372e-324F64\n#define __FLT16_DENORM_MIN__ 5.96046447753906250000000000000000000e-8F16\n#define __FLT128_EPSILON__ 1.92592994438723585305597794258492732e-34F128\n#define __FLT64X_NORM_MAX__ 1.18973149535723176502126385303097021e+4932F64x\n#define __SIZEOF_POINTER__ 8\n#define __SIZE_TYPE__ long unsigned int\n#define __LP64__ 1\n#define __DBL_HAS_QUIET_NAN__ 1\n#define __FLT32X_EPSILON__ 2.22044604925031308084726333618164062e-16F32x\n#define __LDBL_MAX_EXP__ 16384\n#define __DECIMAL_BID_FORMAT__ 1\n#define __FLT64_MIN_EXP__ (-1021)\n#define __FLT64_MIN_10_EXP__ (-307)\n#define __FLT16_MIN_10_EXP__ (-4)\n#define __FLT64X_DECIMAL_DIG__ 21\n#define __DEC128_MIN__ 1E-6143DL\n#define __REGISTER_PREFIX__ \n#define __UINT16_MAX__ 0xffff\n#define __DBL_HAS_DENORM__ 1\n#define __FLT32_MIN__ 1.17549435082228750796873653722224568e-38F32\n#define __UINT8_TYPE__ unsigned char\n#define __FLT_DIG__ 6\n#define __NO_INLINE__ 1\n#define __DEC_EVAL_METHOD__ 2\n#define __FLT_MANT_DIG__ 24\n#define __LDBL_DECIMAL_DIG__ 21\n#define __VERSION__ \"14.2.0\"\n#define __UINT64_C(c) c ## UL\n#define _STDC_PREDEF_H 1\n#define __INT_LEAST32_MAX__ 0x7fffffff\n#define __GCC_ATOMIC_INT_LOCK_FREE 2\n#define __FLT128_MAX_EXP__ 16384\n#define __FLT32_MANT_DIG__ 24\n#define __FLOAT_WORD_ORDER__ __ORDER_LITTLE_ENDIAN__\n#define __FLT32X_MIN_EXP__ (-1021)\n#define __STDC_IEC_60559_COMPLEX__ 201404L\n#define __BFLT16_MIN__ 1.17549435082228750796873653722224568e-38BF16\n#define __FLT128_HAS_DENORM__ 1\n#define __FLT32_DECIMAL_DIG__ 9\n#define __FLT128_DIG__ 33\n#define __INT32_C(c) c\n#define __DEC64_EPSILON__ 1E-15DD\n#define __ORDER_PDP_ENDIAN__ 3412\n#define __DEC128_MIN_EXP__ (-6142)\n#define __DEC128_MAX__ 9.999999999999999999999999999999999E6144DL\n#define __INT_FAST32_TYPE__ long int\n#define __UINT_LEAST16_TYPE__ short unsigned int\n#define __DEC128_MAX_EXP__ 6145\n#define unix 1\n#define __UINT64_MAX__ 0xffffffffffffffffUL\n#define __FLT_IS_IEC_60559__ 1\n#define __GNUC_WIDE_EXECUTION_CHARSET_NAME \"UTF-32LE\"\n#define __FLT64X_DIG__ 18\n#define __INT8_TYPE__ signed char\n#define __ELF__ 1\n#define __GCC_ASM_FLAG_OUTPUTS__ 1\n#define __UINT32_TYPE__ unsigned int\n#define __BFLT16_HAS_QUIET_NAN__ 1\n#define __FLT_RADIX__ 2\n#define __INT_LEAST16_TYPE__ short int\n#define __LDBL_EPSILON__ 1.08420217248550443400745280086994171e-19L\n#define __UINTMAX_C(c) c ## UL\n#define __FLT16_DIG__ 3\n#define __SSE_MATH__ 1\n#define __k8 1\n#define __FLT32X_MIN__ 2.22507385850720138309023271733240406e-308F32x\n#define __SIG_ATOMIC_MAX__ 0x7fffffff\n#define __GCC_ATOMIC_WCHAR_T_LOCK_FREE 2\n#define __USER_LABEL_PREFIX__ \n#define __STDC_IEC_60559_BFP__ 201404L\n#define __SIZEOF_PTRDIFF_T__ 8\n#define __FLT64X_HAS_INFINITY__ 1\n#define __FLT32_HAS_INFINITY__ 1\n#define __SIZEOF_LONG__ 8\n#define __LDBL_DIG__ 18\n#define __FLT64_IS_IEC_60559__ 1\n#define __x86_64__ 1\n#define __FLT16_IS_IEC_60559__ 1\n#define __FLT16_MAX_EXP__ 16\n#define __DEC32_SUBNORMAL_MIN__ 0.000001E-95DF\n#define __INT_FAST16_MAX__ 0x7fffffffffffffffL\n#define __GCC_CONSTRUCTIVE_SIZE 64\n#define __FLT64_DIG__ 15\n#define __UINT_FAST32_MAX__ 0xffffffffffffffffUL\n#define __UINT_LEAST64_TYPE__ long unsigned int\n#define __FLT16_EPSILON__ 9.76562500000000000000000000000000000e-4F16\n#define __FLT_HAS_QUIET_NAN__ 1\n#define __FLT_MAX_10_EXP__ 38\n#define __LONG_MAX__ 0x7fffffffffffffffL\n#define __FLT64X_HAS_DENORM__ 1\n#define __DEC128_SUBNORMAL_MIN__ 0.000000000000000000000000000000001E-6143DL\n#define __FLT_HAS_INFINITY__ 1\n#define __GNUC_EXECUTION_CHARSET_NAME \"UTF-8\"\n#define __UINT_FAST16_TYPE__ long unsigned int\n#define __DEC64_MAX__ 9.999999999999999E384DD\n#define __INT_FAST32_WIDTH__ 64\n#define __CHAR16_TYPE__ short unsigned int\n#define __PRAGMA_REDEFINE_EXTNAME 1\n#define __SIZE_WIDTH__ 64\n#define __SEG_FS 1\n#define __BITINT_MAXWIDTH__ 65535\n#define __INT_LEAST16_MAX__ 0x7fff\n#define __FLT16_NORM_MAX__ 6.55040000000000000000000000000000000e+4F16\n#define __DEC64_MANT_DIG__ 16\n#define __FLT32_DENORM_MIN__ 1.40129846432481707092372958328991613e-45F32\n#define __SIG_ATOMIC_WIDTH__ 32\n#define __INT_LEAST64_TYPE__ long int\n#define __INT16_TYPE__ short int\n#define __INT_LEAST8_TYPE__ signed char\n#define __FLT16_MAX__ 6.55040000000000000000000000000000000e+4F16\n#define __FLT128_MIN__ 3.36210314311209350626267781732175260e-4932F128\n#define __STDC_VERSION__ 201710L\n#define __SIZEOF_INT__ 4\n#define __DEC32_MAX_EXP__ 97\n#define __INT_FAST8_MAX__ 0x7f\n#define __FLT128_MAX__ 1.18973149535723176508575932662800702e+4932F128\n#define __INTPTR_MAX__ 0x7fffffffffffffffL\n#define linux 1\n#define __FLT64_HAS_QUIET_NAN__ 1\n#define __FLT32_MIN_10_EXP__ (-37)\n#define __FLT32X_DIG__ 15\n#define __UINT16_C(c) c\n#define __PTRDIFF_WIDTH__ 64\n#define __LDBL_MANT_DIG__ 64\n#define __INT_FAST16_WIDTH__ 64\n#define __FLT64_HAS_INFINITY__ 1\n#define __FLT64X_MAX__ 1.18973149535723176502126385303097021e+4932F64x\n#define __FLT16_HAS_INFINITY__ 1\n#define __SIG_ATOMIC_MIN__ (-__SIG_ATOMIC_MAX__ - 1)\n#define __code_model_small__ 1\n#define __GCC_ATOMIC_LONG_LOCK_FREE 2\n#define __DEC32_MANT_DIG__ 7\n#define __FLT16_MANT_DIG__ 11\n#define __k8__ 1\n#define __INTPTR_TYPE__ long int\n#define __UINT16_TYPE__ short unsigned int\n#define __WCHAR_TYPE__ int\n#define __pic__ 2\n#define __UINTPTR_MAX__ 0xffffffffffffffffUL\n#define __INT_FAST64_WIDTH__ 64\n#define __LDBL_HAS_INFINITY__ 1\n#define __INT_FAST64_MAX__ 0x7fffffffffffffffL\n#define __GCC_ATOMIC_TEST_AND_SET_TRUEVAL 1\n#define __FLT_NORM_MAX__ 3.40282346638528859811704183484516925e+38F\n#define __FLT64X_MAX_EXP__ 16384\n#define __UINT_FAST64_TYPE__ long unsigned int\n#define __BFLT16_MIN_EXP__ (-125)\n#define __INT_MAX__ 0x7fffffff\n#define __linux__ 1\n#define __INT64_TYPE__ long int\n#define __FLT_MAX_EXP__ 128\n#define __ORDER_BIG_ENDIAN__ 4321\n#define __DBL_MANT_DIG__ 53\n#define __SIZEOF_FLOAT128__ 16\n#define __BFLT16_MANT_DIG__ 8\n#define __GCC_ATOMIC_CHAR16_T_LOCK_FREE 2\n#define __DEC64_MIN__ 1E-383DD\n#define __WINT_TYPE__ unsigned int\n#define __UINT_LEAST32_TYPE__ unsigned int\n#define __SIZEOF_SHORT__ 2\n#define __FLT32_NORM_MAX__ 3.40282346638528859811704183484516925e+38F32\n#define __SSE__ 1\n#define __LDBL_MIN_EXP__ (-16381)\n#define __FLT64_MAX__ 1.79769313486231570814527423731704357e+308F64\n#define __amd64__ 1\n#define __WINT_WIDTH__ 32\n#define __INT_LEAST8_MAX__ 0x7f\n#define __INT_LEAST64_WIDTH__ 64\n#define __FLT32X_MAX_10_EXP__ 308\n#define __SIZEOF_INT128__ 16\n#define __FLT16_MIN__ 6.10351562500000000000000000000000000e-5F16\n#define __FLT64X_IS_IEC_60559__ 1\n#define __LDBL_MAX_10_EXP__ 4932\n#define __ATOMIC_RELAXED 0\n#define __DBL_EPSILON__ ((double)2.22044604925031308084726333618164062e-16L)\n#define __INT_LEAST32_TYPE__ int\n#define _LP64 1\n#define __UINT8_C(c) c\n#define __FLT64_MAX_EXP__ 1024\n#define __SIZEOF_WCHAR_T__ 4\n#define __UINT64_TYPE__ long unsigned int\n#define __GNUC_PATCHLEVEL__ 0\n#define __FLT128_NORM_MAX__ 1.18973149535723176508575932662800702e+4932F128\n#define __FLT64_NORM_MAX__ 1.79769313486231570814527423731704357e+308F64\n#define __FLT128_HAS_QUIET_NAN__ 1\n#define __INTMAX_MAX__ 0x7fffffffffffffffL\n#define __INT_FAST8_TYPE__ signed char\n#define __FLT64X_MIN__ 3.36210314311209350626267781732175260e-4932F64x\n#define __GNUC_STDC_INLINE__ 1\n#define __FLT64_HAS_DENORM__ 1\n#define __FLT32_EPSILON__ 1.19209289550781250000000000000000000e-7F32\n#define __FLT16_HAS_DENORM__ 1\n#define __DBL_DECIMAL_DIG__ 17\n#define __STDC_UTF_32__ 1\n#define __INT_FAST8_WIDTH__ 8\n#define __FXSR__ 1\n#define __FLT32X_MAX__ 1.79769313486231570814527423731704357e+308F32x\n#define __DBL_NORM_MAX__ ((double)1.79769313486231570814527423731704357e+308L)\n#define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__\n#define __GCC_DESTRUCTIVE_SIZE 64\n#define __INTMAX_WIDTH__ 64\n#define __FLT32_DIG__ 6\n#define __UINT32_C(c) c ## U\n#define __FLT_DENORM_MIN__ 1.40129846432481707092372958328991613e-45F\n#define __FLT128_IS_IEC_60559__ 1\n#define __INT8_MAX__ 0x7f\n#define __LONG_WIDTH__ 64\n#define __DBL_MIN__ ((double)2.22507385850720138309023271733240406e-308L)\n#define __PIC__ 2\n#define __INT32_MAX__ 0x7fffffff\n#define __UINT_FAST32_TYPE__ long unsigned int\n#define __FLT32X_NORM_MAX__ 1.79769313486231570814527423731704357e+308F32x\n#define __CHAR32_TYPE__ unsigned int\n#define __FLT_MAX__ 3.40282346638528859811704183484516925e+38F\n#define __SSE2__ 1\n#define __INT32_TYPE__ int\n#define __SIZEOF_DOUBLE__ 8\n#define __FLT_MIN_10_EXP__ (-37)\n#define __FLT64_MIN__ 2.22507385850720138309023271733240406e-308F64\n#define __INT_LEAST32_WIDTH__ 32\n#define __INTMAX_TYPE__ long int\n#define __FLT32X_HAS_QUIET_NAN__ 1\n#define __ATOMIC_CONSUME 1\n#define __GNUC_MINOR__ 2\n#define __UINTMAX_MAX__ 0xffffffffffffffffUL\n#define __PIE__ 2\n#define __FLT32X_DENORM_MIN__ 4.94065645841246544176568792868221372e-324F32x\n#define __DBL_MAX_10_EXP__ 308\n#define __LDBL_DENORM_MIN__ 3.64519953188247460252840593361941982e-4951L\n#define __INT16_C(c) c\n#define __ATOMIC_RELEASE 3\n#define __STDC__ 1\n#define __PTRDIFF_TYPE__ long int\n#define __FLT32X_MIN_10_EXP__ (-307)\n#define __UINTPTR_TYPE__ long unsigned int\n#define __DEC64_SUBNORMAL_MIN__ 0.000000000000001E-383DD\n#define __DEC128_MANT_DIG__ 34\n#define __LDBL_MIN_10_EXP__ (-4931)\n#define __SIZEOF_LONG_LONG__ 8\n#define __FLT128_DECIMAL_DIG__ 36\n#define __GCC_ATOMIC_LLONG_LOCK_FREE 2\n#define __FLT32_HAS_QUIET_NAN__ 1\n#define __FLT_DECIMAL_DIG__ 9\n#define __UINT_FAST16_MAX__ 0xffffffffffffffffUL\n#define __LDBL_NORM_MAX__ 1.18973149535723176502126385303097021e+4932L\n#define __GCC_ATOMIC_SHORT_LOCK_FREE 2\n#define __SIZE_MAX__ 0xffffffffffffffffUL\n#define __UINT_FAST8_TYPE__ unsigned char\n#define __ATOMIC_ACQ_REL 4\n",
+              "stderr": ""
+            },
+            "versions": {
+              "__GNUC__": "14",
+              "__GNUC_MINOR__": "2",
+              "__GNUC_PATCHLEVEL__": "0"
+            },
+            "target_probe": {
+              "argv": [
+                "/usr/bin/gcc",
+                "-dumpmachine"
+              ],
+              "returncode": 0,
+              "stdout": "x86_64-linux-gnu\n",
+              "stderr": ""
+            },
+            "target_triple": "x86_64-linux-gnu",
+            "environment": {},
+            "argv": [
+              "/usr/bin/gcc",
+              "-std=c11",
+              "-O2",
+              "-g",
+              "-fno-omit-frame-pointer",
+              "-fno-strict-aliasing",
+              "-fPIC",
+              "-fvisibility=hidden",
+              "-fstack-protector-strong",
+              "-Wall",
+              "-Wextra",
+              "-Werror",
+              "-DVCB_SOURCE_SHA256=\"5a330bfbfe4e921f0594ec0f183cbfe7ccae07fca61173066a2d848a8c8fca1b\"",
+              "-DVCB_PYTHON_SHA256=\"90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029\"",
+              "-DVCB_BUILD_ABI=\"cpython-314t-x86_64-linux-gnu\"",
+              "-DVCB_POINTER_BITS=64",
+              "-DVCB_LITTLE_ENDIAN=1",
+              "-DPy_GIL_DISABLED=1",
+              "-I/opt/vcb-3148/free/include/python3.14t",
+              "-I/opt/vcb-3148/free/include/python3.14t",
+              "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/_bch_native.c",
+              "-shared",
+              "-o",
+              "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._bch_native-wvu083ue/_bch_native.cpython-314t-x86_64-linux-gnu.so"
+            ],
+            "cwd": "/root/vcb-check.aE7Q0PWt/gcc/src/vcb_kem/._bch_native-wvu083ue",
+            "stdout": "",
+            "stderr": "",
+            "returncode": 0
+          },
+          "manifest_sha256": "ceae89b44175c874792f3a34d715c516e2566100a0ea3d12237bae93ea15f7e5",
+          "loaded_binary": {
+            "path": "/root/.cache/vcb-kem/native-v1/_bch_native-90b87b59476ef401-d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a/_bch_native.cpython-314t-x86_64-linux-gnu.so",
+            "sha256": "d1c88ab9ecffaef593603438ec03d4f7402b8973fad6d5321634ce20611cbc3a",
+            "python_sha256": "90b87b59476ef401d21ff80e57b113f2951f1c78aa178dc292502474a0330029",
+            "suffixes": [
+              ".cpython-314t-x86_64-linux-gnu.so",
+              ".abi3.so",
+              ".so"
+            ],
+            "source": "verified-per-user-copy",
+            "trust_boundary": "CPython extension loaders accept paths rather than verified open handles. The per-user native directory and its access controls are the trust boundary; same-user or administrative attackers who can modify that directory or its parents are not defeated. Copying changes dependent-DLL search locations; companion native dependencies are not authenticated and require a separate trusted search policy. Platforms without trusted-directory support fail closed."
+          },
+          "verified_python_sources": {
+            "__init__.py": "92f251d54d94c584fc1c67da61e5d703dcdfac6ea20ed6ecb05f469a432f00d0",
+            "_native.py": "294052927ed26a1063909feb63e4f3e3f2bbf6eb23ecd4f26fd5a4a4026026ac",
+            "_trusted_directory.py": "79c02dd5d8fd0c2d59959df05ce8453ed82e0a4351acf03ea775555c2750d1c8",
+            "bch.py": "e8548bda265760094ec0666ca29decdc0b0fd02919c7ff3b5fee3af20d261e25",
+            "cli.py": "a619cd5addeeadc5f8736cf33d09e61ebb41f7b1344c0931d723c73131e63035",
+            "codec.py": "26d68c57c2e7d9ed683b8c10cb3e473e9b07c9067799a66a816c495299d60b57",
+            "kem.py": "9897757b5aa77f469fce1ed3e08ec3b3d7867d0922c7e42beef86dac1f1e8f9c",
+            "modulation.py": "510f41204dd527f1aa5b34203396dc0e2bc8af27eda8d1c8669610b414737ead",
+            "params.py": "361d149453191ef99cd9eb601c5234836d49a07bd8ebf5af5ed850b438a0ec79",
+            "pke.py": "f47ef278a8b4a033deb5d99c3f3eb8e498a2dba562d33058bc1c336be53c77f0",
+            "psk.py": "cb3a1bde5f746f0a6feadb4c883b97cb546a3dcbb5c63528786142ec2cbb5144",
+            "pure_public_v5.py": "6cebcbde820a16b609750069a0853f9fff34102a94135bf69b7672c55a701cec",
+            "randomness.py": "dba503843ed0164d0c16657aca1796c5a7a75c304b876e83e5a9c59e9247727b",
+            "ring.py": "c427e0aa76b104e98867bd865ac24db057d9baeaa01d0d8c33cfdc5dfcef336b"
+          },
+          "os_name": "posix"
+        }
+      }
+    },
+    "categories": [
+      "valid",
+      "random-invalid",
+      "tampered-u",
+      "tampered-v",
+      "valid-zero",
+      "valid-ones",
+      "valid-pattern"
+    ],
+    "iterations_per_decaps_category": 128,
+    "warmup_rounds_all_categories_interleaved": 1,
+    "schedule_seed": 1456144900,
+    "permutation_seed": 1456144901,
+    "permutations_per_comparison": 4000,
+    "explicit_reduction_from_128": false,
+    "reduction_reason": null,
+    "no_implicit_sample_deletion": "Every post-warmup timed call is emitted once to CSV; no outlier filtering or truncation.",
+    "timer": {
+      "function": "time.perf_counter_ns",
+      "clock_info": {
+        "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+        "monotonic": true,
+        "adjustable": false,
+        "resolution": 1e-09
+      },
+      "decaps_boundary": "Start immediately before real kem.decaps(dk,ciphertext), stop immediately after return; includes key and format checks, native pke.decrypt, G, complete native pke.encrypt reencryption, compare_digest, KDF and implicit-reject computation, and native key selection.",
+      "excluded": "Fixture generation, native binary hashing, output hashing/equality/semantic checks, CSV writing, and statistics are outside each timed interval.",
+      "complete_reencrypt_included": true
+    },
+    "schedule": "After warmup, every round contains every selected decaps category once; a fixed-seed shuffle independently interleaves their order within every round.",
+    "gc_enabled": true,
+    "gc_stats_before_write": [
+      {
+        "collections": 9,
+        "collected": 7103,
+        "uncollectable": 0
+      },
+      {
+        "collections": 0,
+        "collected": 0,
+        "uncollectable": 0
+      },
+      {
+        "collections": 0,
+        "collected": 0,
+        "uncollectable": 0
+      }
+    ],
+    "fixture_output_checks": "Construction and every warmup/timed call check exact output bytes against expected shared-key or implicit-reject semantics; CSV stores semantic labels, success flags, and output digests rather than secret material.",
+    "statistical_notes": "All comparisons are other-minus-valid. Legacy pooled-label permutations, round-cluster sign-flip permutations and cluster-bootstrap CIs are labeled separately. Preregistered Holm families use round-permutation p-values; normal-approximation Welch tails remain descriptive. Synthetic positive controls are excluded from measured records and real hypothesis families. Nonsignificance is not a constant-time certification.",
+    "limitations": [
+      "This is a local diagnostic measurement of the current native full-decapsulation path, not a constant-time certification.",
+      "Nonsignificance does not certify constant-time behavior; finite samples and permutation tests cannot establish the absence of timing leakage.",
+      "A significant result alone does not quantify practical key-recovery exploitability; Holm correction covers only the preregistered round-permutation families, not every descriptive statistic.",
+      "One deterministic key and fixture family, one process, and one machine do not cover key populations, devices, compilers, microarchitectures, or remote attacks.",
+      "Python dispatch, hashing, allocation, garbage collection, OS scheduling, frequency scaling, caches, and concurrent workloads remain in or affect the measurements.",
+      "Welch tail probabilities use a normal approximation; permutation p-values use the add-one estimator and have finite resolution.",
+      "Only the standalone decoder corpus has assigned BCH weights. The three additional valid cases use public message boundaries."
+    ],
+    "fixture_setup_seconds": 0.36886813600000323,
+    "measurement_wall_seconds_including_statistics": 5.105291646000012
+  },
+  "fixtures": {
+    "schema": "vcb-kem-timing-fixtures-v1",
+    "message_sha256": "69c55c9002eb8c7a4e75d0b49629c4cf83d12cfb56670a8cd6e2db1491a996c4",
+    "ciphertext_sha256": "76dce5fc1ed96a25ac782aed9c3f47398152ce3b3f3a331c84fffd6aa8e865a2",
+    "categories": [
+      "valid",
+      "random-invalid",
+      "tampered-u",
+      "tampered-v",
+      "valid-zero",
+      "valid-ones",
+      "valid-pattern"
+    ],
+    "decaps_inputs": {
+      "valid": "68ab22810d44bafd8e3200c0ffefddbde7a93b58b9c6df051d2d6fb62adebf20",
+      "random-invalid": "6a008db0d217dfe080f1486bdaeedac1a2a85b4a4728bd2960ee7ee321349e28",
+      "tampered-u": "4c584f8c00d4a2ec2ab99425dd500a2b23c16747c57c120ca594debcb612dff2",
+      "tampered-v": "cda4b33399aa292c5578fa2db687a462681718af4f90db95a6c9bd69db099653",
+      "valid-zero": "8f346f676d4821c1fe9c3f3013eab46fd4fe8db504bb9a461c12d9976cdba94b",
+      "valid-ones": "3d1d45a3d3fc22a8e7d788424de3784c2f991f3fae45b67e2197f03925c0fbb9",
+      "valid-pattern": "cb92dbe8c5c941af43ff49831b348e5fc1a8a53b638670a3b5d27edd264acf8f"
+    },
+    "bch_inputs": {
+      "base:bch-0-0": [
+        "f28d42ee1d2d8c993c02668263bbd2fcb646eb516f4e03423cd31041710e7220",
+        "d9bce941477457e7563a93d5fb5bc0d8ea2eb7444009185c828f1dd7f09d818c"
+      ],
+      "base:bch-1-1": [
+        "eda609a0a299f392cace349bfc70c414522bea0ab52591e7d6f3132d7dcd1f1d",
+        "fccd6dc6e0b55f3e8a950faa67044b3144d1b8002aa1555d6e82db310032cb29"
+      ],
+      "base:bch-15-15": [
+        "43a742ef008cfeb36ce0514ff68a856f4082f3cc2421ad0da9e8a7e7a29229c7",
+        "6cfab3b73867701bf73ff05a41155226de467825859ba40b1990b110f0f6793e"
+      ],
+      "base:bch-16-16": [
+        "56c2f907502560160b3fe3982eea3508339dc0d4bdf9e7814fa34dacd511014b",
+        "58d5cc3e6bc957efdd4d5278a02164c27ee9991c56d3d06dbf6d23ee9195af50"
+      ],
+      "base:bch-17-17": [
+        "0ace83521ff082236813767ae00b87c6db7f5231a5ad795980d97e58bff25167",
+        "54933f3ed1d298aa1838f8944dd57d289bf2c81e839a3712712270ccfb907395"
+      ],
+      "base:bch-1-15": [
+        "eda609a0a299f392cace349bfc70c414522bea0ab52591e7d6f3132d7dcd1f1d",
+        "6cfab3b73867701bf73ff05a41155226de467825859ba40b1990b110f0f6793e"
+      ],
+      "base:bch-1-16": [
+        "eda609a0a299f392cace349bfc70c414522bea0ab52591e7d6f3132d7dcd1f1d",
+        "58d5cc3e6bc957efdd4d5278a02164c27ee9991c56d3d06dbf6d23ee9195af50"
+      ]
+    },
+    "reference_outputs": {
+      "decode:BCH0:0": "be693afc2052e3dc2394c8b36fbb66a85f2cf4e98d2985d2884a73c134de0709",
+      "decode:BCH0:1": "874921511dff4876969f34777e32cc6fef9850b31ad2c94a74deb6ab2866be4b",
+      "decode:BCH1:0": "be693afc2052e3dc2394c8b36fbb66a85f2cf4e98d2985d2884a73c134de0709",
+      "decode:BCH1:1": "874921511dff4876969f34777e32cc6fef9850b31ad2c94a74deb6ab2866be4b",
+      "decode:BCH16:0": "be693afc2052e3dc2394c8b36fbb66a85f2cf4e98d2985d2884a73c134de0709",
+      "decode:BCH16:1": "874921511dff4876969f34777e32cc6fef9850b31ad2c94a74deb6ab2866be4b",
+      "decode:BCH17:0": "2e5058d951093bd3452ea3d8c61395965e6149587fe36059d4939e1e791aef76",
+      "decode:BCH17:1": "2e5058d951093bd3452ea3d8c61395965e6149587fe36059d4939e1e791aef76",
+      "decaps:base:valid": "aecac5325d5f9b6ce79a286fa664e1410d781684d6f6c4f32d3183b61c9f9436",
+      "decaps:base:random-invalid-0": "d840bdec5379d14c7273866157bec10e97543855329b3a82ecb9c541eb664def",
+      "decaps:base:tampered-u-1": "b249defce330e0bd823ae71a8ba19cbe651a6f29f89836ec305d9d5daa0c4577",
+      "decaps:base:tampered-v-2": "861a9a14a03154f7d7b6a424a4cc5e1f01559f90755fc3852428fdbc1313a826",
+      "decaps:base:valid-zero": "cd7a68bb7eccac8d70fa48f5b4c238294b7ca42fba40fb3880059171d4b45808",
+      "decaps:base:valid-ones": "d53429eb5d46c184793b2ad57d57f5e6da663b33759c516ec51a074c7ff8a685",
+      "decaps:base:valid-pattern": "b0eec4ad2585cd0f6fb118006d669aa30534419950f49b66ba29ec720649e164"
+    },
+    "micro_categories": [
+      "BCH0",
+      "BCH1",
+      "BCH16",
+      "BCH17"
+    ],
+    "setup_seconds": 0.36886813600000323
+  },
+  "raw_data": {
+    "path": "analysis/results/pke-native-timing.csv",
+    "sha256": "b4724cff893942a386f4d41d3e7bd3b23696e29e859fa3fe8778748d87811f5f",
+    "records": 896,
+    "all_output_semantics_passed": true
+  },
+  "statistics": {
+    "units": "ns",
+    "sample_sd": "statistics.stdev (n-1)",
+    "percentile_method": "linear interpolation at zero-based sorted position (n-1)*p",
+    "decaps": {
+      "valid": {
+        "count": 128,
+        "mean": 4190452.8671875,
+        "median": 4091495.5,
+        "stdev": 247911.02154811405,
+        "min": 3937024,
+        "max": 5248115,
+        "p05": 3968594.55,
+        "p95": 4709253.199999999
+      },
+      "random-invalid": {
+        "count": 128,
+        "mean": 4156665.59375,
+        "median": 4078866.0,
+        "stdev": 235066.3434836276,
+        "min": 3915911,
+        "max": 5672899,
+        "p05": 3960607.85,
+        "p95": 4536964.25
+      },
+      "tampered-u": {
+        "count": 128,
+        "mean": 4165713.90625,
+        "median": 4082867.0,
+        "stdev": 239432.11151114226,
+        "min": 3884552,
+        "max": 5673087,
+        "p05": 3966262.15,
+        "p95": 4626369.149999999
+      },
+      "tampered-v": {
+        "count": 128,
+        "mean": 4205314.390625,
+        "median": 4104258.5,
+        "stdev": 328997.16195595753,
+        "min": 3913628,
+        "max": 6574497,
+        "p05": 3960967.55,
+        "p95": 4674543.1
+      },
+      "valid-zero": {
+        "count": 128,
+        "mean": 4179548.1484375,
+        "median": 4095160.0,
+        "stdev": 205317.12367879524,
+        "min": 3959723,
+        "max": 5051355,
+        "p05": 3977156.75,
+        "p95": 4591848.2
+      },
+      "valid-ones": {
+        "count": 128,
+        "mean": 4189736.921875,
+        "median": 4094224.5,
+        "stdev": 240702.53779987642,
+        "min": 3940625,
+        "max": 5179244,
+        "p05": 3974158.8,
+        "p95": 4718735.399999999
+      },
+      "valid-pattern": {
+        "count": 128,
+        "mean": 4164525.0390625,
+        "median": 4095951.0,
+        "stdev": 212137.0506579387,
+        "min": 3878871,
+        "max": 5260961,
+        "p05": 3976560.4,
+        "p95": 4536213.149999999
+      }
+    },
+    "decaps_valid_vs": {
+      "random-invalid": {
+        "baseline": "valid",
+        "other": "random-invalid",
+        "metric": "elapsed_ns",
+        "direction": {
+          "elapsed_ns": "other-minus-baseline"
+        },
+        "difference": -33787.2734375,
+        "baseline_mean": 4190452.8671875,
+        "other_mean": 4156665.59375,
+        "label_permutation": {
+          "p_value": 0.2661834541364659,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "welch": {
+          "difference": -33787.2734375,
+          "t": -1.1189039866253876,
+          "tail": "normal approximation",
+          "p_value": 0.2631811020404792
+        },
+        "rank_biserial_correlation": -0.1004638671875,
+        "paired_round_cluster_count": 128,
+        "round_label_permutation": {
+          "method": "paired round sign flips",
+          "extreme": 1009,
+          "p_value": 0.2524368907773057,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "cluster_bootstrap": {
+          "resamples": 2000,
+          "mean_difference": -33787.2734375,
+          "method": "paired round means, nearest-rank percentiles",
+          "ci95": [
+            -91039.1015625,
+            22695.3359375
+          ]
+        },
+        "holm": {
+          "rank": 1,
+          "adjusted_p_value": 1.0,
+          "family": "pke-fo:elapsed_ns:valid-vs-corpus-v1"
+        }
+      },
+      "tampered-u": {
+        "baseline": "valid",
+        "other": "tampered-u",
+        "metric": "elapsed_ns",
+        "direction": {
+          "elapsed_ns": "other-minus-baseline"
+        },
+        "difference": -24738.9609375,
+        "baseline_mean": 4190452.8671875,
+        "other_mean": 4165713.90625,
+        "label_permutation": {
+          "p_value": 0.4176455886028493,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "welch": {
+          "difference": -24738.9609375,
+          "t": -0.8120838361467162,
+          "tail": "normal approximation",
+          "p_value": 0.4167435274194366
+        },
+        "rank_biserial_correlation": -0.06396484375,
+        "paired_round_cluster_count": 128,
+        "round_label_permutation": {
+          "method": "paired round sign flips",
+          "extreme": 1451,
+          "p_value": 0.36290927268182954,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "cluster_bootstrap": {
+          "resamples": 2000,
+          "mean_difference": -24738.9609375,
+          "method": "paired round means, nearest-rank percentiles",
+          "ci95": [
+            -77257.3515625,
+            25562.390625
+          ]
+        },
+        "holm": {
+          "rank": 3,
+          "adjusted_p_value": 1.0,
+          "family": "pke-fo:elapsed_ns:valid-vs-corpus-v1"
+        }
+      },
+      "tampered-v": {
+        "baseline": "valid",
+        "other": "tampered-v",
+        "metric": "elapsed_ns",
+        "direction": {
+          "elapsed_ns": "other-minus-baseline"
+        },
+        "difference": 14861.5234375,
+        "baseline_mean": 4190452.8671875,
+        "other_mean": 4205314.390625,
+        "label_permutation": {
+          "p_value": 0.688827793051737,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "welch": {
+          "difference": 14861.5234375,
+          "t": 0.40815833044477895,
+          "tail": "normal approximation",
+          "p_value": 0.6831574382036754
+        },
+        "rank_biserial_correlation": -0.00244140625,
+        "paired_round_cluster_count": 128,
+        "round_label_permutation": {
+          "method": "paired round sign flips",
+          "extreme": 2536,
+          "p_value": 0.6340914771307173,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "cluster_bootstrap": {
+          "resamples": 2000,
+          "mean_difference": 14861.5234375,
+          "method": "paired round means, nearest-rank percentiles",
+          "ci95": [
+            -45304.2734375,
+            80017.5703125
+          ]
+        },
+        "holm": {
+          "rank": 4,
+          "adjusted_p_value": 1.0,
+          "family": "pke-fo:elapsed_ns:valid-vs-corpus-v1"
+        }
+      },
+      "valid-zero": {
+        "baseline": "valid",
+        "other": "valid-zero",
+        "metric": "elapsed_ns",
+        "direction": {
+          "elapsed_ns": "other-minus-baseline"
+        },
+        "difference": -10904.71875,
+        "baseline_mean": 4190452.8671875,
+        "other_mean": 4179548.1484375,
+        "label_permutation": {
+          "p_value": 0.7055736065983504,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "welch": {
+          "difference": -10904.71875,
+          "t": -0.3832729299513614,
+          "tail": "normal approximation",
+          "p_value": 0.7015174083764467
+        },
+        "rank_biserial_correlation": 0.0047607421875,
+        "paired_round_cluster_count": 128,
+        "round_label_permutation": {
+          "method": "paired round sign flips",
+          "extreme": 2677,
+          "p_value": 0.6693326668332916,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "cluster_bootstrap": {
+          "resamples": 2000,
+          "mean_difference": -10904.71875,
+          "method": "paired round means, nearest-rank percentiles",
+          "ci95": [
+            -62250.7265625,
+            37766.2109375
+          ]
+        },
+        "holm": {
+          "rank": 5,
+          "adjusted_p_value": 1.0,
+          "family": "pke-fo:elapsed_ns:valid-vs-corpus-v1"
+        }
+      },
+      "valid-ones": {
+        "baseline": "valid",
+        "other": "valid-ones",
+        "metric": "elapsed_ns",
+        "direction": {
+          "elapsed_ns": "other-minus-baseline"
+        },
+        "difference": -715.9453125,
+        "baseline_mean": 4190452.8671875,
+        "other_mean": 4189736.921875,
+        "label_permutation": {
+          "p_value": 0.9835041239690078,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "welch": {
+          "difference": -715.9453125,
+          "t": -0.023441589750560238,
+          "tail": "normal approximation",
+          "p_value": 0.9812980302871053
+        },
+        "rank_biserial_correlation": 0.0015869140625,
+        "paired_round_cluster_count": 128,
+        "round_label_permutation": {
+          "method": "paired round sign flips",
+          "extreme": 3925,
+          "p_value": 0.981254686328418,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "cluster_bootstrap": {
+          "resamples": 2000,
+          "mean_difference": -715.9453125,
+          "method": "paired round means, nearest-rank percentiles",
+          "ci95": [
+            -55236.546875,
+            53105.953125
+          ]
+        },
+        "holm": {
+          "rank": 6,
+          "adjusted_p_value": 1.0,
+          "family": "pke-fo:elapsed_ns:valid-vs-corpus-v1"
+        }
+      },
+      "valid-pattern": {
+        "baseline": "valid",
+        "other": "valid-pattern",
+        "metric": "elapsed_ns",
+        "direction": {
+          "elapsed_ns": "other-minus-baseline"
+        },
+        "difference": -25927.828125,
+        "baseline_mean": 4190452.8671875,
+        "other_mean": 4164525.0390625,
+        "label_permutation": {
+          "p_value": 0.385153711572107,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "welch": {
+          "difference": -25927.828125,
+          "t": -0.8990292210448265,
+          "tail": "normal approximation",
+          "p_value": 0.3686370962855169
+        },
+        "rank_biserial_correlation": -0.0179443359375,
+        "paired_round_cluster_count": 128,
+        "round_label_permutation": {
+          "method": "paired round sign flips",
+          "extreme": 1205,
+          "p_value": 0.3014246438390402,
+          "permutations": 4000,
+          "p_value_resolution": 0.00024993751562109475
+        },
+        "cluster_bootstrap": {
+          "resamples": 2000,
+          "mean_difference": -25927.828125,
+          "method": "paired round means, nearest-rank percentiles",
+          "ci95": [
+            -74494.5,
+            21069.484375
+          ]
+        },
+        "holm": {
+          "rank": 2,
+          "adjusted_p_value": 1.0,
+          "family": "pke-fo:elapsed_ns:valid-vs-corpus-v1"
+        }
+      }
+    },
+    "multiple_comparison": {
+      "preregistered": true,
+      "family": "pke-fo:elapsed_ns:valid-vs-corpus-v1",
+      "family_size": 6,
+      "method": "Holm step-down"
+    },
+    "positive_control": {
+      "synthetic": true,
+      "recovered_offset": 1000.0,
+      "included_in_measured_records": false,
+      "offset": 1000,
+      "offset_recovered": true,
+      "baseline": "valid",
+      "other": "random-invalid",
+      "metric": "elapsed_ns"
+    },
+    "input_accounting": {
+      "distinct_key_count": 1,
+      "distinct_fixture_count": 7,
+      "distinct_input_count": 7,
+      "repeated_measurement_count": 889,
+      "total_records": 896,
+      "repeated_measurements_are_independent_inputs": false
+    },
+    "analysis_unit": "Raw samples are descriptive; inference pairs category means within round clusters and never counts repetitions as new corpus inputs."
+  }
+}

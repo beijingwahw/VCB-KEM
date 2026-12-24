@@ -1,0 +1,12 @@
+.cache/
+.venv/
+formal/.lake/
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+dist/
+*.pdb
+*.lib
+*.exp
+src/vcb_kem/_*native.json
