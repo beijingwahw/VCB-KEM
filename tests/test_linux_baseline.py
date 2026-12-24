@@ -53,6 +53,24 @@ SOURCE_PYTHON_METADATA = dict(
 )
 
 
+class LinuxBindMountTests(unittest.TestCase):
+    def test_owner_matches_output_reader_in_build_and_diagnostics(self):
+        from scripts import linux_diagnostics
+
+        with (mock.patch.object(sys, "platform", "linux"),
+              mock.patch.object(os, "geteuid", return_value=1001, create=True),
+              mock.patch.object(os, "getegid", return_value=120, create=True)):
+            for command in (baseline.container_build_arguments("gcc", Path.cwd()),
+                            linux_diagnostics.diagnostic_docker_arguments(
+                                "image", Path.cwd(), Path.cwd(), ["python", "-V"])):
+                self.assertEqual(command.count("--user"), 1)
+                self.assertEqual(command[command.index("--user") + 1], "1001:120")
+                self.assertLess(command.index("--user"), command.index("--workdir"))
+                self.assertEqual(command[command.index("--network") + 1], "none")
+        with mock.patch.object(sys, "platform", "win32"):
+            self.assertEqual(baseline.bind_output_user(), [])
+
+
 class FakeRunner:
     def __init__(
         self,

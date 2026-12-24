@@ -39,7 +39,22 @@ jobs:
           cc --version
       - name: Run macOS build-only baseline
         shell: bash
-        run: python scripts/build.py --build-only --output-root "$RUNNER_TEMP/native-macos-baseline"
+        run: |
+          # A universal2 interpreter can load a thin extension for its active CPU.
+          # Keep the deployment target and CPython's build tag in agreement.
+          arch="$(python -c 'import platform; print(platform.machine())')"
+          case "$RUNNER_ARCH/$arch" in
+            ARM64/arm64|X64/x86_64) ;;
+            *) echo "Runner and Python architectures disagree" >&2; exit 1 ;;
+          esac
+          tag="$(python -c 'import sysconfig; print(sysconfig.get_platform())')"
+          echo "Interpreter platform $tag, building for $arch"
+          if [[ "$tag" == macosx-*-universal2 ]]; then
+            export MACOSX_DEPLOYMENT_TARGET=15.0
+            export _PYTHON_HOST_PLATFORM="macosx-$MACOSX_DEPLOYMENT_TARGET-$arch"
+          fi
+          python -c 'import platform, sysconfig; assert sysconfig.get_platform().endswith("-" + platform.machine())'
+          python scripts/build.py --build-only --output-root "$RUNNER_TEMP/native-macos-baseline"
       - name: Bind build-only evidence to this workflow run
         shell: bash
         env:

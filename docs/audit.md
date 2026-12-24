@@ -26,7 +26,7 @@
 | 此前归档 | 隔离构建 `.cache/research-checks-v1/vcb-kem.pyz`，自测通过，包内 Python 源码与添加 PSK 模块前的源码逐文件一致 |
 | 此前原生代码 | `.cache/research-checks-v1/native-audit.json` 中两个模块的源码及机器代码检查均通过，仅限此次构建和工具覆盖范围 |
 | 此前小栈 | `.cache/research-checks-v1/small-stack.json` 中 52、64 KiB 均通过 |
-| 跨平台全套测试 | 629 项均有通过记录。Windows 623 项通过、6 项跳过。两套 Linux 分别 601 项通过、28 项跳过。见[运行说明](platform-checks.md)和[覆盖报告](../analysis/results/platform-coverage.json)。分别记录成功与跳过，按完整测试名取并集 |
+| 跨平台全套测试 | 630 项均有通过记录。Windows 624 项通过、6 项跳过。两套 Linux 分别 602 项通过、28 项跳过。见[运行说明](platform-checks.md)和[覆盖报告](../analysis/results/platform-coverage.json)。分别记录成功与跳过，按完整测试名取并集 |
 | v0.5 完整调用 | 三套环境每套 128 轮，每轮四次公开测试调用。共 1,536 条计时，详见[v0.5 契约](../analysis/results/pure-public-v5-path-contract.json)。解封装拒绝只核对功能 |
 | v0.4 公开向量重放 | Windows MSVC、Linux GCC、Linux Clang 各 128 轮，共 5,760 条。CSV、输出摘要、统计重放与 Lean 有限算术通过[契约](../analysis/results/side-channel-contract.json)关联 |
 | 未覆盖 | 远程 CI、全套发布验收、独立安全评审、固定 SHAKE 的具体安全性以及生产环境 |

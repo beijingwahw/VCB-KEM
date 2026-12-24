@@ -42,7 +42,7 @@ python analysis/pke_core_contract.py --check analysis/results/pke-core-semantics
 python scripts/verify_research.py
 ```
 
-`verify_research.py` 覆盖正确性证书、QROM 小表与预算、可选预共享秘密模式、纯公钥 v0.5、显式全种子前缀上界、MLWE 归约计数、Python/C/Lean 外层契约、NTT 表和 BCH 循环变更检查、KAT、密钥配对、原生与 Python 参考差分以及 FIPS 203。本机 223 项研究测试通过。Windows MSVC、Linux GCC 和 Linux Clang 三套环境合并覆盖 629 项测试，详细结果见[验证记录](docs/audit.md)。下文各平台的旧发布记录仅对应各自的历史快照。
+`verify_research.py` 覆盖正确性证书、QROM 小表与预算、可选预共享秘密模式、纯公钥 v0.5、显式全种子前缀上界、MLWE 归约计数、Python/C/Lean 外层契约、NTT 表和 BCH 循环变更检查、KAT、密钥配对、原生与 Python 参考差分以及 FIPS 203。本机 223 项研究测试通过。Windows MSVC、Linux GCC 和 Linux Clang 三套环境合并覆盖 630 项测试，详细结果见[验证记录](docs/audit.md)。下文各平台的旧发布记录仅对应各自的历史快照。
 
 Lean 复验单独运行 `python scripts/verify_qrom.py`。首次准备依赖见[复验说明](docs/qrom.md#8-复验)。[默认公钥模式计算样例](analysis/results/qrom.json)对各类外部查询各计一次，使用平凡的判定优势上界，最终为 \(1/2\)。
 

@@ -1,7 +1,7 @@
 {
   "schema": "vcb-local-assessment-source-manifest-v1",
   "scope": "Local technical assessment only; not an independent production audit.",
-  "timestamp_utc": "2026-12-24T09:54:26.514543+00:00",
+  "timestamp_utc": "2026-12-24T10:03:27.540216+00:00",
   "python": "3.14.8",
   "platform": "Windows-11-10.0.26300-SP0",
   "file_count": 278,
@@ -19,12 +19,12 @@
       "sha256": "fba6d6cfe88afce324389e4edb2f011d0822581bb4790699e352cabc5e9c30ac"
     },
     ".github/workflows/native-macos.yml": {
-      "bytes": 10834,
-      "sha256": "94718d1d2a77a37f52fc73218ff73a525e66dd8529579cad7f27f2b7fc55fe6c"
+      "bytes": 11712,
+      "sha256": "a932aeb3db92d842c2421e2f8a40fc1853615fe7916bed3f8ffaee4d49c4c8c9"
     },
     "README.md": {
       "bytes": 32248,
-      "sha256": "3f7e9a60502883885effa9379a927dfcfc63be96d9b0695425c41e18188209a6"
+      "sha256": "6ace4cd9a7690628a001c0f4be01f85dfa3bb6b8bed2c895e1bfe67dfdf96d5d"
     },
     "analysis/__init__.py": {
       "bytes": 66,
@@ -243,8 +243,8 @@
       "sha256": "943763e00289ed2659dd818296f30e1bdb6ca9bf1165230e51bbc13d77c51c0e"
     },
     "analysis/results/platform-coverage.json": {
-      "bytes": 76933,
-      "sha256": "2b7e5fdd3ae70a53d54b425e8067a7e28f990262fb25b7c16143cefd06c5feff"
+      "bytes": 77038,
+      "sha256": "27279b819d7ba2b293071589b465a39969a3a5f459ec619713b88375c857fa46"
     },
     "analysis/results/pure-public-v5-contract.json": {
       "bytes": 78302,
@@ -364,7 +364,7 @@
     },
     "docs/audit.md": {
       "bytes": 47998,
-      "sha256": "6713145b2902ca0a5d20101643a00d165e34f7d0f22cc457961862b946a15c04"
+      "sha256": "c436b4fddc73f7eb5f4ef14e5f53516941bd19ecc4dd53af1f0baabcf211cb36"
     },
     "docs/correctness.md": {
       "bytes": 8808,
@@ -383,8 +383,8 @@
       "sha256": "1fc6f4d844ca0db003ff010bd9f2645f4d396d3f51e9183ff77c59fe06113da0"
     },
     "docs/platform-checks.md": {
-      "bytes": 9770,
-      "sha256": "1ff0678500dded5ab337fc50c3693c3e5a6f99392fade8487d47bfaec57ae6e0"
+      "bytes": 10104,
+      "sha256": "082b5be913fc4abd4c63abb0c543dd7cad24b61c1c6b909c7494124da7484654"
     },
     "docs/production-key-lifecycle.md": {
       "bytes": 9285,
@@ -739,12 +739,12 @@
       "sha256": "947e7fb5c9ecc43490bef962de1f61b99d1110b653107822085a3079adf0853a"
     },
     "scripts/linux_baseline.py": {
-      "bytes": 50065,
-      "sha256": "d3f24e51bb0d90e4009662fc47f1474e7cb0934b2253fef2fa2e1eabd405931e"
+      "bytes": 50320,
+      "sha256": "6c3a70d68d9abc51313cac22efea3392590f4474519322c65b6a21ffea525197"
     },
     "scripts/linux_diagnostics.py": {
-      "bytes": 89802,
-      "sha256": "8dc6eac4bf411f4e4b678234834398b914cda75327301946b404f2aefdbd9b30"
+      "bytes": 89883,
+      "sha256": "b758a11993276d5f3f4eeb17935f82e18cd071d66f048806ef4b014b0b785aff"
     },
     "scripts/prepare_acvp.py": {
       "bytes": 1940,
@@ -931,8 +931,8 @@
       "sha256": "4045f750ebaccba69af4d7ab363f5460e258de61b71eeb9595f25a6fed3e62fa"
     },
     "tests/test_linux_baseline.py": {
-      "bytes": 45884,
-      "sha256": "8b90b6eb2db5b8c0f72a24635a6a286378e7c08d0b50859c22acb3f97d73e2ac"
+      "bytes": 46945,
+      "sha256": "37d6e3554d7c7c57932a31a0224de3a5c641e8dc08a0cd8820e94bc13425fc43"
     },
     "tests/test_linux_diagnostics.py": {
       "bytes": 69573,
@@ -1119,7 +1119,7 @@
       "sha256": "720b14948abf494deac4dcb3571bf009ede47551b9d028a84e39fb8a6d0d1076"
     }
   },
-  "aggregate_sha256": "c778204a054a00366e6648e4a24731f2628a868a189d2bf47b9dfcf6af9e72fe",
+  "aggregate_sha256": "680a44805451969522377063f2880f1cbe9204da753e7029b2c8af4ced0d42e2",
   "estimator": {
     "repository": "https://github.com/malb/lattice-estimator",
     "external_tool_policy": {

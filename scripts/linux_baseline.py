@@ -713,6 +713,13 @@ def build_arguments(compiler: str) -> list[str]:
     ]
 
 
+def bind_output_user() -> list[str]:
+    """Write private bind-mounted evidence as the Linux runner that reads it."""
+    if sys.platform != "linux":
+        return []
+    return ["--user", f"{os.geteuid()}:{os.getegid()}"]
+
+
 def container_build_arguments(
     compiler: str,
     output_root: Path,
@@ -734,6 +741,7 @@ def container_build_arguments(
     if platform is not None:
         command.append(f"--platform={platform}")
     command.extend([
+        *bind_output_user(),
         "--network",
         "none",
         "--workdir",

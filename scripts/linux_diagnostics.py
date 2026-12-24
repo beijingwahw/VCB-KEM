@@ -17,6 +17,7 @@ try:
         BaselineError,
         CommandRunner,
         atomic_write_json,
+        bind_output_user,
         validate_command_timeout,
         docker_run_arguments,
         image_id,
@@ -34,6 +35,7 @@ except ImportError:
         BaselineError,
         CommandRunner,
         atomic_write_json,
+        bind_output_user,
         validate_command_timeout,
         docker_run_arguments,
         image_id,
@@ -540,6 +542,7 @@ def diagnostic_docker_arguments(
     arguments = docker_run_arguments(image, command, platform=platform)
     image_index = len(arguments) - len(command) - 1
     additions = [
+        *bind_output_user(),
         "--workdir",
         "/work",
         "--mount",
