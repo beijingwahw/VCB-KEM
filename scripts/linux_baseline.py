@@ -737,6 +737,10 @@ def container_build_arguments(
         "GIT_CONFIG_KEY_1": "safe.directory",
         "GIT_CONFIG_VALUE_1": "/work/.cache/lattice-estimator",
     }
+    if compiler == "gcc":
+        # GCC can merge the final zero stores of distinct cleanup paths. Keep
+        # each call site attributable in DWARF for the per-line native audit.
+        environment["CFLAGS"] = "-fno-crossjumping"
     command = ["docker", "run", "--rm", "--pull=never"]
     if platform is not None:
         command.append(f"--platform={platform}")

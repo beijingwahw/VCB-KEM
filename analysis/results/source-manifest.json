@@ -1,7 +1,7 @@
 {
   "schema": "vcb-local-assessment-source-manifest-v1",
   "scope": "Local technical assessment only; not an independent production audit.",
-  "timestamp_utc": "2026-12-24T10:03:27.540216+00:00",
+  "timestamp_utc": "2026-12-24T10:15:48.857831+00:00",
   "python": "3.14.8",
   "platform": "Windows-11-10.0.26300-SP0",
   "file_count": 278,
@@ -244,7 +244,7 @@
     },
     "analysis/results/platform-coverage.json": {
       "bytes": 77038,
-      "sha256": "27279b819d7ba2b293071589b465a39969a3a5f459ec619713b88375c857fa46"
+      "sha256": "3eadabbcc5863e72f92c0ba77034ee2ab5833f1c579f61fcb0463d0ca9148fd9"
     },
     "analysis/results/pure-public-v5-contract.json": {
       "bytes": 78302,
@@ -383,8 +383,8 @@
       "sha256": "1fc6f4d844ca0db003ff010bd9f2645f4d396d3f51e9183ff77c59fe06113da0"
     },
     "docs/platform-checks.md": {
-      "bytes": 10104,
-      "sha256": "082b5be913fc4abd4c63abb0c543dd7cad24b61c1c6b909c7494124da7484654"
+      "bytes": 11144,
+      "sha256": "a5306ec56a71214a96cca7df5e1c47aeb888d5cd24dddf97bb4ec259717ac32f"
     },
     "docs/production-key-lifecycle.md": {
       "bytes": 9285,
@@ -739,8 +739,8 @@
       "sha256": "947e7fb5c9ecc43490bef962de1f61b99d1110b653107822085a3079adf0853a"
     },
     "scripts/linux_baseline.py": {
-      "bytes": 50320,
-      "sha256": "6c3a70d68d9abc51313cac22efea3392590f4474519322c65b6a21ffea525197"
+      "bytes": 50554,
+      "sha256": "91a0bf513a3b91319d297f2367bc0fc3fefa7fc0a8f6192abe8a78ec6d137b9a"
     },
     "scripts/linux_diagnostics.py": {
       "bytes": 89883,
@@ -931,8 +931,8 @@
       "sha256": "4045f750ebaccba69af4d7ab363f5460e258de61b71eeb9595f25a6fed3e62fa"
     },
     "tests/test_linux_baseline.py": {
-      "bytes": 46945,
-      "sha256": "37d6e3554d7c7c57932a31a0224de3a5c641e8dc08a0cd8820e94bc13425fc43"
+      "bytes": 47170,
+      "sha256": "811f9ca833bfbba469f6175ff30da47207eb66592fc39c2f5ec183d1648198f5"
     },
     "tests/test_linux_diagnostics.py": {
       "bytes": 69573,
@@ -1119,7 +1119,7 @@
       "sha256": "720b14948abf494deac4dcb3571bf009ede47551b9d028a84e39fb8a6d0d1076"
     }
   },
-  "aggregate_sha256": "680a44805451969522377063f2880f1cbe9204da753e7029b2c8af4ced0d42e2",
+  "aggregate_sha256": "a7a8a6ef29b7c36a1ca180b8c5f8a925d62c570b3980a19c457702b9de187fab",
   "estimator": {
     "repository": "https://github.com/malb/lattice-estimator",
     "external_tool_policy": {

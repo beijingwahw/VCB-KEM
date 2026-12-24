@@ -292,6 +292,10 @@ class LinuxBaselineTests(unittest.TestCase):
                         "GIT_CONFIG_VALUE_1=/work/.cache/lattice-estimator",
                     ):
                         self.assertIn(variable, command)
+                    self.assertEqual(
+                        [flag for flag in command if flag.startswith("CFLAGS=")],
+                        ["CFLAGS=-fno-crossjumping"] if compiler == "gcc" else [],
+                    )
                     self.assertNotIn("git", command)
                     self.assertEqual(
                         result["builds"][baseline.COMPILERS.index(compiler)][
